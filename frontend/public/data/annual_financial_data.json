@@ -1,0 +1,1078 @@
+{
+  "description": "Annual financial performance and ratios",
+  "period": "2021-2025",
+  "company_count": 3,
+  "record_count": 15,
+  "companies": [
+    "2357",
+    "2376",
+    "2377"
+  ],
+  "records": [
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "performance": {
+        "revenue": {
+          "value": 535238735.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 110305475.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 49325602.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 46605402.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 59.98,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 20.6086,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 9.2156,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 8.7074,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 10.3491,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.2158,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.2115,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.6519,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1885,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "performance": {
+        "revenue": {
+          "value": 537191932.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 74144581.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 12982232.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 16831468.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 19.78,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 13.8023,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 2.4167,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 3.1332,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 3.4515,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 7.112,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.9895,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.2375,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1016,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "performance": {
+        "revenue": {
+          "value": 482314429.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 72404740.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 11164032.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 17889851.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 21.44,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 15.0119,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 2.3147,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 3.7092,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 3.7613,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 7.364,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.0907,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.851,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.0141,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "performance": {
+        "revenue": {
+          "value": 587087097.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 103474097.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 29595372.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 34238903.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 42.27,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 17.625,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 5.0411,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 5.832,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 6.606,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.3122,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.512,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.4912,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1327,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "performance": {
+        "revenue": {
+          "value": 738904787.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 111614345.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 39656071.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 48216607.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 59.99,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 15.1054,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 5.3669,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 6.5254,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 8.116,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 16.2138,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.5818,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.3412,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.2438,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "performance": {
+        "revenue": {
+          "value": 121905357.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 29590032.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 14486513.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 13335146.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 21.01,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 24.273,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 11.8834,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 10.9389,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 22.4862,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 41.0842,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.4151,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 13.034,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0556,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "performance": {
+        "revenue": {
+          "value": 107263644.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 16616078.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 5845214.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 6534849.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 10.29,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 15.4909,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 5.4494,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 6.0923,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 9.8453,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.7945,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.7483,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.5986,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.616,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "performance": {
+        "revenue": {
+          "value": 136773409.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 16575441.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 4895175.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 4781085.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 7.46,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 12.1189,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 3.579,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 3.4956,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 6.5619,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.943,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.6732,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.075,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8772,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "performance": {
+        "revenue": {
+          "value": 265148779.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 28092487.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 12776549.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 10755148.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 15.03,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 10.595,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 4.8186,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 4.0563,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 11.12,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 23.1257,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 6.4528,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.9,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.7414,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "performance": {
+        "revenue": {
+          "value": 336936660.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 35185096.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 16772399.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 13284693.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 18.2,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 10.4426,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 4.9779,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 3.9428,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 9.9357,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 22.8495,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.6937,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 10.808,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.52,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "performance": {
+        "revenue": {
+          "value": 201810152.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 38244276.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 19974644.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 16921005.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 20.03,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 18.9506,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 9.8977,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 8.3846,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 18.8161,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 40.961,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0003,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.907,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.2441,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "performance": {
+        "revenue": {
+          "value": 180411242.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 25728080.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 10695886.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 9962520.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 11.79,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 14.2608,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 5.9286,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 5.5221,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 10.5808,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.8685,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.6013,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.5163,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9161,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "performance": {
+        "revenue": {
+          "value": 182965688.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 22845651.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 8810029.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 7532896.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 8.92,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 12.4863,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 4.8151,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 4.1171,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 8.4937,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 15.283,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.1083,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.3617,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.063,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "performance": {
+        "revenue": {
+          "value": 197871915.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 24195185.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 7117443.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 6792772.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 8.04,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 12.2277,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 3.597,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 3.4329,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 7.2594,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.1829,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.9443,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.0722,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1146,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "performance": {
+        "revenue": {
+          "value": 230196431.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "gross_profit": {
+          "value": 25212606.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "operating_income": {
+          "value": 6388155.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "net_income": {
+          "value": 5747814.0,
+          "unit": "新台幣仟元",
+          "status": "Calculated"
+        },
+        "basic_eps": {
+          "value": 6.8,
+          "unit": "元",
+          "status": "Calculated"
+        },
+        "gross_margin_percent": {
+          "value": 10.9526,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "operating_margin_percent": {
+          "value": 2.7751,
+          "unit": "%",
+          "status": "Calculated"
+        },
+        "net_margin_percent": {
+          "value": 2.4969,
+          "unit": "%",
+          "status": "Calculated"
+        }
+      },
+      "ratios": {
+        "roa_percent": {
+          "value": 5.2835,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 10.696,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.8446,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.1864,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.116,
+          "status": "Calculated"
+        }
+      },
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均"
+    }
+  ]
+}

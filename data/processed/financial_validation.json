@@ -1,0 +1,2997 @@
+{
+  "source_file": "income_statements.json",
+  "record_count": 60,
+  "total_passed": 264,
+  "total_failed": 0,
+  "total_skipped": 96,
+  "records": [
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2021Q1",
+      "status": "Passed",
+      "passed_count": 6,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 25766171,
+          "reported_value": 25766171,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 25761751,
+          "reported_value": 25761751,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 11508765,
+          "reported_value": 11508765,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 12805822,
+          "reported_value": 12805822,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 10218371,
+          "reported_value": 10218371,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Passed",
+          "calculated_value": 10218371,
+          "reported_value": 10218371,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2021Q2",
+      "status": "Passed",
+      "passed_count": 6,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 53483456,
+          "reported_value": 53483456,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 53484561,
+          "reported_value": 53484561,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 24960161,
+          "reported_value": 24960161,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 28504763,
+          "reported_value": 28504763,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 22021700,
+          "reported_value": 22021700,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Passed",
+          "calculated_value": 22021700,
+          "reported_value": 22021700,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2021Q3",
+      "status": "Passed",
+      "passed_count": 6,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 79971961,
+          "reported_value": 79971961,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 79961381,
+          "reported_value": 79961381,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 36418703,
+          "reported_value": 36418703,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 44305250,
+          "reported_value": 44305250,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 33935747,
+          "reported_value": 33935747,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Passed",
+          "calculated_value": 33935747,
+          "reported_value": 33935747,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2021Q4",
+      "status": "Passed",
+      "passed_count": 6,
+      "failed_count": 0,
+      "skipped_count": 0,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 110315929,
+          "reported_value": 110315929,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 110305475,
+          "reported_value": 110305475,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 49325602,
+          "reported_value": 49325602,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 59088730,
+          "reported_value": 59088730,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 46605402,
+          "reported_value": 46605402,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Passed",
+          "calculated_value": 46605402,
+          "reported_value": 46605402,
+          "difference": 0
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2022Q1",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 25817076,
+          "reported_value": 25817076,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 26465250,
+          "reported_value": 26465250,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10675870,
+          "reported_value": 10675870,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 13710502,
+          "reported_value": 13710502,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 10974912,
+          "reported_value": 10974912,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2022Q2",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 43601628,
+          "reported_value": 43601628,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 43600142,
+          "reported_value": 43600142,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 13425942,
+          "reported_value": 13425942,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 16954353,
+          "reported_value": 16954353,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13462667,
+          "reported_value": 13462667,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2022Q3",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 61926013,
+          "reported_value": 61926013,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 61925006,
+          "reported_value": 61925006,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 17248145,
+          "reported_value": 17248145,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 24989576,
+          "reported_value": 24989576,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 20272735,
+          "reported_value": 20272735,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2022Q4",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 74140851,
+          "reported_value": 74140851,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 74144581,
+          "reported_value": 74144581,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 12982232,
+          "reported_value": 12982232,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 21615547,
+          "reported_value": 21615547,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 16831468,
+          "reported_value": 16831468,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2023Q1",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 10715581,
+          "reported_value": 10715581,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 10720705,
+          "reported_value": 10720705,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": -3120866,
+          "reported_value": -3120866,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": -1429152,
+          "reported_value": -1429152,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": -1280370,
+          "reported_value": -1280370,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2023Q2",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 26890959,
+          "reported_value": 26890959,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 26897613,
+          "reported_value": 26897613,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": -1406619,
+          "reported_value": -1406619,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 1705573,
+          "reported_value": 1705573,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 1802718,
+          "reported_value": 1802718,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2023Q3",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 51604021,
+          "reported_value": 51604021,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 51609298,
+          "reported_value": 51609298,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 7638917,
+          "reported_value": 7638917,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 15838291,
+          "reported_value": 15838291,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13505065,
+          "reported_value": 13505065,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2023Q4",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 72394136,
+          "reported_value": 72394136,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 72404740,
+          "reported_value": 72404740,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 11164032,
+          "reported_value": 11164032,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 22093623,
+          "reported_value": 22093623,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 17889851,
+          "reported_value": 17889851,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2024Q1",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 19531692,
+          "reported_value": 19531692,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 19531470,
+          "reported_value": 19531470,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4847553,
+          "reported_value": 4847553,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 7276066,
+          "reported_value": 7276066,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6216766,
+          "reported_value": 6216766,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2024Q2",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 47550167,
+          "reported_value": 47550167,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 47553558,
+          "reported_value": 47553558,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 16345776,
+          "reported_value": 16345776,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 22924728,
+          "reported_value": 22924728,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 18737930,
+          "reported_value": 18737930,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2024Q3",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 77434083,
+          "reported_value": 77434083,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 77435994,
+          "reported_value": 77435994,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 28020368,
+          "reported_value": 28020368,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 38828817,
+          "reported_value": 38828817,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 31804721,
+          "reported_value": 31804721,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2024Q4",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 103470497,
+          "reported_value": 103470497,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 103474097,
+          "reported_value": 103474097,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 29595372,
+          "reported_value": 29595372,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 42190377,
+          "reported_value": 42190377,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 34238903,
+          "reported_value": 34238903,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2025Q1",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 24603125,
+          "reported_value": 24603125,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 24599866,
+          "reported_value": 24599866,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 12579557,
+          "reported_value": 12579557,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 16343827,
+          "reported_value": 16343827,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13658312,
+          "reported_value": 13658312,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2025Q2",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 50568918,
+          "reported_value": 50568918,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 50562515,
+          "reported_value": 50562515,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 20414574,
+          "reported_value": 20414574,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 28377982,
+          "reported_value": 28377982,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 24109663,
+          "reported_value": 24109663,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2025Q3",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 79278186,
+          "reported_value": 79278186,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 79268147,
+          "reported_value": 79268147,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 30253210,
+          "reported_value": 30253210,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 41965670,
+          "reported_value": 41965670,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 35725341,
+          "reported_value": 35725341,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "period": "2025Q4",
+      "status": "Incomplete",
+      "passed_count": 5,
+      "failed_count": 0,
+      "skipped_count": 1,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 111615500,
+          "reported_value": 111615500,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利 - 未實現銷貨損益 = 營業毛利淨額",
+          "status": "Passed",
+          "calculated_value": 111614345,
+          "reported_value": 111614345,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 39656071,
+          "reported_value": 39656071,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 55008040,
+          "reported_value": 55008040,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 48216607,
+          "reported_value": 48216607,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2021Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 6834479,
+          "reported_value": 6834479,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 3225955,
+          "reported_value": 3225955,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 3422681,
+          "reported_value": 3422681,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 2758711,
+          "reported_value": 2758711,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2021Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 15331055,
+          "reported_value": 15331055,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 7026692,
+          "reported_value": 7026692,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 7542382,
+          "reported_value": 7542382,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6045667,
+          "reported_value": 6045667,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2021Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 22593939,
+          "reported_value": 22593939,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10988162,
+          "reported_value": 10988162,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 12128157,
+          "reported_value": 12128157,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 9635695,
+          "reported_value": 9635695,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2021Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 29590032,
+          "reported_value": 29590032,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 14486513,
+          "reported_value": 14486513,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 16113372,
+          "reported_value": 16113372,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13335146,
+          "reported_value": 13335146,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2022Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 7875469,
+          "reported_value": 7875469,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 3449864,
+          "reported_value": 3449864,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 3935270,
+          "reported_value": 3935270,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 3066178,
+          "reported_value": 3066178,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2022Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 11018180,
+          "reported_value": 11018180,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4832237,
+          "reported_value": 4832237,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5696924,
+          "reported_value": 5696924,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4047409,
+          "reported_value": 4047409,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2022Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 14019010,
+          "reported_value": 14019010,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 5107975,
+          "reported_value": 5107975,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 7224449,
+          "reported_value": 7224449,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 5216125,
+          "reported_value": 5216125,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2022Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 16616078,
+          "reported_value": 16616078,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 5845214,
+          "reported_value": 5845214,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 8445741,
+          "reported_value": 8445741,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6534849,
+          "reported_value": 6534849,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2023Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 3545609,
+          "reported_value": 3545609,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 1279788,
+          "reported_value": 1279788,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 1344370,
+          "reported_value": 1344370,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 1024585,
+          "reported_value": 1024585,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2023Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 6635212,
+          "reported_value": 6635212,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 2262197,
+          "reported_value": 2262197,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 2628654,
+          "reported_value": 2628654,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 1913831,
+          "reported_value": 1913831,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2023Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 11547607,
+          "reported_value": 11547607,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 3379526,
+          "reported_value": 3379526,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 4471247,
+          "reported_value": 4471247,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 3392214,
+          "reported_value": 3392214,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2023Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 16575441,
+          "reported_value": 16575441,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4895175,
+          "reported_value": 4895175,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 6104621,
+          "reported_value": 6104621,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4781085,
+          "reported_value": 4781085,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2024Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 6233366,
+          "reported_value": 6233366,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 3077380,
+          "reported_value": 3077380,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 2739003,
+          "reported_value": 2739003,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 2072918,
+          "reported_value": 2072918,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2024Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 14213447,
+          "reported_value": 14213447,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 6927933,
+          "reported_value": 6927933,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 6776422,
+          "reported_value": 6776422,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 5350232,
+          "reported_value": 5350232,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2024Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 21453881,
+          "reported_value": 21453881,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10304769,
+          "reported_value": 10304769,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 9767864,
+          "reported_value": 9767864,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 7676194,
+          "reported_value": 7676194,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2024Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 28092487,
+          "reported_value": 28092487,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 12776549,
+          "reported_value": 12776549,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 13597871,
+          "reported_value": 13597871,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 10755148,
+          "reported_value": 10755148,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2025Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 8480311,
+          "reported_value": 8480311,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4239530,
+          "reported_value": 4239530,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 4477510,
+          "reported_value": 4477510,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 3392430,
+          "reported_value": 3392430,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2025Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 18113257,
+          "reported_value": 18113257,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 9532742,
+          "reported_value": 9532742,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 8880054,
+          "reported_value": 8880054,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6759916,
+          "reported_value": 6759916,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2025Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 25996282,
+          "reported_value": 25996282,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 12969595,
+          "reported_value": 12969595,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 12932692,
+          "reported_value": 12932692,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 10033811,
+          "reported_value": 10033811,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "period": "2025Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 35185096,
+          "reported_value": 35185096,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 16772399,
+          "reported_value": 16772399,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 16980171,
+          "reported_value": 16980171,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13284693,
+          "reported_value": 13284693,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2021Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 9152661,
+          "reported_value": 9152661,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4995637,
+          "reported_value": 4995637,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5152197,
+          "reported_value": 5152197,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4169841,
+          "reported_value": 4169841,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2021Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 18691065,
+          "reported_value": 18691065,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10156948,
+          "reported_value": 10156948,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 10594446,
+          "reported_value": 10594446,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 8570883,
+          "reported_value": 8570883,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2021Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 28479976,
+          "reported_value": 28479976,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 15402292,
+          "reported_value": 15402292,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 15979870,
+          "reported_value": 15979870,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 13040226,
+          "reported_value": 13040226,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2021Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 38244276,
+          "reported_value": 38244276,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 19974644,
+          "reported_value": 19974644,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 20630672,
+          "reported_value": 20630672,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 16921005,
+          "reported_value": 16921005,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2022Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 9730921,
+          "reported_value": 9730921,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4761510,
+          "reported_value": 4761510,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5680402,
+          "reported_value": 5680402,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4766732,
+          "reported_value": 4766732,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2022Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 17514518,
+          "reported_value": 17514518,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 8783957,
+          "reported_value": 8783957,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 9690175,
+          "reported_value": 9690175,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 7808784,
+          "reported_value": 7808784,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2022Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 22421860,
+          "reported_value": 22421860,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10325258,
+          "reported_value": 10325258,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 11766883,
+          "reported_value": 11766883,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 9417442,
+          "reported_value": 9417442,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2022Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 25728080,
+          "reported_value": 25728080,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 10695886,
+          "reported_value": 10695886,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 12283685,
+          "reported_value": 12283685,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 9962520,
+          "reported_value": 9962520,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2023Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 6079580,
+          "reported_value": 6079580,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 2780064,
+          "reported_value": 2780064,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 2956511,
+          "reported_value": 2956511,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 2464477,
+          "reported_value": 2464477,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2023Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 11767054,
+          "reported_value": 11767054,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 5217746,
+          "reported_value": 5217746,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5508431,
+          "reported_value": 5508431,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4443615,
+          "reported_value": 4443615,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2023Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 17553923,
+          "reported_value": 17553923,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 7438777,
+          "reported_value": 7438777,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 8375760,
+          "reported_value": 8375760,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6793311,
+          "reported_value": 6793311,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2023Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 22845651,
+          "reported_value": 22845651,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 8810029,
+          "reported_value": 8810029,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 9176687,
+          "reported_value": 9176687,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 7532896,
+          "reported_value": 7532896,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2024Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 6039684,
+          "reported_value": 6039684,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 2229155,
+          "reported_value": 2229155,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 2990910,
+          "reported_value": 2990910,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 2492159,
+          "reported_value": 2492159,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2024Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 12287594,
+          "reported_value": 12287594,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4434673,
+          "reported_value": 4434673,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5707093,
+          "reported_value": 5707093,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4599499,
+          "reported_value": 4599499,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2024Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 18891122,
+          "reported_value": 18891122,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 6562454,
+          "reported_value": 6562454,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 7881098,
+          "reported_value": 7881098,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6331528,
+          "reported_value": 6331528,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2024Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 24195185,
+          "reported_value": 24195185,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 7117443,
+          "reported_value": 7117443,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 8508271,
+          "reported_value": 8508271,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 6792772,
+          "reported_value": 6792772,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2025Q1",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 5496279,
+          "reported_value": 5496279,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 1011839,
+          "reported_value": 1011839,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 1280793,
+          "reported_value": 1280793,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 1077145,
+          "reported_value": 1077145,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2025Q2",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 12310991,
+          "reported_value": 12310991,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 3075400,
+          "reported_value": 3075400,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 3191142,
+          "reported_value": 3191142,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 2419947,
+          "reported_value": 2419947,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2025Q3",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 18810388,
+          "reported_value": 18810388,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 4872703,
+          "reported_value": 4872703,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 5162349,
+          "reported_value": 5162349,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 4115891,
+          "reported_value": 4115891,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "period": "2025Q4",
+      "status": "Incomplete",
+      "passed_count": 4,
+      "failed_count": 0,
+      "skipped_count": 2,
+      "checks": [
+        {
+          "check": "營業收入 - 營業成本 = 營業毛利",
+          "status": "Passed",
+          "calculated_value": 25212606,
+          "reported_value": 25212606,
+          "difference": 0
+        },
+        {
+          "check": "營業毛利與未實現銷貨損益",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        },
+        {
+          "check": "營業毛利淨額 - 營業費用 = 營業利益",
+          "status": "Passed",
+          "calculated_value": 6388155,
+          "reported_value": 6388155,
+          "difference": 0
+        },
+        {
+          "check": "營業利益 + 營業外收支 = 稅前淨利",
+          "status": "Passed",
+          "calculated_value": 7024225,
+          "reported_value": 7024225,
+          "difference": 0
+        },
+        {
+          "check": "稅前淨利 - 所得稅 = 繼續營業單位淨利",
+          "status": "Passed",
+          "calculated_value": 5747814,
+          "reported_value": 5747814,
+          "difference": 0
+        },
+        {
+          "check": "繼續營業單位淨利 + 停業單位損益 = 本期淨利",
+          "status": "Skipped",
+          "reason": "缺少必要財務科目"
+        }
+      ]
+    }
+  ]
+}

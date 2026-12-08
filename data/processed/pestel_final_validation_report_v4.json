@@ -1,0 +1,60 @@
+{
+  "validator": "PESTEL Final Validator V4",
+  "validated_at": "2026-12-08T17:16:15.511012+00:00",
+  "project": "MSI Company Analysis Agent",
+  "input_evidence_count": 21,
+  "cbc_summary_loaded": true,
+  "factor_count": 6,
+  "item_count": 20,
+  "items_with_provenance": 20,
+  "provenance_coverage": 1.0,
+  "checked_references": 21,
+  "status": "PASS_WITH_WARNINGS",
+  "issue_counts": {
+    "WARNING": 5
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "SUMMARY_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "Executive summary",
+      "detail": "摘要出現未在目前證據文字中找到的數字／日期：2.86%。請人工確認是否有其他資料來源。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2021至2024年新臺幣走弱對進口成本與毛利的潛在影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：6.36%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2021至2024年新臺幣走弱對進口成本與毛利的潛在影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：4.53%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2021至2024年新臺幣走弱對進口成本與毛利的潛在影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：3.06%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：2.86%。"
+    }
+  ],
+  "limitations": [
+    "此工具是規則式驗證，不是完整語意查核；數字比對採證據全文 token 集合，仍可能有誤報或漏報。",
+    "source_facts 的文字是否忠實轉述原始來源，仍需人工閱讀來源頁面確認；推論詞彙掃描只作提示，不代表違規或錯誤。",
+    "CBC 匯率資料若未保留原始中央銀行 URL、擷取日期及計算方法，仍需補齊來源中繼資料。",
+    "impact、likelihood、confidence 與策略回應屬分析判斷，不是來源直接證明的客觀事實。"
+  ],
+  "recommendation": "先處理所有 ERROR，再人工檢視 WARNING；不要因 PASS 就宣稱所有分析結論已獲官方來源證實。"
+}

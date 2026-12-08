@@ -1,0 +1,784 @@
+{
+  "version": "2.0",
+  "generated_at": "2026-12-08T23:38:53",
+  "source_files": [
+    "frontend\\public\\data\\annual_financial_data.json",
+    "backend\\ai\\analysis_results\\stage_3_synthesis_v2.json"
+  ],
+  "summary": {
+    "overall_status": "Passed",
+    "total_checks": 83,
+    "passed": 83,
+    "warnings": 0,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "微星 2021 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "微星 2022 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "微星 2023 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "微星 2024 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "微星 2025 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "華碩 2021 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "華碩 2022 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "華碩 2023 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "華碩 2024 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "華碩 2025 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "技嘉 2021 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "技嘉 2022 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "技嘉 2023 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "技嘉 2024 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Data Completeness",
+      "status": "Passed",
+      "message": "技嘉 2025 年資料完整",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2021 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2021 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2021 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2022 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2022 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2022 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2023 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2023 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2023 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2024 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2024 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2024 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2025 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2025 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "華碩 2025 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2021 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2021 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2021 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2022 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2022 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2022 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2023 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2023 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2023 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2024 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2024 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2024 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2025 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2025 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "技嘉 2025 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2021 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2021 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2021 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2022 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2022 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2022 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2023 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2023 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2023 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2024 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2024 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2024 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2025 年毛利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2025 年營業利益率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Ratio Validation",
+      "status": "Passed",
+      "message": "微星 2025 年稅後淨利率計算正確",
+      "details": {}
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 毛利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 18.9506,
+          "2022": 14.2608,
+          "2023": 12.4863,
+          "2024": 12.2277,
+          "2025": 10.9526
+        },
+        "start_value": 18.9506,
+        "end_value": 10.9526,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 營業利益率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 9.8977,
+          "2022": 5.9286,
+          "2023": 4.8151,
+          "2024": 3.597,
+          "2025": 2.7751
+        },
+        "start_value": 9.8977,
+        "end_value": 2.7751,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 稅後淨利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 8.3846,
+          "2022": 5.5221,
+          "2023": 4.1171,
+          "2024": 3.4329,
+          "2025": 2.4969
+        },
+        "start_value": 8.3846,
+        "end_value": 2.4969,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 ROA 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 18.8161,
+          "2022": 10.5808,
+          "2023": 8.4937,
+          "2024": 7.2594,
+          "2025": 5.2835
+        },
+        "start_value": 18.8161,
+        "end_value": 5.2835,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 ROE 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 40.961,
+          "2022": 20.8685,
+          "2023": 15.283,
+          "2024": 13.1829,
+          "2025": 10.696
+        },
+        "start_value": 40.961,
+        "end_value": 10.696,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 存貨週轉率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 5.0003,
+          "2022": 4.6013,
+          "2023": 5.1083,
+          "2024": 4.9443,
+          "2025": 4.8446
+        },
+        "start_value": 5.0003,
+        "end_value": 4.8446,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "微星 應收帳款週轉率 2021 至 2025 年整體上升",
+      "details": {
+        "yearly_values": {
+          "2021": 7.907,
+          "2022": 7.5163,
+          "2023": 9.3617,
+          "2024": 9.0722,
+          "2025": 9.1864
+        },
+        "start_value": 7.907,
+        "end_value": 9.1864,
+        "direction": "上升",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 毛利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 20.6086,
+          "2022": 13.8023,
+          "2023": 15.0119,
+          "2024": 17.625,
+          "2025": 15.1054
+        },
+        "start_value": 20.6086,
+        "end_value": 15.1054,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 營業利益率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 9.2156,
+          "2022": 2.4167,
+          "2023": 2.3147,
+          "2024": 5.0411,
+          "2025": 5.3669
+        },
+        "start_value": 9.2156,
+        "end_value": 5.3669,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 稅後淨利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 8.7074,
+          "2022": 3.1332,
+          "2023": 3.7092,
+          "2024": 5.832,
+          "2025": 6.5254
+        },
+        "start_value": 8.7074,
+        "end_value": 6.5254,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 ROA 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 10.3491,
+          "2022": 3.4515,
+          "2023": 3.7613,
+          "2024": 6.606,
+          "2025": 8.116
+        },
+        "start_value": 10.3491,
+        "end_value": 8.116,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 ROE 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 20.2158,
+          "2022": 7.112,
+          "2023": 7.364,
+          "2024": 12.3122,
+          "2025": 16.2138
+        },
+        "start_value": 20.2158,
+        "end_value": 16.2138,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 存貨週轉率 2021 至 2025 年整體上升",
+      "details": {
+        "yearly_values": {
+          "2021": 3.2115,
+          "2022": 2.9895,
+          "2023": 3.0907,
+          "2024": 3.512,
+          "2025": 3.5818
+        },
+        "start_value": 3.2115,
+        "end_value": 3.5818,
+        "direction": "上升",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "華碩 應收帳款週轉率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 6.6519,
+          "2022": 6.2375,
+          "2023": 5.851,
+          "2024": 6.4912,
+          "2025": 6.3412
+        },
+        "start_value": 6.6519,
+        "end_value": 6.3412,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 毛利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 24.273,
+          "2022": 15.4909,
+          "2023": 12.1189,
+          "2024": 10.595,
+          "2025": 10.4426
+        },
+        "start_value": 24.273,
+        "end_value": 10.4426,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 營業利益率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 11.8834,
+          "2022": 5.4494,
+          "2023": 3.579,
+          "2024": 4.8186,
+          "2025": 4.9779
+        },
+        "start_value": 11.8834,
+        "end_value": 4.9779,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 稅後淨利率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 10.9389,
+          "2022": 6.0923,
+          "2023": 3.4956,
+          "2024": 4.0563,
+          "2025": 3.9428
+        },
+        "start_value": 10.9389,
+        "end_value": 3.9428,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 ROA 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 22.4862,
+          "2022": 9.8453,
+          "2023": 6.5619,
+          "2024": 11.12,
+          "2025": 9.9357
+        },
+        "start_value": 22.4862,
+        "end_value": 9.9357,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 ROE 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 41.0842,
+          "2022": 17.7945,
+          "2023": 12.943,
+          "2024": 23.1257,
+          "2025": 22.8495
+        },
+        "start_value": 41.0842,
+        "end_value": 22.8495,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 存貨週轉率 2021 至 2025 年整體上升",
+      "details": {
+        "yearly_values": {
+          "2021": 4.4151,
+          "2022": 3.7483,
+          "2023": 4.6732,
+          "2024": 6.4528,
+          "2025": 5.6937
+        },
+        "start_value": 4.4151,
+        "end_value": 5.6937,
+        "direction": "上升",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "Trend Validation",
+      "status": "Passed",
+      "message": "技嘉 應收帳款週轉率 2021 至 2025 年整體下降",
+      "details": {
+        "yearly_values": {
+          "2021": 13.034,
+          "2022": 8.5986,
+          "2023": 9.075,
+          "2024": 11.9,
+          "2025": 10.808
+        },
+        "start_value": 13.034,
+        "end_value": 10.808,
+        "direction": "下降",
+        "note": "此處比較期間起點與終點，不代表每一年都沿相同方向變化。"
+      }
+    },
+    {
+      "category": "AI Contextual Number Validation",
+      "status": "Passed",
+      "message": "所有可明確辨識公司、年度與指標的數字均未發現不一致",
+      "details": {
+        "checked_numbers": 0,
+        "verified_numbers": 0
+      }
+    },
+    {
+      "category": "AI Contextual Review",
+      "status": "Passed",
+      "message": "沒有發現需要額外列入人工確認的文字片段",
+      "details": {}
+    }
+  ],
+  "methodology": [
+    "完整性檢查涵蓋三家公司及 2021 至 2025 年。",
+    "獲利率由原始金額重新計算。",
+    "趨勢檢查比較五年資料，並明確註明起點與終點比較不代表逐年同向。",
+    "AI 數字只有在同一文字片段能辨識唯一公司、唯一年度及明確指標時，才進行精確核對。",
+    "營收同時接受新台幣仟元及億元表示方式。",
+    "數字比對接受合理的小數四捨五入及截位。"
+  ],
+  "limitations": [
+    "AI 報告若把公司、年度、指標分散在不同段落，現階段可能無法自動建立正確關聯。",
+    "文字語意中的「改善」、「惡化」、「持續下降」仍需要更進階的語意分析；本版本不會僅憑歷史低點推斷持續趨勢。",
+    "數字通過核對不代表整段商業解讀必然正確。",
+    "未能自動辨識的文字會列為人工確認，不應直接視為錯誤。"
+  ]
+}

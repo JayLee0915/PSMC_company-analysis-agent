@@ -1,0 +1,558 @@
+{
+  "metadata": {
+    "source": "中央銀行",
+    "dataset_id": "7232",
+    "dataset_name": "銀行間市場新臺幣對美元收盤匯率（月平均）",
+    "api_url": "https://cpx.cbc.gov.tw/api/OpenData/FTDOpenData_Month",
+    "http_status": 200,
+    "content_type": "application/xml; charset=utf-8",
+    "retrieved_at": "2026-12-08T16:16:26+00:00",
+    "definition": "當月每日銀行間成交收盤匯率之幾何平均",
+    "unit": "TWD per USD",
+    "period_start": "2021-01",
+    "period_end": "2025-12",
+    "record_count": 60
+  },
+  "records": [
+    {
+      "period": "202101",
+      "year": 2021,
+      "month": 1,
+      "ntd_per_usd": 28.431,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202102",
+      "year": 2021,
+      "month": 2,
+      "ntd_per_usd": 28.35,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202103",
+      "year": 2021,
+      "month": 3,
+      "ntd_per_usd": 28.385,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202104",
+      "year": 2021,
+      "month": 4,
+      "ntd_per_usd": 28.257,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202105",
+      "year": 2021,
+      "month": 5,
+      "ntd_per_usd": 27.921,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202106",
+      "year": 2021,
+      "month": 6,
+      "ntd_per_usd": 27.797,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202107",
+      "year": 2021,
+      "month": 7,
+      "ntd_per_usd": 28.001,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202108",
+      "year": 2021,
+      "month": 8,
+      "ntd_per_usd": 27.878,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202109",
+      "year": 2021,
+      "month": 9,
+      "ntd_per_usd": 27.737,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202110",
+      "year": 2021,
+      "month": 10,
+      "ntd_per_usd": 27.946,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202111",
+      "year": 2021,
+      "month": 11,
+      "ntd_per_usd": 27.818,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202112",
+      "year": 2021,
+      "month": 12,
+      "ntd_per_usd": 27.761,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202201",
+      "year": 2022,
+      "month": 1,
+      "ntd_per_usd": 27.678,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202202",
+      "year": 2022,
+      "month": 2,
+      "ntd_per_usd": 27.881,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202203",
+      "year": 2022,
+      "month": 3,
+      "ntd_per_usd": 28.441,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202204",
+      "year": 2022,
+      "month": 4,
+      "ntd_per_usd": 29.148,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202205",
+      "year": 2022,
+      "month": 5,
+      "ntd_per_usd": 29.597,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202206",
+      "year": 2022,
+      "month": 6,
+      "ntd_per_usd": 29.632,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202207",
+      "year": 2022,
+      "month": 7,
+      "ntd_per_usd": 29.866,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202208",
+      "year": 2022,
+      "month": 8,
+      "ntd_per_usd": 30.089,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202209",
+      "year": 2022,
+      "month": 9,
+      "ntd_per_usd": 31.242,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202210",
+      "year": 2022,
+      "month": 10,
+      "ntd_per_usd": 31.969,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202211",
+      "year": 2022,
+      "month": 11,
+      "ntd_per_usd": 31.462,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202212",
+      "year": 2022,
+      "month": 12,
+      "ntd_per_usd": 30.671,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202301",
+      "year": 2023,
+      "month": 1,
+      "ntd_per_usd": 30.453,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202302",
+      "year": 2023,
+      "month": 2,
+      "ntd_per_usd": 30.179,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202303",
+      "year": 2023,
+      "month": 3,
+      "ntd_per_usd": 30.559,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202304",
+      "year": 2023,
+      "month": 4,
+      "ntd_per_usd": 30.569,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202305",
+      "year": 2023,
+      "month": 5,
+      "ntd_per_usd": 30.734,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202306",
+      "year": 2023,
+      "month": 6,
+      "ntd_per_usd": 30.824,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202307",
+      "year": 2023,
+      "month": 7,
+      "ntd_per_usd": 31.203,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202308",
+      "year": 2023,
+      "month": 8,
+      "ntd_per_usd": 31.829,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202309",
+      "year": 2023,
+      "month": 9,
+      "ntd_per_usd": 32.032,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202310",
+      "year": 2023,
+      "month": 10,
+      "ntd_per_usd": 32.302,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202311",
+      "year": 2023,
+      "month": 11,
+      "ntd_per_usd": 31.925,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202312",
+      "year": 2023,
+      "month": 12,
+      "ntd_per_usd": 31.282,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202401",
+      "year": 2024,
+      "month": 1,
+      "ntd_per_usd": 31.221,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202402",
+      "year": 2024,
+      "month": 2,
+      "ntd_per_usd": 31.437,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202403",
+      "year": 2024,
+      "month": 3,
+      "ntd_per_usd": 31.688,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202404",
+      "year": 2024,
+      "month": 4,
+      "ntd_per_usd": 32.352,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202405",
+      "year": 2024,
+      "month": 5,
+      "ntd_per_usd": 32.325,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202406",
+      "year": 2024,
+      "month": 6,
+      "ntd_per_usd": 32.386,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202407",
+      "year": 2024,
+      "month": 7,
+      "ntd_per_usd": 32.65,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202408",
+      "year": 2024,
+      "month": 8,
+      "ntd_per_usd": 32.266,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202409",
+      "year": 2024,
+      "month": 9,
+      "ntd_per_usd": 31.976,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202410",
+      "year": 2024,
+      "month": 10,
+      "ntd_per_usd": 32.093,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202411",
+      "year": 2024,
+      "month": 11,
+      "ntd_per_usd": 32.364,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202412",
+      "year": 2024,
+      "month": 12,
+      "ntd_per_usd": 32.574,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202501",
+      "year": 2025,
+      "month": 1,
+      "ntd_per_usd": 32.881,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202502",
+      "year": 2025,
+      "month": 2,
+      "ntd_per_usd": 32.806,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202503",
+      "year": 2025,
+      "month": 3,
+      "ntd_per_usd": 32.984,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202504",
+      "year": 2025,
+      "month": 4,
+      "ntd_per_usd": 32.64,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202505",
+      "year": 2025,
+      "month": 5,
+      "ntd_per_usd": 30.208,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202506",
+      "year": 2025,
+      "month": 6,
+      "ntd_per_usd": 29.694,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202507",
+      "year": 2025,
+      "month": 7,
+      "ntd_per_usd": 29.323,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202508",
+      "year": 2025,
+      "month": 8,
+      "ntd_per_usd": 30.179,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202509",
+      "year": 2025,
+      "month": 9,
+      "ntd_per_usd": 30.39,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202510",
+      "year": 2025,
+      "month": 10,
+      "ntd_per_usd": 30.633,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202511",
+      "year": 2025,
+      "month": 11,
+      "ntd_per_usd": 31.17,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    },
+    {
+      "period": "202512",
+      "year": 2025,
+      "month": 12,
+      "ntd_per_usd": 31.391,
+      "unit": "TWD per USD",
+      "status": "Verified",
+      "source": "Central Bank of the Republic of China (Taiwan), dataset 7232"
+    }
+  ]
+}

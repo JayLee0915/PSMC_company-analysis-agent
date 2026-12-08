@@ -1,0 +1,1868 @@
+{
+  "description": "進階財務比率，單季流量年化",
+  "record_count": 60,
+  "calculated_metrics": 300,
+  "unavailable_metrics": 0,
+  "records": [
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "quarter": 1,
+      "period": "2021Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.8458,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 18.416,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.425,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.5148,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1193,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "quarter": 2,
+      "period": "2021Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.5555,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.2196,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.1861,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.8335,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1454,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "quarter": 3,
+      "period": "2021Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.3668,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.4028,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.0256,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.7757,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.2103,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "quarter": 4,
+      "period": "2021Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.528,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.2928,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.9749,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.9774,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.2623,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "quarter": 1,
+      "period": "2022Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.6084,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.3378,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.4238,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.2054,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.0857,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "quarter": 2,
+      "period": "2022Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 1.9236,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 4.1207,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.0708,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.6273,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 0.9814,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "quarter": 3,
+      "period": "2022Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.3475,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.0077,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.5131,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.1305,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1368,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "quarter": 4,
+      "period": "2022Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": -2.8349,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": -6.0163,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.8039,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.6162,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.0469,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "quarter": 1,
+      "period": "2023Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": -1.0954,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": -2.2241,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.0194,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.4096,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 0.953,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "quarter": 2,
+      "period": "2023Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 2.6269,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 5.252,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.2002,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.5639,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 0.9858,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "quarter": 3,
+      "period": "2023Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.7382,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 19.242,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.5109,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.9336,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1238,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "quarter": 4,
+      "period": "2023Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 3.6297,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 6.8842,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.1838,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.3703,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 0.9947,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "quarter": 1,
+      "period": "2024Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.0675,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 9.2375,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.1684,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.9999,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 0.992,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "quarter": 2,
+      "period": "2024Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.6053,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.6079,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.2219,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.3922,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1116,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "quarter": 3,
+      "period": "2024Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.5824,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.967,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.5767,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.3781,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.2215,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "quarter": 4,
+      "period": "2024Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 1.7608,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 3.3032,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.3737,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.9399,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1134,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "quarter": 1,
+      "period": "2025Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.6133,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.9775,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.1959,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.8576,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.0395,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "quarter": 2,
+      "period": "2025Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.2787,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 14.4323,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.2401,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.9125,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.3093,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "quarter": 3,
+      "period": "2025Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.026,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 16.8038,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.3271,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.2929,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.3839,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "quarter": 4,
+      "period": "2025Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.1853,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.1751,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.7429,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.9373,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.3297,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "quarter": 1,
+      "period": "2021Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 20.3931,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 37.9276,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.8823,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.7657,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.097,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "quarter": 2,
+      "period": "2021Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 22.1671,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 42.8309,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.3992,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.2372,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1437,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "quarter": 3,
+      "period": "2021Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 23.9938,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 45.0241,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.3008,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.8793,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0916,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "quarter": 4,
+      "period": "2021Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 22.9345,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 41.8766,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.8309,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.7668,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8881,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "quarter": 1,
+      "period": "2022Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 17.4022,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 31.4051,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.3202,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.1737,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8508,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "quarter": 2,
+      "period": "2022Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.7588,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 10.6089,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.48,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.5095,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.33,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "quarter": 3,
+      "period": "2022Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.7712,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.7448,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.2069,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.1483,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.6086,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "quarter": 4,
+      "period": "2022Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.8393,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 14.9475,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.5121,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.4684,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8634,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "quarter": 1,
+      "period": "2023Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 6.3251,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 11.2135,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.2164,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.4409,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.7304,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "quarter": 2,
+      "period": "2023Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.5386,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 10.0114,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.9279,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.4397,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.6277,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "quarter": 3,
+      "period": "2023Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.8757,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 16.8926,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0314,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 10.4054,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9718,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "quarter": 4,
+      "period": "2023Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 6.5399,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 15.0066,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.5526,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.3492,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.147,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "quarter": 1,
+      "period": "2024Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.5918,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.2268,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.883,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 10.172,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.2864,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "quarter": 2,
+      "period": "2024Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 12.0721,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 32.9156,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.5944,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 10.2215,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.723,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "quarter": 3,
+      "period": "2024Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.8115,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.3433,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.741,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.9315,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.3659,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "quarter": 4,
+      "period": "2024Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.1292,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 23.0018,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.3562,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.5832,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1586,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "quarter": 1,
+      "period": "2025Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.3845,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 23.8664,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.4766,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.8763,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0126,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "quarter": 2,
+      "period": "2025Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.8343,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 24.0155,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 6.5084,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.4669,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.6827,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "quarter": 3,
+      "period": "2025Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.7106,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 23.641,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.072,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.5529,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1174,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "quarter": 4,
+      "period": "2025Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.6139,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.9575,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.3463,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.9498,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.3675,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "quarter": 1,
+      "period": "2021Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 20.7931,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 44.4009,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.7874,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.8829,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.3938,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "quarter": 2,
+      "period": "2021Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 20.3944,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 44.9439,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0274,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.7623,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1466,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "quarter": 3,
+      "period": "2021Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 19.2847,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 43.6584,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0173,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.0344,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.2527,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "quarter": 4,
+      "period": "2021Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 15.8189,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 34.4081,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.9696,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.2969,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.2532,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "quarter": 1,
+      "period": "2022Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 18.2743,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 42.1824,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.0992,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.0258,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0334,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "quarter": 2,
+      "period": "2022Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 12.0733,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 27.1731,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.7854,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.5976,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9057,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "quarter": 3,
+      "period": "2022Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.4232,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.665,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.8963,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.7727,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.7797,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "quarter": 4,
+      "period": "2022Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 2.6291,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 4.5265,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0014,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.7311,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9674,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "quarter": 1,
+      "period": "2023Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.919,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 21.0355,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.1468,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.5115,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9318,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "quarter": 2,
+      "period": "2023Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.4474,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.1467,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.5882,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.6121,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.7624,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "quarter": 3,
+      "period": "2023Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.7549,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 19.4386,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.9863,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.2751,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0309,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "quarter": 4,
+      "period": "2023Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 3.1222,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 5.9243,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.046,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.4912,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0751,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "quarter": 1,
+      "period": "2024Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.7481,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.2294,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.7224,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.5605,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.054,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "quarter": 2,
+      "period": "2024Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.5325,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.0353,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.0877,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.694,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8897,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "quarter": 3,
+      "period": "2024Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 6.6774,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.4372,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.2991,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.05,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0081,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "quarter": 4,
+      "period": "2024Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 1.8311,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 3.5008,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.6511,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.1015,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.044,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "quarter": 1,
+      "period": "2025Q1",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 4.1693,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 8.3683,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.9446,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.9336,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0724,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "quarter": 2,
+      "period": "2025Q2",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 4.6546,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 10.7601,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0674,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.869,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1254,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "quarter": 3,
+      "period": "2025Q3",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.576,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.3202,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.3748,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.005,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8981,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "quarter": 4,
+      "period": "2025Q4",
+      "annualized": true,
+      "source": "MOPS",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.3605,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.2329,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.2547,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.5577,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8923,
+          "status": "Calculated"
+        }
+      }
+    }
+  ]
+}

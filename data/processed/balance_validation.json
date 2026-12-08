@@ -1,0 +1,1451 @@
+[
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2020Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 396514716.0,
+        "right_value": 396514716.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 396514716.0,
+        "right_value": 396514716.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2021Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 433756787.0,
+        "right_value": 433756787.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 433756787.0,
+        "right_value": 433756787.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2021Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 460814404.0,
+        "right_value": 460814404.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 460814404.0,
+        "right_value": 460814404.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2021Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 458584521.0,
+        "right_value": 458584521.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 458584521.0,
+        "right_value": 458584521.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2021Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 504152814.0,
+        "right_value": 504152814.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 504152814.0,
+        "right_value": 504152814.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2022Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 515772410.0,
+        "right_value": 515772410.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 515772410.0,
+        "right_value": 515772410.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2022Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 518857671.0,
+        "right_value": 518857671.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 518857671.0,
+        "right_value": 518857671.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2022Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 499943632.0,
+        "right_value": 499943632.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 499943632.0,
+        "right_value": 499943632.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2022Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 471164714.0,
+        "right_value": 471164714.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 471164714.0,
+        "right_value": 471164714.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2023Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 463932658.0,
+        "right_value": 463932658.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 463932658.0,
+        "right_value": 463932658.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2023Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 475007512.0,
+        "right_value": 475007512.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 475007512.0,
+        "right_value": 475007512.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2023Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 486348517.0,
+        "right_value": 486348517.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 486348517.0,
+        "right_value": 486348517.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2023Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 480081800.0,
+        "right_value": 480081800.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 480081800.0,
+        "right_value": 480081800.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2024Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 501352494.0,
+        "right_value": 501352494.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 501352494.0,
+        "right_value": 501352494.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2024Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 541498044.0,
+        "right_value": 541498044.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 541498044.0,
+        "right_value": 541498044.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2024Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 549405734.0,
+        "right_value": 549405734.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 549405734.0,
+        "right_value": 549405734.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2024Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 556523635.0,
+        "right_value": 556523635.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 556523635.0,
+        "right_value": 556523635.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2025Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 580095763.0,
+        "right_value": 580095763.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 580095763.0,
+        "right_value": 580095763.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2025Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 568612888.0,
+        "right_value": 568612888.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 568612888.0,
+        "right_value": 568612888.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2025Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 589194532.0,
+        "right_value": 589194532.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 589194532.0,
+        "right_value": 589194532.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2357",
+    "company_name": "華碩",
+    "period": "2025Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 631656719.0,
+        "right_value": 631656719.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 631656719.0,
+        "right_value": 631656719.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2020Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 49429157.0,
+        "right_value": 49429157.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 49429157.0,
+        "right_value": 49429157.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2021Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 58792052.0,
+        "right_value": 58792052.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 58792052.0,
+        "right_value": 58792052.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2021Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 59832635.0,
+        "right_value": 59832635.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 59832635.0,
+        "right_value": 59832635.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2021Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 59866019.0,
+        "right_value": 59866019.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 59866019.0,
+        "right_value": 59866019.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2021Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 69178190.0,
+        "right_value": 69178190.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 69178190.0,
+        "right_value": 69178190.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2022Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 71777597.0,
+        "right_value": 71777597.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 71777597.0,
+        "right_value": 71777597.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2022Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 64533736.0,
+        "right_value": 64533736.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 64533736.0,
+        "right_value": 64533736.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2022Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 55778673.0,
+        "right_value": 55778673.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 55778673.0,
+        "right_value": 55778673.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2022Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 63571849.0,
+        "right_value": 63571849.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 63571849.0,
+        "right_value": 63571849.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2023Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 66017520.0,
+        "right_value": 66017520.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 66017520.0,
+        "right_value": 66017520.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2023Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 62425940.0,
+        "right_value": 62425940.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 62425940.0,
+        "right_value": 62425940.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2023Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 87745159.0,
+        "right_value": 87745159.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 87745159.0,
+        "right_value": 87745159.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2023Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 82150420.0,
+        "right_value": 82150420.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 82150420.0,
+        "right_value": 82150420.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2024Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 110863119.0,
+        "right_value": 110863119.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 110863119.0,
+        "right_value": 110863119.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2024Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 106319053.0,
+        "right_value": 106319053.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 106319053.0,
+        "right_value": 106319053.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2024Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 131888673.0,
+        "right_value": 131888673.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 131888673.0,
+        "right_value": 131888673.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2024Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 111286908.0,
+        "right_value": 111286908.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 111286908.0,
+        "right_value": 111286908.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2025Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 150058690.0,
+        "right_value": 150058690.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 150058690.0,
+        "right_value": 150058690.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2025Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 154887276.0,
+        "right_value": 154887276.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 154887276.0,
+        "right_value": 154887276.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2025Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 145795235.0,
+        "right_value": 145795235.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 145795235.0,
+        "right_value": 145795235.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2376",
+    "company_name": "技嘉",
+    "period": "2025Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 156125596.0,
+        "right_value": 156125596.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 156125596.0,
+        "right_value": 156125596.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2020Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 78397515.0,
+        "right_value": 78397515.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 78397515.0,
+        "right_value": 78397515.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2021Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 82034099.0,
+        "right_value": 82034099.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 82034099.0,
+        "right_value": 82034099.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2021Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 90603085.0,
+        "right_value": 90603085.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 90603085.0,
+        "right_value": 90603085.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2021Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94801178.0,
+        "right_value": 94801178.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94801178.0,
+        "right_value": 94801178.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2021Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 101459590.0,
+        "right_value": 101459590.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 101459590.0,
+        "right_value": 101459590.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2022Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 107215593.0,
+        "right_value": 107215593.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 107215593.0,
+        "right_value": 107215593.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2022Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94356118.0,
+        "right_value": 94356118.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94356118.0,
+        "right_value": 94356118.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2022Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 79009333.0,
+        "right_value": 79009333.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 79009333.0,
+        "right_value": 79009333.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2022Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 86852903.0,
+        "right_value": 86852903.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 86852903.0,
+        "right_value": 86852903.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2023Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 93710797.0,
+        "right_value": 93710797.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 93710797.0,
+        "right_value": 93710797.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2023Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 93720208.0,
+        "right_value": 93720208.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 93720208.0,
+        "right_value": 93720208.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2023Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 98978912.0,
+        "right_value": 98978912.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 98978912.0,
+        "right_value": 98978912.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2023Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 90523814.0,
+        "right_value": 90523814.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 90523814.0,
+        "right_value": 90523814.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2024Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94972583.0,
+        "right_value": 94972583.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 94972583.0,
+        "right_value": 94972583.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2024Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 102610839.0,
+        "right_value": 102610839.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 102610839.0,
+        "right_value": 102610839.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2024Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 104897576.0,
+        "right_value": 104897576.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 104897576.0,
+        "right_value": 104897576.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2024Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 96620482.0,
+        "right_value": 96620482.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 96620482.0,
+        "right_value": 96620482.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2025Q1",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 110063116.0,
+        "right_value": 110063116.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 110063116.0,
+        "right_value": 110063116.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2025Q2",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 120727917.0,
+        "right_value": 120727917.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 120727917.0,
+        "right_value": 120727917.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2025Q3",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 122592420.0,
+        "right_value": 122592420.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 122592420.0,
+        "right_value": 122592420.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  {
+    "company_code": "2377",
+    "company_name": "微星",
+    "period": "2025Q4",
+    "checks": [
+      {
+        "equation": "資產總額 = 負債總額 + 權益總額",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 120954606.0,
+        "right_value": 120954606.0,
+        "difference": 0.0
+      },
+      {
+        "equation": "資產總額 = 負債及權益總計",
+        "status": "Passed",
+        "reason": null,
+        "left_value": 120954606.0,
+        "right_value": 120954606.0,
+        "difference": 0.0
+      }
+    ]
+  }
+]

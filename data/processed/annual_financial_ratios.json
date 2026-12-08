@@ -1,0 +1,482 @@
+{
+  "description": "年度財務比率",
+  "calculation_basis": {
+    "income": "四季單季損益加總",
+    "average_balance": "年初與年末資產負債表餘額平均",
+    "roa": "全年淨利 / 平均總資產",
+    "roe": "全年淨利 / 平均權益",
+    "inventory_turnover": "全年營業成本 / 平均存貨",
+    "receivables_turnover": "全年營收 / 平均應收帳款",
+    "total_asset_turnover": "全年營收 / 平均總資產"
+  },
+  "record_count": 15,
+  "calculated_metrics": 75,
+  "unavailable_metrics": 0,
+  "records": [
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2021,
+      "period": "2021",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.3491,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.2158,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.2115,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.6519,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1885,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2022,
+      "period": "2022",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 3.4515,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 7.112,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 2.9895,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.2375,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1016,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2023,
+      "period": "2023",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 3.7613,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 7.364,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.0907,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 5.851,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.0141,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2024,
+      "period": "2024",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 6.606,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.3122,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.512,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.4912,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.1327,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2357",
+      "company_name": "華碩",
+      "year": 2025,
+      "period": "2025",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.116,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 16.2138,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.5818,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 6.3412,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.2438,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2021,
+      "period": "2021",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 22.4862,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 41.0842,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.4151,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 13.034,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.0556,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2022,
+      "period": "2022",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.8453,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 17.7945,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 3.7483,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 8.5986,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.616,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2023,
+      "period": "2023",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 6.5619,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 12.943,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.6732,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.075,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.8772,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2024,
+      "period": "2024",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 11.12,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 23.1257,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 6.4528,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 11.9,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.7414,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2376",
+      "company_name": "技嘉",
+      "year": 2025,
+      "period": "2025",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 9.9357,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 22.8495,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.6937,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 10.808,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.52,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2021,
+      "period": "2021",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 18.8161,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 40.961,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.0003,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.907,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.2441,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2022,
+      "period": "2022",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 10.5808,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 20.8685,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.6013,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 7.5163,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 1.9161,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2023,
+      "period": "2023",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 8.4937,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 15.283,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 5.1083,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.3617,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.063,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2024,
+      "period": "2024",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 7.2594,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 13.1829,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.9443,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.0722,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.1146,
+          "status": "Calculated"
+        }
+      }
+    },
+    {
+      "company_code": "2377",
+      "company_name": "微星",
+      "year": 2025,
+      "period": "2025",
+      "annual": true,
+      "income_basis": "四季單季損益加總",
+      "balance_basis": "年初與年末餘額平均",
+      "metrics": {
+        "roa_percent": {
+          "value": 5.2835,
+          "status": "Calculated"
+        },
+        "roe_percent": {
+          "value": 10.696,
+          "status": "Calculated"
+        },
+        "inventory_turnover": {
+          "value": 4.8446,
+          "status": "Calculated"
+        },
+        "receivables_turnover": {
+          "value": 9.1864,
+          "status": "Calculated"
+        },
+        "total_asset_turnover": {
+          "value": 2.116,
+          "status": "Calculated"
+        }
+      }
+    }
+  ]
+}

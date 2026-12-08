@@ -1,0 +1,165 @@
+{
+  "validator": "PESTEL Final Validator V1",
+  "validated_at": "2026-12-08T16:58:25.074928+00:00",
+  "project": "MSI Company Analysis Agent",
+  "input_evidence_count": 21,
+  "cbc_summary_loaded": true,
+  "factor_count": 6,
+  "item_count": 20,
+  "items_with_provenance": 20,
+  "provenance_coverage": 1.0,
+  "checked_references": 21,
+  "status": "PASS_WITH_WARNINGS",
+  "issue_counts": {
+    "WARNING": 20
+  },
+  "issues": [
+    {
+      "severity": "WARNING",
+      "code": "INFERENCE_IN_SOURCE_FACTS",
+      "factor": "Political",
+      "item": "台灣戰略性高科技貨品出口管制",
+      "detail": "source_facts 可能混入推論語句：微星產品涉及電腦、顯示卡及高效能運算相關硬體；若特定產品或交易落入管制清單，可能增加出口審查、文件及交貨安排成本。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "INFERENCE_IN_SOURCE_FACTS",
+      "factor": "Political",
+      "item": "美國對中國先進運算晶片與半導體相關產品的出口管制",
+      "detail": "source_facts 可能混入推論語句：微星銷售顯示卡、電腦及相關硬體，部分產品可能使用美國原產或受美國出口管制規範的晶片。若產品規格、最終用途、目的地或交易對象符合管制條件，可能增加出口許可、客戶審查、供應鏈調整及市場銷售限制的風險。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "SUMMARY_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "Executive summary",
+      "detail": "摘要出現未在目前證據文字中找到的數字／日期：1916。請人工確認是否有其他資料來源。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "SUMMARY_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "Executive summary",
+      "detail": "摘要出現未在目前證據文字中找到的數字／日期：2.86%。請人工確認是否有其他資料來源。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "SUMMARY_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "Executive summary",
+      "detail": "摘要出現未在目前證據文字中找到的數字／日期：31.1916。請人工確認是否有其他資料來源。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：28.0235。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：29.8063。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：6.36%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：31.1576。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：4.53%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：3.06%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "台幣持續貶值對進口成本與毛利的影響",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：32.111。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：1916。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：2.86%。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：31.1916。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "FACT_NUMBER_NOT_IN_EVIDENCE",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "source_facts 出現未在目前證據文字中找到的數字／日期：32.1110。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "INVALID_IMPACT",
+      "factor": "Economic",
+      "item": "2025年新臺幣升值對成本與收入的雙向效應",
+      "detail": "impact 值不在預期集合：'Unclear'。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "INFERENCE_IN_SOURCE_FACTS",
+      "factor": "Technological",
+      "item": "AI PC與終端裝置整合提升產品差異化",
+      "detail": "source_facts 可能混入推論語句：微星2025年營業報告表示公司積極拓展AI PC領域；官方AI產品頁面介紹搭載Intel Core Ultra處理器與NVIDIA GeForce RTX 50系列顯示卡的AI PC，並提供AI Engine等軟體功能。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "INVALID_IMPACT",
+      "factor": "Technological",
+      "item": "AI PC與終端裝置整合提升產品差異化",
+      "detail": "impact 值不在預期集合：'Unclear'。"
+    },
+    {
+      "severity": "WARNING",
+      "code": "INFERENCE_IN_SOURCE_FACTS",
+      "factor": "Legal",
+      "item": "歐盟REACH化學物質管理與供應鏈資訊義務",
+      "detail": "source_facts 可能混入推論語句：歐盟REACH Regulation (EC) No 1907/2006建立化學物質註冊、評估、授權及限制制度；對符合條件的高度關注物質（SVHC）及物品，可能產生供應鏈資訊傳遞等義務。"
+    }
+  ],
+  "limitations": [
+    "此工具是規則式驗證，不是完整語意查核；數字比對採證據全文 token 集合，可能有誤報或漏報。",
+    "source_facts 的文字是否忠實轉述原始來源，仍需人工閱讀來源頁面確認。",
+    "CBC 匯率資料若未保留原始中央銀行 URL、擷取日期及計算方法，仍需補齊來源中繼資料。",
+    "impact、likelihood、confidence 與策略回應屬分析判斷，不是來源直接證明的客觀事實。"
+  ],
+  "recommendation": "先處理所有 ERROR，再人工檢視 WARNING；不要因 PASS 就宣稱所有分析結論已獲官方來源證實。"
+}

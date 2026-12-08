@@ -1,0 +1,73 @@
+{
+  "reviewer": "Analysis Report Reviewer",
+  "version": "1.0",
+  "reviewed_at": "2026-12-08T23:38:53+08:00",
+  "source_report": "backend\\ai\\analysis_results\\stage_3_synthesis_v2.json",
+  "source_data": "frontend\\public\\data\\annual_financial_data.json",
+  "overall_status": "Needs Revision",
+  "summary": {
+    "total_findings": 6,
+    "passed": 2,
+    "warnings": 3,
+    "errors": 1
+  },
+  "findings": [
+    {
+      "severity": "PASS",
+      "code": "DATA_COMPLETE",
+      "title": "年度財務資料完整",
+      "detail": "三家公司 2021–2025 年資料均存在。",
+      "evidence": []
+    },
+    {
+      "severity": "ERROR",
+      "code": "LIMITATION_CONTRADICTION",
+      "title": "限制條件與報告內容矛盾",
+      "detail": "報告宣稱缺少競爭對手同類指標，但 peer_comparison 已包含同業比較。請確認限制條件是否過時或描述錯誤。",
+      "evidence": [
+        "未提供產業平均值或競爭對手的同類指標，無法進行相對競爭力評估。",
+        "peer_comparison 項目數：4"
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "code": "BAD_DEBT_INFERENCE",
+      "title": "壞帳風險推論缺少直接證據",
+      "detail": "應收帳款週轉率不能單獨證明壞帳風險增加。建議補充逾期應收帳款、備抵損失、信用減損或帳齡資料，否則應改成較保守的描述。",
+      "evidence": [
+        "存貨與應收帳款週轉率下降，增加資金佔用與壞帳風險",
+        "2022 年存貨週轉率降至 3.7483 次，應收帳款週轉率降至 8.5986 次。"
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "code": "HISTORICAL_LOW_WITH_RECOVERY",
+      "title": "技嘉存貨週轉率使用歷史低點作為風險證據",
+      "detail": "報告引用 2022 年低點，但 2025 年數值已高於 2022 年（3.75 → 5.69）。應明確交代後續恢復情況，避免讓讀者誤以為指標仍持續惡化。",
+      "evidence": [
+        "存貨與應收帳款週轉率下降，增加資金佔用與壞帳風險",
+        "2022 年存貨週轉率降至 3.7483 次，應收帳款週轉率降至 8.5986 次。"
+      ]
+    },
+    {
+      "severity": "WARNING",
+      "code": "HISTORICAL_LOW_WITH_RECOVERY",
+      "title": "技嘉應收帳款週轉率使用歷史低點作為風險證據",
+      "detail": "報告引用 2022 年低點，但 2025 年數值已高於 2022 年（8.60 → 10.81）。應明確交代後續恢復情況，避免讓讀者誤以為指標仍持續惡化。",
+      "evidence": [
+        "存貨與應收帳款週轉率下降，增加資金佔用與壞帳風險",
+        "2022 年存貨週轉率降至 3.7483 次，應收帳款週轉率降至 8.5986 次。"
+      ]
+    },
+    {
+      "severity": "PASS",
+      "code": "WATCHLIST_HAS_RECOVERY_CONTEXT",
+      "title": "技嘉觀察事項有交代後續恢復",
+      "detail": "觀察事項提及 2022 年低點後的恢復情形，時間脈絡較完整。",
+      "evidence": [
+        "存貨週轉率年度數值：[4.4151, 3.7483, 4.6732, 6.4528, 5.6937]"
+      ]
+    }
+  ],
+  "disclaimer": "本工具以規則與財務資料進行初步檢查，無法完整理解所有語意、因果關係或產業背景。WARNING 與 ERROR 項目應由使用者人工確認；Passed 不代表整份報告已獲得事實查證。"
+}

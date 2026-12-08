@@ -1,0 +1,20 @@
+{
+  "reviewer": "PESTEL Reviewer V2",
+  "reviewed_at": "2026-12-08T16:56:26.550068+00:00",
+  "seed_evidence_count": 21,
+  "cbc_summary_loaded": true,
+  "total_items": 20,
+  "provenance_linked_items": 20,
+  "provenance_unmatched_items": 0,
+  "unmatched_items": [],
+  "fixes": [
+    "Economic items now link to the separate CBC annual summary file.",
+    "REACH topic aliases now match the original seed topic."
+  ],
+  "warnings": [
+    "CBC URL/date are copied only if present in cbc_usd_twd_annual_summary.json; no URL is fabricated.",
+    "Check that the CBC summary file itself retains its original Central Bank source URL and collection date."
+  ],
+  "backup_file": "data\\processed\\pestel_analysis.pre_v2_20261209_005626.json",
+  "output_file": "data\\processed\\pestel_analysis.json"
+}

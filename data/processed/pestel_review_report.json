@@ -1,0 +1,24 @@
+{
+  "reviewer": "PESTEL Reviewer V1",
+  "reviewed_at": "2026-12-08T16:48:40.298759+00:00",
+  "input_evidence_count": 21,
+  "factor_count": 6,
+  "total_items": 20,
+  "provenance_linked_items": 17,
+  "provenance_unmatched_items": 3,
+  "changes": [
+    "修正經濟面摘要：明確指出2025年新臺幣升值，不再描述為匯率持續走高。",
+    "修正2025匯率項目標題、事實敘述及不確定性。",
+    "修正環境面摘要：避免宣稱排放逐年下降，並如實指出再生能源占比下降。",
+    "修正再生能源項目：區分用電量增加與占比下降。",
+    "補入原始證據集中已有的REACH主題，並明確標示適用性待產品層級確認。"
+  ],
+  "warnings": [
+    "本工具只複製seed中實際存在的來源欄位；若seed沒有URL或日期，輸出不會自行補造。",
+    "REACH項目的法規摘要為通用描述；請核對seed內REACH證據與來源連結。",
+    "本Reviewer不是法律意見，也不代表已確認微星產品實際適用或違反相關法規。",
+    "未配對到證據的項目仍保留原分析，但會以空的evidence_refs標示，需人工補查。"
+  ],
+  "backup_file": "data\\processed\\pestel_analysis.backup_20261209_004840.json",
+  "output_file": "data\\processed\\pestel_analysis.json"
+}

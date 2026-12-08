@@ -1,0 +1,293 @@
+{
+  "project": "MSI Company Analysis Agent",
+  "generated_at": "2026-12-09T00:36:07+08:00",
+  "scope": {
+    "company": "微星科技（2377）",
+    "period": "以2021–2025為主要分析期間；法規與政策另記公告／生效日期",
+    "note": "本檔是第一批可追溯的 PESTEL 證據種子資料，不代表六個面向已全部完成。"
+  },
+  "evidence": [
+    {
+      "factor": "Political",
+      "topic": "台灣戰略性高科技貨品出口管制",
+      "fact": "經濟部《戰略性高科技貨品輸出入管理辦法》規範戰略性高科技貨品輸出入；符合規範的貨品出口前須向主管機關申請輸出許可。",
+      "published_or_updated": "2023-10-31",
+      "source_name": "經濟部主管法規共用系統",
+      "source_url": "https://law.moea.gov.tw/EngLawContent.aspx?id=10596",
+      "relevance_to_msi": "微星產品涉及電腦、顯示卡及高效能運算相關硬體；若特定產品或交易落入管制清單，可能增加出口審查、文件及交貨安排成本。",
+      "interpretation_type": "Potential risk",
+      "limitations": "不能據此推定微星所有產品均受管制；需逐項核對管制清單、規格、目的地與交易對象。",
+      "quality": "Verified source; company impact requires product-level verification"
+    },
+    {
+      "factor": "Social",
+      "topic": "台灣電競消費與硬體支出",
+      "fact": "教育部體育署調查資料顯示，電競消費支出由108年的7.4205億元，增加至112年的9.8804億元；112年硬體設備支出約6.3386億元，為各電競消費項目最高。",
+      "published_or_updated": "112年度調查報告（報告頁面標示電競消費支出趨勢）",
+      "source_name": "教育部體育署《我國民眾運動消費支出調查報告》",
+      "source_url": "https://www.sa.gov.tw/Resource/1/1/1/8747/112%E5%B9%B4%E5%BA%A6%E6%88%91%E5%9C%8B%E6%B0%91%E7%9C%BE%E9%81%8B%E5%8B%95%E6%B6%88%E8%B2%BB%E6%94%AF%E5%87%BA%E8%AA%BF%E6%9F%A5%E5%A0%B1%E5%91%8A-FINAL.pdf",
+      "relevance_to_msi": "電競硬體消費是微星電競筆電、桌機、顯示卡及周邊產品的潛在需求背景。",
+      "interpretation_type": "Market demand context",
+      "limitations": "電競硬體支出不等於微星營收或市占率；調查年度與本專案財務年度需清楚標示。",
+      "quality": "Verified source; not company-specific"
+    },
+    {
+      "factor": "Social",
+      "topic": "台灣玩家使用平台概況",
+      "fact": "僑務委員會轉述 MIC 以2024年資料進行的調查：台灣網路使用者中，26%使用個人電腦玩遊戲；手機遊戲仍是最普遍的平台。",
+      "published_or_updated": "2025-11-15",
+      "source_name": "僑務委員會轉述 MIC 調查",
+      "source_url": "https://www.ocac.gov.tw/OCAC/Eng/Pages/Detail.aspx?nodeid=329&pid=81271612",
+      "relevance_to_msi": "顯示 PC 遊戲是遊戲市場的一部分，但不是唯一或最大平台；可用來避免高估電競 PC 的整體消費需求。",
+      "interpretation_type": "Market demand context",
+      "limitations": "屬網路使用者平台使用比例，不是 PC 硬體購買率，也不能直接推算微星需求。",
+      "quality": "Secondary report of MIC survey"
+    },
+    {
+      "factor": "Technological",
+      "topic": "AI與半導體產業發展",
+      "fact": "經濟部資料指出，2025年台灣半導體產值約6.8384兆元，AI產業產值約2.1203兆元；政府並持續推動先進封裝、矽光子及AI產業應用。",
+      "published_or_updated": "2026年度政策／產業資料（涵蓋2025年）",
+      "source_name": "經濟部五大信賴產業資料",
+      "source_url": "https://www.moea.gov.tw/MNS/populace/content/wHandMenuFile.ashx?file_id=38766",
+      "relevance_to_msi": "AI運算需求可能帶動GPU、電腦硬體及相關系統需求，也提高產品規格、散熱、電源與研發競爭要求。",
+      "interpretation_type": "Technology opportunity and competitive pressure",
+      "limitations": "半導體與AI產值不是微星可取得的市場規模；微星受益程度仍需以公司產品組合、營收與出貨資料驗證。",
+      "quality": "Verified source; company impact is analytical inference"
+    },
+    {
+      "factor": "Technological",
+      "topic": "AI伺服器與資訊電子產業成長",
+      "fact": "經濟部指出，113年電腦電子產品及光學製品業營收年增34.1%，並提及AI伺服器出貨增加是重要成長動能。",
+      "published_or_updated": "2026-06-05（統計涵蓋民國113年）",
+      "source_name": "經濟部統計處：我國資訊電子產業營運及群聚分布概況",
+      "source_url": "https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=125695",
+      "relevance_to_msi": "反映台灣資訊電子供應鏈的技術與需求重心向AI伺服器及高效能運算移動；可作為產業技術環境背景。",
+      "interpretation_type": "Industry technology trend",
+      "limitations": "此產業分類涵蓋多種產品與廠商，不可直接視為微星伺服器營收或成長率。",
+      "quality": "Verified source; industry-level"
+    },
+    {
+      "factor": "Environmental",
+      "topic": "台灣碳費制度",
+      "fact": "台灣碳費一般費率為每公噸二氧化碳當量新台幣300元；優惠費率依減量計畫及適用條件為每公噸50元或100元，制度自2025-01-01起生效。",
+      "published_or_updated": "2024-10-21公告；2025-01-01生效",
+      "source_name": "環境部碳費徵收費率公告",
+      "source_url": "https://oaout.moenv.gov.tw/law/EngLawContent.aspx?id=340&lan=E&media=print",
+      "relevance_to_msi": "若微星自有或供應鏈相關廠區屬法定徵收對象，碳排與用電管理可能影響營運成本；也可能增加供應鏈碳資料管理要求。",
+      "interpretation_type": "Potential cost and transition pressure",
+      "limitations": "碳費並非對所有企業一律徵收；須確認排放門檻、列管對象及微星實際廠區／供應鏈暴露。",
+      "quality": "Verified regulation; applicability to MSI not yet verified"
+    },
+    {
+      "factor": "Legal",
+      "topic": "戰略性高科技貨品輸出許可",
+      "fact": "經濟部規定，輸出戰略性高科技貨品前，出口人須向國際貿易署或指定機關申請輸出許可；許可一般有效六個月，特定條件下可延長。",
+      "published_or_updated": "2023-10-31",
+      "source_name": "經濟部《戰略性高科技貨品輸出入管理辦法》",
+      "source_url": "https://law.moea.gov.tw/EngLawContent.aspx?id=10596",
+      "relevance_to_msi": "若產品規格、目的地或交易對象涉及管制，可能影響出口程序、交期與合規成本。",
+      "interpretation_type": "Compliance requirement",
+      "limitations": "須按產品技術規格與交易情境判定，不可直接認定微星一般消費性產品都需要許可。",
+      "quality": "Verified regulation; applicability requires item-level review"
+    },
+    {
+      "factor": "Legal",
+      "topic": "碳費徵收法規與適用門檻",
+      "fact": "環境部法規規定，碳費適用於依法須盤查、登錄及查驗，且全廠（場）直接排放與用電間接排放合計達法定門檻的排放源；法規門檻為年排放量超過25,000公噸二氧化碳當量。",
+      "published_or_updated": "2024-08-29公布；2026-09-01修正",
+      "source_name": "環境部《碳費收費辦法》",
+      "source_url": "https://oaout.moenv.gov.tw/law/EngLawContent.aspx?id=371&lan=E",
+      "relevance_to_msi": "提供判斷微星台灣廠區是否可能負有碳費申報與繳納義務的法律依據。",
+      "interpretation_type": "Legal compliance threshold",
+      "limitations": "仍需取得微星各適用排放源的盤查數據與列管狀態，才能判定實際義務。",
+      "quality": "Verified regulation; company applicability not yet verified"
+    },
+    {
+      "factor": "Political",
+      "topic": "美國對中國先進運算晶片與半導體相關產品的出口管制",
+      "fact": "美國商務部工業安全局（BIS）自2022年起對特定先進運算晶片、含有受管制晶片的電腦產品，以及部分半導體製造設備實施出口管制；2023年及2024年又發布更新與補充規則，調整管制範圍及合規要求。",
+      "published_or_updated": "主要政策節點：2022-10-07、2023-10-17、2024-12-02",
+      "source_name": "美國商務部工業安全局（BIS）",
+      "source_url": "https://www.bis.gov/press-release/bis-updated-public-information-page-export-controls-imposed-advanced-computing-semiconductor",
+      "additional_sources": [
+        "https://www.bis.gov/press-release/commerce-releases-clarifications-export-control-rules-restrict-prcs-access-advanced-computing",
+        "https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military"
+      ],
+      "relevance_to_msi": "微星銷售顯示卡、電腦及相關硬體，部分產品可能使用美國原產或受美國出口管制規範的晶片。若產品規格、最終用途、目的地或交易對象符合管制條件，可能增加出口許可、客戶審查、供應鏈調整及市場銷售限制的風險。",
+      "interpretation_type": "Geopolitical and trade-policy risk",
+      "limitations": "不能推定微星所有顯示卡、筆電或桌機都受到限制。BIS規則有特定技術門檻、產品分類、目的地及最終用途條件；必須逐項核對產品規格與交易情境。本證據說明的是政策風險，不代表已證實微星遭受直接禁運或營收損失。",
+      "quality": "Verified policy source; MSI-specific exposure not yet verified"
+    },
+    {
+      "factor": "Environmental",
+      "topic": "微星集團溫室氣體排放與減碳進度",
+      "fact": "微星官方氣候資訊揭露：以總部及主要製造據點口徑，範疇1+2排放量由2022年基準46,724公噸CO2e，降至2025年的10,656公噸CO2e；另列入合併財務報表全部實體的2025年範疇1+2排放量為12,240公噸CO2e。官方頁面列示全部合併實體2025年排放量較基準年減少74%。",
+      "published_or_updated": "2025年度數據；官方網站於2026年更新",
+      "source_name": "微星科技官方永續網站－Climate Change",
+      "source_url": "https://csr.msi.com/global/Climate-Change",
+      "relevance_to_msi": "這是微星自身的環境績效，可用來評估公司減碳進度、能源轉型與氣候管理能力；也可作為面對碳費、客戶供應鏈減碳要求時的公司層級背景。",
+      "interpretation_type": "Company environmental performance",
+      "limitations": "必須區分「總部及主要製造據點」與「合併財務報表全部實體」兩種盤查邊界，不可把不同邊界的數值直接串成同一時間序列。排放下降也不等於已完全消除供應鏈排放。",
+      "quality": "Official company disclosure"
+    },
+    {
+      "factor": "Environmental",
+      "topic": "微星再生能源使用與用電趨勢",
+      "fact": "微星官方2025年度環境政策資料列示：2025年總用電量84,686.42 MWh，再生能源用電量68,044.2 MWh，再生能源占總用電量81.52%；2024年再生能源占比為83.2%，2023年為24.9%。",
+      "published_or_updated": "2025年度數據；官方網站於2026-07-17更新",
+      "source_name": "微星科技官方永續網站－Environmental Sustainability Policy",
+      "source_url": "https://csr.msi.com/tw/Environmental-Sustainability-Policy",
+      "relevance_to_msi": "再生能源使用有助降低營運用電的碳排強度，並回應國際品牌客戶與供應鏈對低碳製造的要求。同時，總用電量上升代表節能效率與營運規模仍需一起觀察。",
+      "interpretation_type": "Company environmental performance and transition",
+      "limitations": "再生能源占比由2024年的83.2%降至2025年的81.52%，但再生能源用電量仍增加；應同時觀察總用電量、再生能源用電量與占比，不宜只看單一百分比。",
+      "quality": "Official company disclosure"
+    },
+    {
+      "factor": "Environmental",
+      "topic": "微星用水與廢棄物管理績效",
+      "fact": "微星官方2025年度環境政策資料列示：總用水量較前一年度減少4.93%；廢棄物總量較前一年度增加17.95%。",
+      "published_or_updated": "2025年度數據；官方網站於2026-07-17更新",
+      "source_name": "微星科技官方永續網站－Environmental Sustainability Policy",
+      "source_url": "https://csr.msi.com/tw/Environmental-Sustainability-Policy",
+      "relevance_to_msi": "用水與廢棄物管理會影響製造據點的資源效率、環境合規與營運管理；廢棄物增加值得進一步追蹤其來源、分類及是否隨產量變動。",
+      "interpretation_type": "Company environmental performance",
+      "limitations": "目前這筆資料只有年度變動率，沒有在本筆證據中列出各類廢棄物絕對量及營運產量基準；不能單憑廢棄物總量增加就判定管理惡化。",
+      "quality": "Official company disclosure"
+    },
+    {
+      "factor": "Technological",
+      "topic": "微星研發投入與AI技術研發方向",
+      "fact": "微星2025年合併財務報表列示研究發展費用為新台幣5,219,959仟元，2024年為5,139,124仟元，增加約1.57%。微星2025年營業報告指出，未來研發將持續投入AI應用、雲端運算及綠色設計，並強化AI軟硬體整合。",
+      "published_or_updated": "2025年度財報及2025年營業報告",
+      "source_name": "微星科技2025年度合併財務報告及2026年股東會議事手冊",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/financial/114Q4_AIA.pdf",
+      "additional_sources": [
+        "https://storage-asset.msi.com/file/pdf/investor/book/2026-Handbook.pdf"
+      ],
+      "relevance_to_msi": "研發投入是微星維持主機板、顯示卡、電競產品及AI相關產品競爭力的重要資源。AI、雲端運算與軟硬體整合也顯示公司正將研發方向延伸至新興運算需求。",
+      "interpretation_type": "Company R&D investment and technology strategy",
+      "limitations": "研發費用增加不必然代表研發效率或技術成果同步提高；營業報告中的研發方向屬公司策略揭露，不等於已實現的營收或市占率。",
+      "quality": "Official company financial and business disclosures"
+    },
+    {
+      "factor": "Technological",
+      "topic": "微星AI伺服器產品與資料中心市場布局",
+      "fact": "微星於2025年公開展示採用NVIDIA MGX及DGX參考架構的AI解決方案，並於2025年8月公布搭載NVIDIA RTX PRO 6000 Blackwell Server Edition GPU的4U CG480-S5063與2U CG290-S3063 AI伺服器產品。",
+      "published_or_updated": "2025-05-19、2025-08-26",
+      "source_name": "微星官方產品新聞",
+      "source_url": "https://www.msi.com/news/detail/MSI-Unveils-Next-Level-AI-Solutions-Using--NVIDIA-MGX-and-DGX-Station-at-COMPUTEX-2025-146296",
+      "additional_sources": [
+        "https://www.msi.com/news/detail/MSI-Expands-NVIDIA-RTX-PRO-Server-Lineup---Accelerated-by-RTX-PRO-6000-Blackwell-Server-Edition-GPU-146930"
+      ],
+      "relevance_to_msi": "顯示微星正將既有主機板、顯示卡及系統整合能力延伸至企業級AI伺服器與資料中心市場，有機會擴大產品組合，但也需要面對伺服器品牌、系統整合商及大型供應商競爭。",
+      "interpretation_type": "Company product development and market positioning",
+      "limitations": "產品發布證明公司具備相關產品布局，不代表已取得特定訂單、出貨規模、獲利能力或市場份額；這些仍需財報或營運資料驗證。",
+      "quality": "Official company product announcements"
+    },
+    {
+      "factor": "Technological",
+      "topic": "微星AI PC與終端裝置AI整合",
+      "fact": "微星2025年營業報告表示公司積極拓展AI PC領域；官方AI產品頁面介紹搭載Intel Core Ultra處理器與NVIDIA GeForce RTX 50系列顯示卡的AI PC，並提供AI Engine等軟體功能。",
+      "published_or_updated": "2025年度營業報告；官方產品頁面現行資訊",
+      "source_name": "微星2025年營業報告及官方AI產品介紹",
+      "source_url": "https://tw.msi.com/Landing/Artificial-Intelligence",
+      "additional_sources": [
+        "https://storage-asset.msi.com/file/pdf/investor/book/2026-Handbook.pdf"
+      ],
+      "relevance_to_msi": "AI PC讓微星能把AI運算能力整合進電競、創作者及商務電腦產品，有助於產品差異化，也使公司必須持續跟進CPU、GPU、NPU與本地端AI軟體生態。",
+      "interpretation_type": "Company product strategy",
+      "limitations": "官方產品介紹只能證明產品功能與布局，不能直接證明消費者採用率、AI PC銷售占比或對公司獲利的實際貢獻。",
+      "quality": "Official company disclosure and product information"
+    },
+    {
+      "factor": "Social",
+      "topic": "微星員工培訓與人才發展",
+      "fact": "微星2025年永續報告指出，2024年員工滿意度調查回覆率為87.6%，每位員工平均接受17小時訓練，較2023年增加9.6%。公司透過MSI University、專業訓練、語言課程及職涯發展計畫培養人才。",
+      "published_or_updated": "2025年永續報告；員工資料涵蓋2024年",
+      "source_name": "微星科技2025年永續報告",
+      "source_url": "https://storage-asset.msi.com/file/pdf/2025_msi_csr_eng.pdf",
+      "relevance_to_msi": "電腦硬體與AI產品市場變化快速，員工技能更新與研發、技術、管理人才培育有助於公司因應產品技術轉型及全球營運需求。",
+      "interpretation_type": "Company workforce and talent development",
+      "limitations": "員工平均訓練時數與滿意度調查回覆率不能直接證明訓練成效、員工滿意程度或留任率；報告所列訓練時數為公司揭露數據，仍需搭配離職率及人才結構觀察。",
+      "quality": "Official company sustainability disclosure"
+    },
+    {
+      "factor": "Social",
+      "topic": "微星員工家庭照顧與育嬰留職停薪復職",
+      "fact": "微星2025年度股東會年報指出，2025年符合生育／育嬰留職停薪申請資格的員工共211人，實際申請135人；育嬰留職停薪（含留職停薪）復職率為90.7%。公司並提供彈性工時、哺乳室、產假及家庭照顧假等措施。",
+      "published_or_updated": "2025年度資料；刊載於2026年股東會年報",
+      "source_name": "微星科技2025年度股東會年報",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "relevance_to_msi": "家庭友善措施與復職率可作為公司人才留任、職場包容及員工福利的觀察指標，對維持研發與全球營運人才具有間接重要性。",
+      "interpretation_type": "Company employee well-being and retention context",
+      "limitations": "90.7%是報告年度應復職員工中的復職比例，不是所有員工的留任率；申請資格人數與實際申請人數也不能解讀為員工生育意願或公司整體人口結構。",
+      "quality": "Official company annual report"
+    },
+    {
+      "factor": "Social",
+      "topic": "微星職業安全衛生與員工健康",
+      "fact": "微星2025年度股東會年報揭露，2025年員工及承攬商安全衛生相關訓練共139,180.5小時；公司設有職業安全衛生管理單位、職業安全衛生委員會及醫療照護單位，並取得ISO 45001職業安全衛生管理系統認證（證書效期2025至2028年）。",
+      "published_or_updated": "2025年度資料；刊載於2026年股東會年報",
+      "source_name": "微星科技2025年度股東會年報",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "relevance_to_msi": "職業安全衛生制度有助於降低製造及辦公場所的職業風險，維持員工健康、營運穩定與雇主責任。",
+      "interpretation_type": "Company occupational health and safety",
+      "limitations": "訓練總時數不能直接代表事故率較低；需搭配職災件數、失能傷害頻率及各廠區資料判讀。",
+      "quality": "Official company annual report"
+    },
+    {
+      "factor": "Legal",
+      "topic": "歐盟RoHS有害物質限制要求",
+      "fact": "歐盟RoHS指令2011/65/EU限制電子電機設備中鉛、汞、鎘、六價鉻、多溴聯苯、多溴二苯醚及特定鄰苯二甲酸酯等受限物質的使用，產品須符合適用的均質材料濃度限值及相關符合性要求。",
+      "published_or_updated": "指令2011/65/EU；後續修正與豁免依歐盟官方法規資料庫更新",
+      "source_name": "歐盟 EUR-Lex：Directive 2011/65/EU (RoHS)",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2011/65/oj",
+      "relevance_to_msi": "微星銷售主機板、顯示卡、筆記型電腦、桌上型電腦及周邊等電子電機產品；若產品投放歐盟市場，需管理材料成分、供應商聲明、技術文件及符合性要求。",
+      "interpretation_type": "Product compliance requirement",
+      "limitations": "具體適用範圍、豁免條款與限值須依產品類別、用途及最新修法確認；本筆說明法規要求，不代表微星曾違規或其產品不符合規定。",
+      "quality": "Verified official regulation; product-level compliance not independently audited"
+    },
+    {
+      "factor": "Legal",
+      "topic": "歐盟WEEE電子電機設備廢棄物責任",
+      "fact": "歐盟WEEE指令2012/19/EU建立電子電機設備廢棄物的收集、回收及處理制度，並對生產者延伸責任、標示及會員國登記等事項設有要求。",
+      "published_or_updated": "2012-07-24公布；適用情況須依各會員國轉置法規",
+      "source_name": "歐盟 EUR-Lex：Directive 2012/19/EU (WEEE)",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2012/19/oj",
+      "relevance_to_msi": "微星電子產品銷往歐洲市場時，可能涉及各國生產者責任登記、回收費用、產品標示及廢電子設備回收安排，影響產品上市與售後合規作業。",
+      "interpretation_type": "Extended producer responsibility",
+      "limitations": "義務依銷售國家、產品分類、供應鏈角色及當地轉置法規而異；不可僅憑指令就推定微星所有市場與產品均承擔相同義務。",
+      "quality": "Verified official regulation; country-specific obligations require review"
+    },
+    {
+      "factor": "Legal",
+      "topic": "歐盟REACH化學物質管理要求",
+      "fact": "歐盟REACH規則(EC) No 1907/2006規範化學物質的註冊、評估、授權與限制；若物品含有高度關注物質（SVHC）且濃度超過法定門檻，供應鏈可能負有資訊傳遞義務，並可能涉及通知或其他要求。",
+      "published_or_updated": "2006-12-18公布；候選清單與附件限制持續更新",
+      "source_name": "歐盟 EUR-Lex：Regulation (EC) No 1907/2006 (REACH)",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2006/1907/oj",
+      "relevance_to_msi": "電子產品包含多種材料、零組件與化學物質，微星需向供應商取得材料資訊，並管理產品中受關注物質，以支援歐盟市場的供應鏈資訊與法規符合性。",
+      "interpretation_type": "Chemical substance and supply-chain compliance",
+      "limitations": "SVHC候選清單會更新，是否觸發特定義務須檢視物品構成、濃度及最新清單；本筆不能證明任何微星產品含有超標物質。",
+      "quality": "Verified official regulation; product composition not independently verified"
+    }
+  ],
+  "not_yet_covered": [
+    "Political：美中科技管制及主要市場貿易政策的年度變化與對微星產品的具體影響",
+    "Social：人口、消費能力、PC換機週期與人才供給等補充指標",
+    "Technological：GPU世代、AI PC、產品研發與競爭技術的公司層級證據",
+    "Environmental：微星自身溫室氣體盤查、能源使用、廢棄物與供應鏈減碳資料",
+    "Legal：歐盟產品環保／資安／產品安全規範，以及微星實際適用情形"
+  ],
+  "methodology": {
+    "rule": "每筆證據分開記錄來源事實、對微星的關聯、分析推論及限制；不得把產業統計寫成微星公司數據。",
+    "quality_labels": [
+      "Verified",
+      "Calculated",
+      "Estimated",
+      "Unavailable",
+      "Unverified"
+    ]
+  }
+}

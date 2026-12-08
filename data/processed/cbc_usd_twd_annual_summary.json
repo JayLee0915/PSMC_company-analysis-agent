@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "source_file": "data\\processed\\cbc_usd_twd_2021_2025.json",
+    "source": "中央銀行月平均匯率資料（dataset 7232）",
+    "period": "2021-2025",
+    "method_note": "年度摘要為12個月平均匯率的算術平均，屬本專案計算值；不可標示為央行官方年度平均匯率。",
+    "created_at": "2026-12-08T16:17:24+00:00"
+  },
+  "records": [
+    {
+      "year": 2021,
+      "monthly_observation_count": 12,
+      "annual_mean_of_monthly_averages": 28.0235,
+      "yoy_change_percent": null,
+      "unit": "TWD per USD",
+      "calculation": "Arithmetic mean of 12 CBC monthly-average observations",
+      "status": "Calculated",
+      "source_status": "Monthly observations are CBC-published data",
+      "interpretation_note": "數值上升代表每美元需要更多新臺幣，即新臺幣相對美元走貶；數值下降代表新臺幣相對美元走升。"
+    },
+    {
+      "year": 2022,
+      "monthly_observation_count": 12,
+      "annual_mean_of_monthly_averages": 29.8063,
+      "yoy_change_percent": 6.3619,
+      "unit": "TWD per USD",
+      "calculation": "Arithmetic mean of 12 CBC monthly-average observations",
+      "status": "Calculated",
+      "source_status": "Monthly observations are CBC-published data",
+      "interpretation_note": "數值上升代表每美元需要更多新臺幣，即新臺幣相對美元走貶；數值下降代表新臺幣相對美元走升。"
+    },
+    {
+      "year": 2023,
+      "monthly_observation_count": 12,
+      "annual_mean_of_monthly_averages": 31.1576,
+      "yoy_change_percent": 4.5334,
+      "unit": "TWD per USD",
+      "calculation": "Arithmetic mean of 12 CBC monthly-average observations",
+      "status": "Calculated",
+      "source_status": "Monthly observations are CBC-published data",
+      "interpretation_note": "數值上升代表每美元需要更多新臺幣，即新臺幣相對美元走貶；數值下降代表新臺幣相對美元走升。"
+    },
+    {
+      "year": 2024,
+      "monthly_observation_count": 12,
+      "annual_mean_of_monthly_averages": 32.111,
+      "yoy_change_percent": 3.06,
+      "unit": "TWD per USD",
+      "calculation": "Arithmetic mean of 12 CBC monthly-average observations",
+      "status": "Calculated",
+      "source_status": "Monthly observations are CBC-published data",
+      "interpretation_note": "數值上升代表每美元需要更多新臺幣，即新臺幣相對美元走貶；數值下降代表新臺幣相對美元走升。"
+    },
+    {
+      "year": 2025,
+      "monthly_observation_count": 12,
+      "annual_mean_of_monthly_averages": 31.1916,
+      "yoy_change_percent": -2.8632,
+      "unit": "TWD per USD",
+      "calculation": "Arithmetic mean of 12 CBC monthly-average observations",
+      "status": "Calculated",
+      "source_status": "Monthly observations are CBC-published data",
+      "interpretation_note": "數值上升代表每美元需要更多新臺幣，即新臺幣相對美元走貶；數值下降代表新臺幣相對美元走升。"
+    }
+  ]
+}
