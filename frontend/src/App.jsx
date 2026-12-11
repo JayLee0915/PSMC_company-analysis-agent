@@ -1,6 +1,12 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
+import "./pages.css";
+import { tr, locale, usePrefs } from "./i18n.jsx";
+import "./theme-dark.css";
+import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
+import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
+import { SourcesPage } from "./pages/SourcesPage.jsx";
 
 const navigation = [
   { id: "overview", label: "總覽", icon: "▦" },
@@ -24,6 +30,8 @@ const companyColors = {
   "2357": "#d49a54",
   "2376": "#4c9b83",
 };
+
+const lineDash = { "2377": undefined, "2357": "7 4", "2376": "2 4" };
 
 const years = [2021, 2022, 2023, 2024, 2025];
 
@@ -87,7 +95,7 @@ function getValue(record, section, key) {
 function formatRevenue(value) {
   if (value === null || value === undefined) return "—";
 
-  return (Number(value) / 10000).toLocaleString("zh-TW", {
+  return (Number(value) / 100000).toLocaleString(locale(), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -109,14 +117,14 @@ function formatPerformanceValue(metric, value) {
   if (value === null || value === undefined) return "—";
 
   if (metric.format === "revenue") {
-    return `${formatRevenue(value)} 億`;
+    return `${formatRevenue(value)}${tr(" 億")}`;
   }
 
   if (metric.format === "percent") {
     return formatPercent(value);
   }
 
-  return `${formatNumber(value)} 元`;
+  return `${formatNumber(value)}${tr(" 元")}`;
 }
 
 function MetricLineChart({
@@ -146,14 +154,14 @@ function MetricLineChart({
       <section className="chart-card">
         <h3>{title}</h3>
         <p>{description}</p>
-        <div className="chart-empty">尚無可用資料</div>
+        <div className="chart-empty">{tr("尚無可用資料")}</div>
       </section>
     );
   }
 
   const chartValues =
     format === "revenue"
-      ? values.map((value) => value / 10000)
+      ? values.map((value) => value / 100000)
       : values;
 
   const minValue = Math.min(0, ...chartValues);
@@ -202,7 +210,7 @@ function MetricLineChart({
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           className="line-chart"
           role="img"
-          aria-label={`${title} 2021 至 2025 年趨勢圖`}
+          aria-label={`${title} 2021–2025`}
         >
           {gridValues.map((value, index) => (
             <g key={index}>
@@ -211,7 +219,7 @@ function MetricLineChart({
                 y1={yPosition(value)}
                 x2={chartWidth - right}
                 y2={yPosition(value)}
-                stroke="#e9edf2"
+                className="chart-grid-line"
                 strokeDasharray="4 4"
               />
               <text
@@ -219,7 +227,7 @@ function MetricLineChart({
                 y={yPosition(value) + 4}
                 textAnchor="end"
                 fontSize="10"
-                fill="#9299a6"
+                className="chart-axis-text"
               >
                 {value.toFixed(1)}
               </text>
@@ -233,7 +241,7 @@ function MetricLineChart({
               y={chartHeight - 9}
               textAnchor="middle"
               fontSize="11"
-              fill="#858d9a"
+              className="chart-axis-text"
             >
               {year}
             </text>
@@ -250,7 +258,7 @@ function MetricLineChart({
               const value = getValue(record, section, metricKey);
 
               if (value === null) return null;
-              return format === "revenue" ? value / 10000 : value;
+              return format === "revenue" ? value / 100000 : value;
             });
 
             const points = companyRecords
@@ -269,6 +277,7 @@ function MetricLineChart({
                     fill="none"
                     stroke={companyColors[company.code]}
                     strokeWidth="2.5"
+                    strokeDasharray={lineDash[company.code]}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -282,11 +291,11 @@ function MetricLineChart({
                       cy={yPosition(value)}
                       r="4"
                       fill={companyColors[company.code]}
-                      stroke="white"
+                      className="chart-dot"
                       strokeWidth="1.5"
                     >
                       <title>
-                        {company.name} {years[index]}：
+                        {tr(company.name)} {years[index]}：
                         {displayValue(value)} {unit}
                       </title>
                     </circle>
@@ -302,7 +311,7 @@ function MetricLineChart({
         {companies.map((company) => (
           <span key={company.code}>
             <i style={{ background: companyColors[company.code] }} />
-            {company.name}
+            {tr(company.name)}
           </span>
         ))}
       </div>
@@ -318,11 +327,11 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
   );
 
   const summaryMetrics = [
-    { label: "年度營業收入", section: "performance", key: "revenue", format: "revenue" },
-    { label: "年度本期淨利", section: "performance", key: "net_income", format: "revenue" },
-    { label: "基本每股盈餘", section: "performance", key: "basic_eps", format: "number" },
-    { label: "資產報酬率 ROA", section: "ratios", key: "roa_percent", format: "percent" },
-    { label: "股東權益報酬率 ROE", section: "ratios", key: "roe_percent", format: "percent" },
+    { label: tr("年度營業收入"), section: "performance", key: "revenue", format: "revenue" },
+    { label: tr("年度本期淨利"), section: "performance", key: "net_income", format: "revenue" },
+    { label: tr("基本每股盈餘"), section: "performance", key: "basic_eps", format: "number" },
+    { label: tr("資產報酬率 ROA"), section: "ratios", key: "roa_percent", format: "percent" },
+    { label: tr("股東權益報酬率 ROE"), section: "ratios", key: "roe_percent", format: "percent" },
   ];
 
   const selectedRecords = companies.map((company) => ({
@@ -339,10 +348,10 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>年度財務摘要</h3>
-            <p>微星科技 MSI · 2025 年財務表現</p>
+            <h3>{tr("年度財務摘要")}</h3>
+            <p>{tr("微星科技 MSI · 2025 年財務表現")}</p>
           </div>
-          <span className="data-label">年度資料已整合</span>
+          <span className="data-label">{tr("年度資料已整合")}</span>
         </div>
 
         <div className="financial-summary-grid">
@@ -356,18 +365,18 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
             let display = "—";
 
             if (metric.format === "revenue") {
-              display = value === null ? "—" : `${formatRevenue(value)} 億`;
+              display = value === null ? "—" : `${formatRevenue(value)}${tr(" 億")}`;
             } else if (metric.format === "percent") {
               display = formatPercent(value);
             } else {
-              display = value === null ? "—" : `${formatNumber(value)} 元`;
+              display = value === null ? "—" : `${formatNumber(value)}${tr(" 元")}`;
             }
 
             return (
               <article className="financial-summary-card" key={metric.key}>
-                <span>{metric.label}</span>
+                <span>{tr(metric.label)}</span>
                 <strong>{display}</strong>
-                <p>MSI · 2025 年</p>
+                <p>{tr("MSI · 2025 年")}</p>
               </article>
             );
           })}
@@ -377,48 +386,48 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>營收與獲利趨勢</h3>
-            <p>比較三家公司的年度營收與獲利規模</p>
+            <h3>{tr("營收與獲利趨勢")}</h3>
+            <p>{tr("比較三家公司的年度營收與獲利規模")}</p>
           </div>
         </div>
 
         <div className="chart-grid">
           <MetricLineChart
-            title="營業收入"
-            description="年度營業收入比較"
+            title={tr("營業收入")}
+            description={tr("年度營業收入比較")}
             metricKey="revenue"
             section="performance"
-            unit="億元"
+            unit={tr("億元")}
             format="revenue"
             records={records}
           />
 
           <MetricLineChart
-            title="本期淨利"
-            description="年度本期淨利比較"
+            title={tr("本期淨利")}
+            description={tr("年度本期淨利比較")}
             metricKey="net_income"
             section="performance"
-            unit="億元"
+            unit={tr("億元")}
             format="revenue"
             records={records}
           />
 
           <MetricLineChart
-            title="營業利益"
-            description="年度營業利益比較"
+            title={tr("營業利益")}
+            description={tr("年度營業利益比較")}
             metricKey="operating_income"
             section="performance"
-            unit="億元"
+            unit={tr("億元")}
             format="revenue"
             records={records}
           />
 
           <MetricLineChart
-            title="基本每股盈餘 EPS"
-            description="年度基本每股盈餘比較"
+            title={tr("基本每股盈餘 EPS")}
+            description={tr("年度基本每股盈餘比較")}
             metricKey="basic_eps"
             section="performance"
-            unit="元"
+            unit={tr("元")}
             records={records}
           />
         </div>
@@ -427,15 +436,15 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>獲利能力分析</h3>
-            <p>比較三家公司創造利潤的能力</p>
+            <h3>{tr("獲利能力分析")}</h3>
+            <p>{tr("比較三家公司創造利潤的能力")}</p>
           </div>
         </div>
 
         <div className="chart-grid">
           <MetricLineChart
-            title="毛利率"
-            description="營業毛利 ÷ 營業收入"
+            title={tr("毛利率")}
+            description={tr("營業毛利 ÷ 營業收入")}
             metricKey="gross_margin_percent"
             section="performance"
             unit="%"
@@ -443,8 +452,8 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           />
 
           <MetricLineChart
-            title="營業利益率"
-            description="營業利益 ÷ 營業收入"
+            title={tr("營業利益率")}
+            description={tr("營業利益 ÷ 營業收入")}
             metricKey="operating_margin_percent"
             section="performance"
             unit="%"
@@ -452,8 +461,8 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           />
 
           <MetricLineChart
-            title="淨利率"
-            description="本期淨利 ÷ 營業收入"
+            title={tr("淨利率")}
+            description={tr("本期淨利 ÷ 營業收入")}
             metricKey="net_margin_percent"
             section="performance"
             unit="%"
@@ -465,8 +474,8 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>財務比率分析</h3>
-            <p>觀察資產報酬、股東權益報酬及營運效率</p>
+            <h3>{tr("財務比率分析")}</h3>
+            <p>{tr("觀察資產報酬、股東權益報酬及營運效率")}</p>
           </div>
         </div>
 
@@ -474,11 +483,11 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           {ratioMetrics.map((metric) => (
             <MetricLineChart
               key={metric.key}
-              title={metric.label}
-              description={metric.description}
+              title={tr(metric.label)}
+              description={tr(metric.description)}
               metricKey={metric.key}
               section={metric.section}
-              unit={metric.unit}
+              unit={tr(metric.unit)}
               records={records}
             />
           ))}
@@ -488,8 +497,8 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>年度財務比較表</h3>
-            <p>選擇年度，查看三家公司的財務績效與比率</p>
+            <h3>{tr("年度財務比較表")}</h3>
+            <p>{tr("選擇年度，查看三家公司的財務績效與比率")}</p>
           </div>
 
           <select
@@ -499,7 +508,7 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           >
             {years.map((year) => (
               <option key={year} value={year}>
-                {year} 年
+                {tr(`${year} 年`, `${year}`)}
               </option>
             ))}
           </select>
@@ -509,14 +518,14 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           <table className="financial-table">
             <thead>
               <tr>
-                <th>企業</th>
-                <th>營收（億元）</th>
-                <th>營業利益（億元）</th>
-                <th>本期淨利（億元）</th>
-                <th>EPS（元）</th>
-                <th>毛利率</th>
-                <th>營業利益率</th>
-                <th>淨利率</th>
+                <th>{tr("企業")}</th>
+                <th>{tr("營收（億元）")}</th>
+                <th>{tr("營業利益（億元）")}</th>
+                <th>{tr("本期淨利（億元）")}</th>
+                <th>{tr("EPS（元）")}</th>
+                <th>{tr("毛利率")}</th>
+                <th>{tr("營業利益率")}</th>
+                <th>{tr("淨利率")}</th>
                 <th>ROA</th>
                 <th>ROE</th>
               </tr>
@@ -526,7 +535,7 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
               {selectedRecords.map(({ company, record }) => (
                 <tr key={company.code}>
                   <td>
-                    <strong>{company.name}</strong>
+                    <strong>{tr(company.name)}</strong>
                     <small>{company.code}</small>
                   </td>
                   <td>{formatRevenue(getValue(record, "performance", "revenue"))}</td>
@@ -548,8 +557,8 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <h3>營運效率比較</h3>
-            <p>{selectedYear} 年度三家公司的資產運用效率</p>
+            <h3>{tr("營運效率比較")}</h3>
+            <p>{tr(`${selectedYear} 年度三家公司的資產運用效率`, `How efficiently the three companies used their assets in ${selectedYear}`)}</p>
           </div>
         </div>
 
@@ -557,22 +566,22 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
           <table className="financial-table">
             <thead>
               <tr>
-                <th>企業</th>
-                <th>存貨週轉率</th>
-                <th>應收帳款週轉率</th>
-                <th>總資產週轉率</th>
+                <th>{tr("企業")}</th>
+                <th>{tr("存貨週轉率")}</th>
+                <th>{tr("應收帳款週轉率")}</th>
+                <th>{tr("總資產週轉率")}</th>
               </tr>
             </thead>
             <tbody>
               {selectedRecords.map(({ company, record }) => (
                 <tr key={company.code}>
                   <td>
-                    <strong>{company.name}</strong>
+                    <strong>{tr(company.name)}</strong>
                     <small>{company.code}</small>
                   </td>
-                  <td>{formatNumber(getValue(record, "ratios", "inventory_turnover"))} 次</td>
-                  <td>{formatNumber(getValue(record, "ratios", "receivables_turnover"))} 次</td>
-                  <td>{formatNumber(getValue(record, "ratios", "total_asset_turnover"))} 次</td>
+                  <td>{formatNumber(getValue(record, "ratios", "inventory_turnover"))}{tr(" 次", "x")}</td>
+                  <td>{formatNumber(getValue(record, "ratios", "receivables_turnover"))}{tr(" 次", "x")}</td>
+                  <td>{formatNumber(getValue(record, "ratios", "total_asset_turnover"))}{tr(" 次", "x")}</td>
                 </tr>
               ))}
             </tbody>
@@ -581,19 +590,14 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
       </section>
 
       <section className="methodology-card">
-        <h3>計算基礎與資料品質</h3>
-        <p>
-          本頁財務指標由原始財務報表計算產生，並非 AI 預測值。
-          年度損益項目採用四季單季損益加總；
-          ROA、ROE、存貨週轉率、應收帳款週轉率及總資產週轉率，
-          使用年初與年末餘額平均值計算。
-        </p>
+        <h3>{tr("計算基礎與資料品質")}</h3>
+        <p>{tr("本頁財務指標由原始財務報表計算產生，並非AI預測值。年度損益項目採用四季單季損益加總；ROA、ROE、存貨週轉率、應收帳款週轉率及總資產週轉率，使用年初與年末餘額平均值計算。")}</p>
         <div className="methodology-tags">
-          <span>資料狀態：Calculated</span>
-          <span>年度：2021–2025</span>
-          <span>公司：3 家</span>
-          <span>績效指標：8 項</span>
-          <span>財務比率：5 項</span>
+          <span>{tr("資料狀態：Calculated")}</span>
+          <span>{tr("年度：2021–2025")}</span>
+          <span>{tr("公司：3 家")}</span>
+          <span>{tr("績效指標：8 項")}</span>
+          <span>{tr("財務比率：5 項")}</span>
         </div>
       </section>
     </div>
@@ -601,7 +605,12 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState("overview");
+  const { lang, theme, toggleLang, toggleTheme } = usePrefs();
+  const [navOpen, setNavOpen] = useState(false);
+  const [activePage, setActivePage] = useState(() => {
+    const h = window.location.hash.slice(1);
+    return navigation.some((n) => n.id === h) ? h : "overview";
+  });
   const [revenueData, setRevenueData] = useState([]);
   const [annualData, setAnnualData] = useState([]);
   const [selectedYear, setSelectedYear] = useState(2025);
@@ -611,9 +620,9 @@ function App() {
   const [annualError, setAnnualError] = useState("");
 
   useEffect(() => {
-    fetch("/data/monthly_revenue.json")
+    fetch(`${import.meta.env.BASE_URL}data/monthly_revenue.json`)
       .then((response) => {
-        if (!response.ok) throw new Error("無法讀取月營收資料");
+        if (!response.ok) throw new Error(tr("無法讀取月營收資料"));
         return response.json();
       })
       .then((data) => setRevenueData(data))
@@ -623,9 +632,9 @@ function App() {
       })
       .finally(() => setLoading(false));
 
-    fetch("/data/annual_financial_data.json")
+    fetch(`${import.meta.env.BASE_URL}data/annual_financial_data.json`)
       .then((response) => {
-        if (!response.ok) throw new Error("無法讀取整合年度財務資料");
+        if (!response.ok) throw new Error(tr("無法讀取整合年度財務資料"));
         return response.json();
       })
       .then((data) => {
@@ -650,34 +659,34 @@ function App() {
 
   const financialKPIs = [
     {
-      label: "最新月營收",
-      value: msi ? `${formatRevenue(msi.monthly_revenue)} 億` : "—",
-      unit: "新台幣・億元",
-      description: "MSI 最新月份營業收入",
+      label: tr("最新月營收"),
+      value: msi ? `${formatRevenue(msi.monthly_revenue)}${tr(" 億")}` : "—",
+      unit: tr("新台幣・億元"),
+      description: tr("MSI 最新月份營業收入"),
     },
     {
-      label: "月增率",
+      label: tr("月增率"),
       value: msi ? formatPercent(msi.month_growth_percent) : "—",
       unit: "Month over Month",
-      description: "與上個月相比",
+      description: tr("與上個月相比"),
     },
     {
-      label: "年增率",
+      label: tr("年增率"),
       value: msi ? formatPercent(msi.year_growth_percent) : "—",
       unit: "Year over Year",
-      description: "與去年同月相比",
+      description: tr("與去年同月相比"),
     },
     {
-      label: "年度累計營收",
-      value: msi ? `${formatRevenue(msi.year_to_date_revenue)} 億` : "—",
-      unit: "新台幣・億元",
-      description: "當年度截至目前累計營收",
+      label: tr("年度累計營收"),
+      value: msi ? `${formatRevenue(msi.year_to_date_revenue)}${tr(" 億")}` : "—",
+      unit: tr("新台幣・億元"),
+      description: tr("當年度截至目前累計營收"),
     },
   ];
 
   return (
     <div className="app">
-      <aside className="sidebar">
+      <aside className={`sidebar ${navOpen ? "open" : ""}`} id="main-nav">
         <div className="brand">
           <div className="brand-icon">A</div>
           <div>
@@ -693,10 +702,15 @@ function App() {
             <button
               key={item.id}
               className={`nav-item ${activePage === item.id ? "active" : ""}`}
-              onClick={() => setActivePage(item.id)}
+              onClick={() => {
+                setActivePage(item.id);
+                setNavOpen(false);
+                window.history.replaceState(null, "", `#${item.id}`);
+              }}
+              aria-current={activePage === item.id ? "page" : undefined}
             >
               <span className="nav-icon">{item.icon}</span>
-              {item.label}
+              {tr(item.label)}
             </button>
           ))}
         </nav>
@@ -704,11 +718,11 @@ function App() {
         <div className="sidebar-bottom">
           <div className="data-status">
             <span className="status-dot"></span>
-            <span>資料儲存狀態</span>
+            <span>{tr("資料儲存狀態")}</span>
             <strong>
               {revenueData.length > 0 && annualData.length > 0
-                ? "已載入"
-                : "載入中"}
+                ? tr("已載入")
+                : tr("載入中")}
             </strong>
           </div>
           <p>Company Analysis Agent</p>
@@ -718,15 +732,34 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
+          <button className="nav-toggle" onClick={() => setNavOpen((o) => !o)} aria-expanded={navOpen} aria-controls="main-nav">
+            <span aria-hidden="true">☰</span> {tr("選單", "Menu")}
+          </button>
           <div className="breadcrumb">
             <span>Company Analysis</span>
             <span>/</span>
-            <strong>{currentPage.label}</strong>
+            <strong>{tr(currentPage.label)}</strong>
           </div>
 
           <div className="topbar-actions">
-            <span className="market-tag">TWSE 上市公司</span>
-            <button className="language-button">繁體中文⌄</button>
+            <span className="market-tag">{tr("TWSE 上市公司")}</span>
+            <button
+              className="language-button"
+              onClick={toggleLang}
+              aria-label={lang === "zh" ? "Switch to English" : "切換為繁體中文"}
+            >
+              <span className={lang === "en" ? "on" : ""}>EN</span>
+              {" | "}
+              <span className={lang === "zh" ? "on" : ""}>中文</span>
+            </button>
+            <button
+              className="theme-button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? tr("切換為淺色主題", "Switch to light theme") : tr("切換為深色主題", "Switch to dark theme")}
+            >
+              <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>{" "}
+              {theme === "dark" ? tr("淺色", "Light") : tr("深色", "Dark")}
+            </button>
           </div>
         </header>
 
@@ -734,27 +767,28 @@ function App() {
           <div className="page-heading">
             <div>
               <p className="eyebrow">COMPANY ANALYSIS PLATFORM</p>
-              <h2>{currentPage.label}</h2>
-              <p className="page-description">
-                微星科技（MSI）企業分析與商業情報平台
-              </p>
+              <h2>{tr(currentPage.label)}</h2>
+              <p className="page-description">{tr("微星科技（MSI）企業分析與商業情報平台")}</p>
             </div>
 
+            {(activePage === "overview" || activePage === "financial") && (
             <div className="date-info">
               <span>
-                {activePage === "financial" ? "年度分析期間" : "目前營收資料年月"}
+                {activePage === "financial" ? tr("年度分析期間") : tr("目前營收資料年月")}
               </span>
               <strong>
                 {activePage === "financial" ? "2021–2025" : dataPeriod}
               </strong>
             </div>
+            )}
           </div>
 
+          {activePage === "overview" && (
           <section className="company-section">
             <div className="section-heading">
               <div>
-                <h3>分析企業</h3>
-                <p>本平台目前固定分析以下三家台灣上市公司</p>
+                <h3>{tr("分析企業")}</h3>
+                <p>{tr("本平台目前固定分析以下三家台灣上市公司")}</p>
               </div>
               <span className="company-count">3 COMPANIES</span>
             </div>
@@ -766,30 +800,31 @@ function App() {
                     <span className={`company-number number-${index + 1}`}>
                       0{index + 1}
                     </span>
-                    <span className="company-role">{company.role}</span>
+                    <span className="company-role">{tr(company.role)}</span>
                   </div>
-                  <h4>{company.name}</h4>
-                  <p>台灣證券交易所 · {company.code}</p>
+                  <h4>{tr(company.name)}</h4>
+                  <p>{tr("台灣證券交易所", "Taiwan Stock Exchange")} · {company.code}</p>
                 </article>
               ))}
             </div>
           </section>
+          )}
 
           {activePage === "overview" ? (
             <div className="dashboard">
               <section className="dashboard-section">
                 <div className="section-heading">
                   <div>
-                    <h3>財務概況</h3>
-                    <p>MSI 最新月營收資料</p>
+                    <h3>{tr("財務概況")}</h3>
+                    <p>{tr("MSI 最新月營收資料")}</p>
                   </div>
                   <span className="data-label">
-                    {loading ? "資料載入中" : msi ? "TWSE 資料已載入" : "尚無資料"}
+                    {loading ? tr("資料載入中") : msi ? tr("TWSE 資料已載入") : tr("尚無資料")}
                   </span>
                 </div>
 
                 {loadError && (
-                  <p className="page-description">資料讀取失敗：{loadError}</p>
+                  <p className="page-description">{tr("資料讀取失敗：", "Could not load data: ")}{loadError}</p>
                 )}
 
                 <div className="kpi-grid">
@@ -797,7 +832,7 @@ function App() {
                     <article className="kpi-card" key={item.label}>
                       <span className="kpi-label">{item.label}</span>
                       <strong className="kpi-value">
-                        {loading ? "載入中" : item.value}
+                        {loading ? tr("載入中") : item.value}
                       </strong>
                       <span className="kpi-unit">{item.unit}</span>
                       <p>{item.description}</p>
@@ -809,20 +844,19 @@ function App() {
               <section className="dashboard-section">
                 <div className="section-heading">
                   <div>
-                    <h3>營收趨勢</h3>
-                    <p>月營收資料與後續歷史趨勢分析</p>
+                    <h3>{tr("營收趨勢")}</h3>
+                    <p>{tr("月營收資料與後續歷史趨勢分析")}</p>
                   </div>
                   <span className="data-label">
-                    {revenueData.length > 0 ? "已取得單月資料" : "尚無資料"}
+                    {revenueData.length > 0 ? tr("已取得單月資料") : tr("尚無資料")}
                   </span>
                 </div>
 
                 <div className="chart-placeholder">
                   <div className="chart-placeholder-icon">▥</div>
-                  <h4>營收趨勢圖</h4>
+                  <h4>{tr("營收趨勢圖")}</h4>
                   <p>
-                    目前只有 {dataPeriod} 的月營收資料。
-                    蒐集完整歷史資料後，將在此呈現營收趨勢。
+                    {tr(`目前只有 ${dataPeriod} 的月營收資料。蒐集完整歷史資料後，將在此呈現營收趨勢。`, `Only ${dataPeriod} monthly revenue is available so far. The trend will appear as scheduled updates add history.`)}
                   </p>
                 </div>
               </section>
@@ -830,18 +864,18 @@ function App() {
               <section className="dashboard-section">
                 <div className="section-heading">
                   <div>
-                    <h3>競爭者概況</h3>
-                    <p>三家台灣上市公司的最新月營收比較</p>
+                    <h3>{tr("競爭者概況")}</h3>
+                    <p>{tr("三家台灣上市公司的最新月營收比較")}</p>
                   </div>
-                  <span className="data-label">TWSE 月營收</span>
+                  <span className="data-label">{tr("TWSE 月營收")}</span>
                 </div>
 
                 <div className="comparison-table">
                   <div className="comparison-row comparison-header">
-                    <span>企業名稱</span>
-                    <span>股票代號</span>
-                    <span>最新月營收</span>
-                    <span>年增率</span>
+                    <span>{tr("企業名稱")}</span>
+                    <span>{tr("股票代號")}</span>
+                    <span>{tr("最新月營收")}</span>
+                    <span>{tr("年增率")}</span>
                   </div>
 
                   {companies.map((company) => {
@@ -851,18 +885,18 @@ function App() {
 
                     return (
                       <div className="comparison-row" key={company.code}>
-                        <strong>{company.name}</strong>
+                        <strong>{tr(company.name)}</strong>
                         <span>{company.code}</span>
                         <span>
                           {loading
-                            ? "載入中"
+                            ? tr("載入中")
                             : record
-                              ? `${formatRevenue(record.monthly_revenue)} 億`
+                              ? `${formatRevenue(record.monthly_revenue)}${tr(" 億")}`
                               : "—"}
                         </span>
                         <span>
                           {loading
-                            ? "載入中"
+                            ? tr("載入中")
                             : record
                               ? formatPercent(record.year_growth_percent)
                               : "—"}
@@ -876,27 +910,27 @@ function App() {
               <section className="dashboard-section">
                 <div className="section-heading">
                   <div>
-                    <h3>資料狀態</h3>
-                    <p>平台資料蒐集與更新狀況</p>
+                    <h3>{tr("資料狀態")}</h3>
+                    <p>{tr("平台資料蒐集與更新狀況")}</p>
                   </div>
                 </div>
 
                 <div className="data-status-grid">
                   <div className="data-status-card">
-                    <span>月營收資料</span>
-                    <strong>{loading ? "載入中" : revenueData.length > 0 ? "已取得" : "尚未取得"}</strong>
+                    <span>{tr("月營收資料")}</span>
+                    <strong>{loading ? tr("載入中") : revenueData.length > 0 ? tr("已取得") : tr("尚未取得")}</strong>
                   </div>
                   <div className="data-status-card">
-                    <span>年度財務資料</span>
-                    <strong>{annualLoading ? "載入中" : annualData.length > 0 ? "已取得" : "尚未取得"}</strong>
+                    <span>{tr("年度財務資料")}</span>
+                    <strong>{annualLoading ? tr("載入中") : annualData.length > 0 ? tr("已取得") : tr("尚未取得")}</strong>
                   </div>
                   <div className="data-status-card">
-                    <span>產業資料</span>
-                    <strong>尚未取得</strong>
+                    <span>{tr("產業資料")}</span>
+                    <strong>{tr("尚未取得")}</strong>
                   </div>
                   <div className="data-status-card">
-                    <span>職缺資料</span>
-                    <strong>尚未取得</strong>
+                    <span>{tr("職缺資料")}</span>
+                    <strong>{tr("尚未取得")}</strong>
                   </div>
                 </div>
               </section>
@@ -904,17 +938,17 @@ function App() {
           ) : activePage === "financial" ? (
             annualLoading ? (
               <div className="empty-state">
-                <h4>年度財務資料載入中</h4>
+                <h4>{tr("年度財務資料載入中")}</h4>
               </div>
             ) : annualError ? (
               <div className="empty-state">
-                <h4>年度財務資料讀取失敗</h4>
+                <h4>{tr("年度財務資料讀取失敗")}</h4>
                 <p>{annualError}</p>
               </div>
             ) : annualData.length === 0 ? (
               <div className="empty-state">
-                <h4>沒有年度財務資料</h4>
-                <p>請確認 annual_financial_data.json 是否存在於 public/data 資料夾。</p>
+                <h4>{tr("沒有年度財務資料")}</h4>
+                <p>{tr("請確認 annual_financial_data.json 是否存在於 public/data 資料夾。")}</p>
               </div>
             ) : (
               <FinancialPage
@@ -923,12 +957,18 @@ function App() {
                 setSelectedYear={setSelectedYear}
               />
             )
+          ) : activePage === "pestel" ? (
+            <PestelPage lang={lang} />
+          ) : activePage === "industry" ? (
+            <IndustryPage annual={annualData} lang={lang} />
+          ) : activePage === "operation" ? (
+            <OperationPage />
+          ) : activePage === "insights" ? (
+            <InsightsPage annual={annualData} lang={lang} />
+          ) : activePage === "jobs" ? (
+            <JobsPage />
           ) : (
-            <div className="empty-state">
-              <div className="empty-icon">✧</div>
-              <h4>{currentPage.label}模組</h4>
-              <p>此模組尚未建置，將依照開發計畫逐步完成。</p>
-            </div>
+            <SourcesPage />
           )}
 
           <footer className="page-footer">
