@@ -285,7 +285,40 @@ export function IndustryPage({ annual, lang }) {
                 <SourceType value="Manually entered" /> {tr("依產品需求文件第 14 節；股票代號與業務重疊待對照證交所與年報再確認。", "From PRD section 14. Stock codes and business overlap are still to be double-checked against TWSE and the annual reports.")}
               </p>
             </Block>
-
+<Block title={tr("產品競爭比較", "Competitive Product Comparison")}>
+  <div style={{ overflowX: "auto" }}>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{tr("比較項目", "Product category")}</th>
+          <th scope="col">MSI</th>
+          <th scope="col">GIGABYTE</th>
+          <th scope="col">ASUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {[
+          ["主機板", "Motherboards"],
+          ["顯示卡", "Graphics cards"],
+          ["電競筆電", "Gaming laptops"],
+        ].map(([zh, en]) => (
+          <tr key={en}>
+            <th scope="row">{tr(zh, en)}</th>
+            <td>{tr("有布局", "Offered")}</td>
+            <td>{tr("有布局", "Offered")}</td>
+            <td>{tr("有布局", "Offered")}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p className="pg-note">
+    {tr(
+      "三家公司在這三類產品市場直接競爭。評估 MSI 的產品差異時，可從同晶片組、同板型、相近價位的主機板開始，比較擴充性、連接埠與保固。",
+      "The three companies compete across these categories. To assess MSI's product differences, start with motherboards that share the same chipset and form factor at similar prices, then compare expandability, ports, and warranty."
+    )}
+  </p>
+</Block>
             <CompetitorComparison annual={annual} />
 
             <Block title={tr("競爭壓力（白話）", "Competitive pressure in plain words")}>
