@@ -1,4 +1,7 @@
-{
+import json
+
+# Load original pestel_analysis.json from earlier context
+raw_pestel = r"""{
   "metadata": {
     "project": "MSI Company Analysis Agent",
     "target_company": "微星科技（2377）",
@@ -941,4 +944,289 @@
       "evidence_count": 5
     }
   ]
+}"""
+
+factor_en_map = {
+    "Political": {
+        "executive_summary_en": "Between 2021 and 2025, MSI faced two main political risks: Taiwan's Regulations Governing Import and Export of Strategic High-Tech Commodities, which require export permits for covered high-tech items and may raise compliance costs, and U.S. export controls on advanced computing chips and semiconductor products to China, which could involve U.S. technology used by MSI and lead to export reviews or market restrictions. Both are potential threats with medium impact and medium likelihood, requiring ongoing monitoring and response.",
+        "key_monitoring_indicators_en": [
+            "Amendments or new controlled items under MOEA's Regulations Governing Import and Export of Strategic High-Tech Commodities.",
+            "Latest U.S. BIS export control announcements on advanced computing chips and related products.",
+            "Changes in chip origins and compliance certifications from MSI's major suppliers.",
+            "Export license review turnaround times and approval rates in major customer markets."
+        ],
+        "data_gaps_en": [
+            "Lack of product-level verification of whether each MSI product falls under Taiwan or U.S. control lists.",
+            "No information on the specific U.S.-origin chip models and specifications actually used by MSI.",
+            "No concrete evidence showing revenue or delivery schedule impacts on MSI from export controls."
+        ]
+    },
+    "Economic": {
+        "executive_summary_en": "From 2021 to 2024, the annual average TWD/USD exchange rate rose each year, indicating a weaker New Taiwan dollar against the U.S. dollar; in 2025, the annual average fell to 31.1916, down about 2.86% from 2024, indicating TWD appreciation. These summary figures are arithmetic averages of 12 Central Bank monthly average rates calculated for this project, not official Central Bank annual averages. Exchange rate shifts can affect USD-denominated component costs and overseas revenue translation, but the net impact on MSI depends on foreign currency exposure, hedging, and revenue/cost currency structure, which current data cannot quantify.",
+        "key_monitoring_indicators_en": [
+            "TWD/USD exchange rate movements",
+            "MSI's foreign currency exposure ratio and hedging ratio",
+            "Procurement cost changes for key components",
+            "Overseas revenue share and exchange rate translation impact"
+        ],
+        "data_gaps_en": [
+            "Lack of public data on MSI's foreign currency exposure, hedging policy, and actual procurement structure.",
+            "Revenue and cost shares by region are not provided, limiting quantitative analysis of the net exchange rate impact."
+        ]
+    },
+    "Social": {
+        "executive_summary_en": "In recent years, Taiwan's esports hardware spending has grown steadily, and combined with MSI's employee training, family-friendly policies, and occupational health and safety measures, this supports talent stability and operational resilience, creating market demand and organizational efficiency opportunities while requiring attention to demand shifts and policy execution.",
+        "key_monitoring_indicators_en": [
+            "Annual changes in esports hardware spending, MSI's related product sales trends, employee training hours and satisfaction, parental leave take-up and return-to-work retention rates, and occupational safety incident rates and ISO 45001 certification status."
+        ],
+        "data_gaps_en": [
+            "Lack of MSI's own esports hardware sales or market share data to verify demand conversion; no direct data linking training outcomes to R&D results; missing long-term employee retention and turnover statistics; no specific figures for occupational safety incident rates."
+        ]
+    },
+    "Technological": {
+        "executive_summary_en": "Between 2021 and 2025, rapid growth in Taiwan's AI and semiconductor industries has driven demand for high-performance hardware; MSI continues to increase R&D investment focused on AI, cloud, and green design, and has launched AI server and AI PC products, creating new market opportunities alongside data center competition and product adoption uncertainty.",
+        "key_monitoring_indicators_en": [],
+        "data_gaps_en": []
+    },
+    "Environmental": {
+        "executive_summary_en": "MSI's public disclosures show a notable reduction in Scope 1+2 emissions compared with the 2022 baseline, though available figures do not prove year-over-year declines across every year from 2023 to 2025, and disclosure boundaries must be compared consistently across years. Renewable electricity usage rose in 2025, but its share of total electricity was 81.52%, lower than 83.2% in 2024; therefore total electricity consumption, renewable electricity volume, and share should all be tracked.",
+        "key_monitoring_indicators_en": [
+            "Carbon fee collection thresholds and actual applicability scope",
+            "MSI's annual Scope 1+2 emissions",
+            "Renewable electricity share and changes in total electricity consumption",
+            "Waste generation volume and sorting ratio"
+        ],
+        "data_gaps_en": [
+            "Whether MSI is actually subject to carbon fee collection and its emissions threshold",
+            "Absolute waste volume, waste categories, and relationship to production output",
+            "Upstream and downstream supply chain carbon emissions data",
+            "Concrete plans for future renewable energy procurement or self-built green power facilities"
+        ]
+    },
+    "Legal": {
+        "executive_summary_en": "MSI needs to monitor Taiwan export permits for strategic high-tech commodities, carbon fee applicability thresholds, and EU product environmental and chemical regulations such as RoHS, WEEE, and REACH. These rules may bring product testing, supply chain data management, recycling obligations, and export compliance costs, though applicability to specific products and MSI's actual compliance status depend on product type, sales regions, supply chain role, and statutory thresholds.",
+        "key_monitoring_indicators_en": [
+            "Whether MSI products are classified as strategic high-tech commodities; plant-wide CO2 emissions; latest EU RoHS and WEEE revisions and national implementation rules; SVHC candidate list and restriction updates (REACH)."
+        ],
+        "data_gaps_en": [
+            "Lack of classification information on whether each MSI product is a strategic high-tech commodity.",
+            "Actual carbon emissions figures and emission source details for MSI's Taiwan facilities.",
+            "Specific data on product material composition and restricted substance concentrations.",
+            "Detailed information on WEEE fees and registration requirements across EU member states."
+        ]
+    }
 }
+
+items_en_map = {
+    "台灣戰略性高科技貨品出口管制": {
+        "title_en": "Taiwan Strategic High-Tech Commodities Export Controls",
+        "source_facts_en": [
+            "The Ministry of Economic Affairs' Regulations Governing Import and Export of Strategic High-Tech Commodities regulate the import and export of strategic high-tech commodities; covered goods require an export permit from the competent authority prior to export."
+        ],
+        "msi_implication_en": "MSI sells computers, graphics cards, and high-performance computing hardware, though there is no product-level evidence confirming which products fall on controlled lists. If specific products or transactions meet control criteria, export review, documentation, and delivery arrangement costs could rise and must be verified item by item by product specification, destination, and counterparty.",
+        "strategic_response_en": "Establish a cross-functional compliance team to screen product specifications and destinations against control lists item by item, apply for permits in advance with the competent authority, coordinate documentation workflows with supply chain partners, and develop non-controlled alternative components to reduce reliance.",
+        "uncertainty_en": "There is currently no evidence showing which specific MSI products are listed on control lists, requiring further product-level verification."
+    },
+    "美國對中國先進運算晶片與半導體相關產品的出口管制": {
+        "title_en": "U.S. Export Controls on Advanced Computing Chips and Semiconductor Products to China",
+        "source_facts_en": [
+            "Since 2022, the U.S. Department of Commerce's Bureau of Industry and Security (BIS) has imposed export controls on certain advanced computing chips, computer products containing controlled chips, and certain semiconductor manufacturing equipment, issuing updates and supplemental rules in 2023 and 2024 that adjusted control scope and compliance requirements."
+        ],
+        "msi_implication_en": "MSI sells graphics cards, computers, and related hardware, but public information is lacking to confirm which chips subject to U.S. export controls are used in its specific products. If product specifications, end use, destination, or counterparty meet control criteria, risks related to export licensing, customer screening, supply chain adjustments, and market sales restrictions could increase.",
+        "strategic_response_en": "Strengthen supply chain visibility to identify all U.S.-origin key components, negotiate compliance certifications with U.S. suppliers, set up compliance review procedures in high-risk markets, and explore non-U.S.-controlled alternative chips.",
+        "uncertainty_en": "Public information is lacking on which specific U.S.-controlled chips MSI uses, requiring further internal audit verification."
+    },
+    "2021至2024年新臺幣走弱對進口成本與毛利的潛在影響": {
+        "title_en": "Potential Impact of 2021–2024 TWD Depreciation on Import Costs and Gross Margin",
+        "source_facts_en": [
+            "The arithmetic average of the 12 Central Bank monthly average exchange rates in 2021 was 28.0235 TWD/USD.",
+            "The arithmetic average of the 12 Central Bank monthly average exchange rates in 2022 was 29.8063 TWD/USD, up 6.36% year-on-year.",
+            "The arithmetic average of the 12 Central Bank monthly average exchange rates in 2023 was 31.1576 TWD/USD, up 4.53% year-on-year.",
+            "The arithmetic average of the 12 Central Bank monthly average exchange rates in 2024 was 32.111 TWD/USD, up 3.06% year-on-year.",
+            "The annual figures above are arithmetic averages of 12 monthly average rates calculated for this project, not official Central Bank annual averages."
+        ],
+        "msi_implication_en": "If MSI procures components denominated in USD, a higher TWD/USD rate could increase procurement costs measured in TWD, though actual gross margin impact still depends on procurement currency, overseas revenue currency, pricing power, and hedging arrangements, which current data cannot quantify.",
+        "strategic_response_en": "Consider strengthening foreign exchange hedging mechanisms such as forward contracts or currency swaps, while evaluating supply chain diversification to reduce reliance on USD procurement.",
+        "uncertainty_en": "Lack of information on MSI's actual foreign currency exposure ratio, hedging strategy, and supply chain structure affects assessment of cost pass-through."
+    },
+    "2025年新臺幣升值對成本與收入的雙向效應": {
+        "title_en": "Two-Way Effects of 2025 TWD Appreciation on Costs and Revenue",
+        "source_facts_en": [
+            "The arithmetic average of the 12 Central Bank monthly average exchange rates in 2025 was 31.1916 TWD/USD, compared with 32.1110 TWD/USD in 2024, representing a year-on-year change of -2.86%.",
+            "A lower TWD/USD rate means fewer New Taiwan dollars per U.S. dollar, i.e., TWD appreciation against the USD.",
+            "The annual figures above are arithmetic averages of 12 monthly average rates calculated for this project, not official Central Bank annual averages."
+        ],
+        "msi_implication_en": "TWD appreciation could lower the TWD cost of some USD-denominated imported components, while also reducing the TWD-translated value of overseas USD revenue. The net effect of both forces depends on MSI's actual foreign currency exposure, revenue and cost currency structure, and hedging arrangements, and cannot be determined from the annual average rate alone.",
+        "strategic_response_en": "Evaluate the balance between cost savings and revenue translation simultaneously, and consider adjusting pricing strategies or accelerating localized procurement during periods of currency appreciation.",
+        "uncertainty_en": "Annual average exchange rate changes alone do not prove actual foreign exchange gains/losses or gross margin changes at MSI; data on company foreign currency exposure, hedge positions, and revenue/cost currency structure are still lacking."
+    },
+    "台灣電競硬體支出持續成長": {
+        "title_en": "Continued Growth in Taiwan Esports Hardware Spending",
+        "source_facts_en": [
+            "Esports consumer spending rose from NT$742.05 million (7.4205 hundred million) in ROC year 108 to NT$988.04 million (9.8804 hundred million) in ROC year 112; in ROC year 112, hardware equipment spending was about NT$633.86 million (6.3386 hundred million), the highest among esports spending categories."
+        ],
+        "msi_implication_en": "Higher hardware spending indicates rising consumer demand for high-performance gaming equipment, which may boost sales potential for MSI gaming laptops, desktops, graphics cards, and peripherals.",
+        "strategic_response_en": "Continue strengthening gaming product line performance and brand marketing, and partner with local esports events and communities to capture demand from hardware spending growth.",
+        "uncertainty_en": "The survey covers only up to ROC year 112, future spending trends depend on economic conditions and competition, and MSI's own sales data is lacking to verify demand conversion."
+    },
+    "員工培訓與人才發展提升": {
+        "title_en": "Higher Employee Training and Talent Development",
+        "source_facts_en": [
+            "The 2024 employee satisfaction survey response rate was 87.6%, and each employee received an average of 17 hours of training, up 9.6% from 2023. The company develops talent through MSI University, professional training, language courses, and career development programs."
+        ],
+        "msi_implication_en": "Ongoing skill development supports R&D and product innovation, enhancing MSI's competitiveness in fast-changing computer and AI hardware markets.",
+        "strategic_response_en": "Expand training programs aligned with industry technology needs and establish training effectiveness evaluation mechanisms so talent development stays synchronized with the product roadmap.",
+        "uncertainty_en": "Training hours and satisfaction do not directly prove contributions to R&D output or operating performance, and long-term talent retention and performance data are lacking."
+    },
+    "家庭友善政策與育嬰留職停薪": {
+        "title_en": "Family-Friendly Policies and Parental Leave",
+        "source_facts_en": [
+            "In 2025, 211 employees were eligible to apply for maternity/parental leave without pay, 135 actually applied, and the parental leave return-to-work rate was 90.7%. The company also offers flexible working hours, lactation rooms, maternity leave, and family care leave."
+        ],
+        "msi_implication_en": "Family-friendly policies can improve employee satisfaction and retention, indirectly supporting talent stability for R&D and global operations.",
+        "strategic_response_en": "Continue tracking policy utilization and post-return retention, and adjust benefit programs as needed to strengthen talent appeal.",
+        "uncertainty_en": "Data covers only 2025 and does not show long-term retention or actual shifts in workforce structure."
+    },
+    "職業安全衛生與ISO 45001認證": {
+        "title_en": "Occupational Health and Safety and ISO 45001 Certification",
+        "source_facts_en": [
+            "In 2025, occupational health and safety training for employees and contractors totaled 139,180.5 hours; the company has an occupational health and safety management unit, an occupational health and safety committee, and healthcare units, and holds ISO 45001 occupational health and safety management system certification (certificate valid 2025–2028)."
+        ],
+        "msi_implication_en": "Sound occupational safety systems reduce workplace risks, maintain production and R&D operational stability, and align with societal expectations for corporate responsibility.",
+        "strategic_response_en": "Maintain ISO 45001 certification, periodically review safety indicators and incident rates, and continue strengthening safety education and health management.",
+        "uncertainty_en": "Training hours do not map directly to incident rates, and specific safety performance figures are lacking."
+    },
+    "AI與半導體產業擴張提升高效能硬體需求": {
+        "title_en": "AI and Semiconductor Expansion Boosts High-Performance Hardware Demand",
+        "source_facts_en": [
+            "Ministry of Economic Affairs data indicate Taiwan's 2025 semiconductor output value was about NT$6.8384 trillion and AI industry output value was about NT$2.1203 trillion, while the government continues promoting advanced packaging, silicon photonics, and AI industrial applications.",
+            "The MOEA reported that in ROC year 113, revenue in the computer, electronic, and optical products sector rose 34.1% year-on-year, citing increased AI server shipments as a key growth driver."
+        ],
+        "msi_implication_en": "Growth in AI and semiconductor output value will increase demand for high-performance hardware such as GPUs, motherboards, thermal solutions, and power supplies, creating demand growth opportunities for MSI's existing product lines.",
+        "strategic_response_en": "Strengthen GPU and thermal R&D, deepen collaboration with AI chip suppliers, and build an agile supply chain to handle demand fluctuations for AI servers and high-performance computers.",
+        "uncertainty_en": "Specific sales or shipment data for the market share MSI can capture is lacking, and the speed of converting demand into revenue is uncertain."
+    },
+    "研發投入持續增長聚焦AI與雲端技術": {
+        "title_en": "Rising R&D Investment Focused on AI and Cloud Technologies",
+        "source_facts_en": [
+            "MSI's 2025 consolidated financial statements report R&D expenses of NT$5,219,959 thousand, up about 1.57% from NT$5,139,124 thousand in 2024.",
+            "MSI's 2025 business report states that future R&D will continue investing in AI applications, cloud computing, and green design, while strengthening AI hardware-software integration."
+        ],
+        "msi_implication_en": "Sustained R&D spending helps strengthen the technical competitiveness of AI and cloud products and provides a technical foundation for future offerings.",
+        "strategic_response_en": "Focus R&D resources on AI accelerators and energy-saving design, build cross-functional innovation platforms, and periodically evaluate the commercialization potential of R&D outcomes.",
+        "uncertainty_en": "Higher R&D spending does not automatically equal technical breakthroughs or market returns, and specific patent or commercialization metrics are lacking."
+    },
+    "AI伺服器產品布局進入資料中心市場": {
+        "title_en": "AI Server Product Rollout Entering the Data Center Market",
+        "source_facts_en": [
+            "In 2025, MSI publicly showcased AI solutions based on NVIDIA MGX and DGX reference architectures, and in August 2025 announced the 4U CG480-S5063 and 2U CG290-S3063 AI server products powered by NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs."
+        ],
+        "msi_implication_en": "Entering enterprise AI servers can open new revenue sources for MSI, while bringing intense competition from established server brands and system integrators.",
+        "strategic_response_en": "Build partnerships with large system integrators, obtain data center certifications, and strengthen after-sales service and technical support to increase customer adoption.",
+        "uncertainty_en": "Public order volumes, shipment scale, and profitability figures are lacking, and market acceptance remains to be verified."
+    },
+    "AI PC與終端裝置整合提升產品差異化": {
+        "title_en": "AI PC and Edge Device Integration Enhances Product Differentiation",
+        "source_facts_en": [
+            "MSI's 2025 business report states the company is actively expanding in AI PCs; official AI product pages introduce AI PCs equipped with Intel Core Ultra processors and NVIDIA GeForce RTX 50 series graphics, along with software features such as AI Engine."
+        ],
+        "msi_implication_en": "AI PCs can offer differentiation for the product lineup, but require building an AI software ecosystem and user adoption, with revenue contribution still unclear.",
+        "strategic_response_en": "Strengthen collaboration with AI software platforms and application developers, continuously track user adoption and feedback on AI features, and adjust product positioning when needed.",
+        "uncertainty_en": "Specific data on AI PC sales share, profit contribution, and market reception is lacking."
+    },
+    "台灣碳費制度對營運成本的潛在衝擊": {
+        "title_en": "Potential Impact of Taiwan's Carbon Fee System on Operating Costs",
+        "source_facts_en": [
+            "Taiwan's general carbon fee rate is NT$300 per metric ton of CO2 equivalent, with preferential rates of NT$50 or NT$100 per metric ton, and the system took effect on 2025-01-01."
+        ],
+        "msi_implication_en": "If MSI's own plants or covered supply chain facilities fall under carbon fee collection, they will face annual emissions-based costs and need carbon measurement and reporting mechanisms.",
+        "strategic_response_en": "Build a complete carbon inventory and management system, evaluate renewable energy use and energy efficiency improvements to reduce taxable emissions, and explore carbon credits or offsets if needed.",
+        "uncertainty_en": "Carbon fee applicability thresholds and covered emitters are not confirmed in the evidence, requiring further verification of whether MSI's actual emissions meet collection criteria."
+    },
+    "再生能源用電量增加，但2025年占比略降": {
+        "title_en": "Higher Renewable Electricity Volume, Slightly Lower Share in 2025",
+        "source_facts_en": [
+            "In 2025, total electricity consumption was 84,686.42 MWh and renewable electricity was 68,044.2 MWh, representing an 81.52% share.",
+            "Renewable electricity share was 83.2% in 2024 and 24.9% in 2023; the 2025 share was lower than 2024 but still higher than 2023."
+        ],
+        "msi_implication_en": "Renewable electricity volume and share remain high, supporting energy transition, but the lower share in 2025 versus 2024 suggests total electricity growth may have outpaced renewable electricity growth.",
+        "strategic_response_en": "Continue expanding renewable energy procurement or self-built green power facilities while driving energy efficiency improvements to curb upward growth in total electricity consumption.",
+        "uncertainty_en": "Complete electricity mix across all years and future procurement plans are not provided, so decarbonization performance or carbon cost cannot be judged from share changes alone."
+    },
+    "廢棄物總量增加的環境風險": {
+        "title_en": "Environmental Risk from Higher Total Waste Volume",
+        "source_facts_en": [
+            "In 2025, total water consumption decreased by 4.93% year-on-year, while total waste volume increased by 17.95% year-on-year."
+        ],
+        "msi_implication_en": "Rising waste volume could trigger stricter regulatory scrutiny, higher disposal costs, and reputational risks.",
+        "strategic_response_en": "Introduce waste sorting and circular recycling mechanisms, evaluate how waste relates to production output, and set reduction targets with progress tracking.",
+        "uncertainty_en": "Details on absolute waste volume and waste categories are lacking, making it impossible to tell whether the increase matches output growth or involves specific high-risk waste."
+    },
+    "戰略性高科技貨品出口許可要求": {
+        "title_en": "Export Permit Requirements for Strategic High-Tech Commodities",
+        "source_facts_en": [
+            "Ministry of Economic Affairs rules require exporters of strategic high-tech commodities to apply for an export permit from the International Trade Administration or designated agency before shipment; permits are generally valid for six months and may be extended under specific conditions."
+        ],
+        "msi_implication_en": "If MSI products such as motherboards or graphics cards are classified as strategic high-tech commodities, advance permit applications will be needed, potentially causing shipment delays, higher compliance costs, and administrative burden.",
+        "strategic_response_en": "Set up an export compliance team to classify products in advance based on technical specifications and destinations, apply for permits early with the International Trade Administration, and track regulatory updates.",
+        "uncertainty_en": "It needs to be confirmed which MSI products qualify as strategic high-tech commodities and whether major export markets face restrictions."
+    },
+    "碳費徵收門檻與潛在成本": {
+        "title_en": "Carbon Fee Collection Threshold and Potential Costs",
+        "source_facts_en": [
+            "Ministry of Environment regulations apply carbon fees to emitters required by law to conduct inventory, registration, and verification whose combined plant/site direct emissions and electricity indirect emissions meet the statutory threshold of more than 25,000 metric tons of CO2 equivalent per year."
+        ],
+        "msi_implication_en": "If total emissions at MSI's Taiwan sites exceed the threshold, carbon inventory, registration, and carbon fee payments will be required, increasing operating costs.",
+        "strategic_response_en": "Initiate plant-wide carbon emissions inventories, evaluate proximity to the threshold, and advance energy efficiency and renewable energy procurement to lower future carbon fee exposure.",
+        "uncertainty_en": "Actual emissions data for each MSI plant is lacking, so whether the threshold is already met cannot be determined immediately."
+    },
+    "歐盟RoHS有害物質合規要求": {
+        "title_en": "EU RoHS Hazardous Substance Compliance Requirements",
+        "source_facts_en": [
+            "EU RoHS Directive 2011/65/EU restricts the use of lead, mercury, cadmium, hexavalent chromium, polybrominated biphenyls, polybrominated diphenyl ethers, and certain phthalates in electrical and electronic equipment, requiring compliance with applicable homogeneous material concentration limits and conformity rules."
+        ],
+        "msi_implication_en": "MSI motherboards, graphics cards, and laptops sold into the EU must keep restricted substances within limits or face market exclusion or recall risks, alongside testing and documentation costs.",
+        "strategic_response_en": "Establish a material compliance management system, sign substance declarations with suppliers, conduct periodic lab testing, and maintain technical conformity documentation for inspection.",
+        "uncertainty_en": "Actual material composition and substance concentration data for each MSI product are missing, so current compliance status cannot be confirmed."
+    },
+    "歐盟WEEE延伸生產者責任": {
+        "title_en": "EU WEEE Extended Producer Responsibility",
+        "source_facts_en": [
+            "EU WEEE Directive 2012/19/EU establishes collection, recovery, and treatment systems for waste electrical and electronic equipment, with requirements on extended producer responsibility, labeling, and member state registration."
+        ],
+        "msi_implication_en": "MSI products in European markets require producer registration, recycling fee payments, recycling markings, and take-back channels, increasing operating and administrative costs.",
+        "strategic_response_en": "Complete WEEE registration in key sales countries, partner with local recycling service providers, budget for recycling fees, and set up product labeling and information disclosure processes.",
+        "uncertainty_en": "Implementation details and fee rates vary across member states, requiring detailed assessment per sales country."
+    },
+    "歐盟REACH化學物質管理與供應鏈資訊義務": {
+        "title_en": "EU REACH Chemical Management and Supply Chain Information Obligations",
+        "source_facts_en": [
+            "EU REACH Regulation (EC) No 1907/2006 establishes registration, evaluation, authorization, and restriction regimes for chemicals, which may trigger supply chain communication duties for Substances of Very High Concern (SVHC) and articles meeting criteria."
+        ],
+        "msi_implication_en": "Materials and components used in MSI electronic products and their supply chain may involve REACH requirements; actual obligations depend on how products are placed on the market, substance content, role, and applicable provisions.",
+        "strategic_response_en": "Require suppliers to provide material composition and SVHC declarations, maintain a substance list and update process, and retain compliance records according to product and market requirements.",
+        "uncertainty_en": "Complete material composition, SVHC concentrations, and supply chain declarations for MSI products are not yet available, so non-compliance or full compliance cannot be judged from this alone."
+    }
+}
+
+data = json.loads(raw_pestel)
+for fac in data.get("factors", []):
+    f_name = fac.get("factor")
+    if f_name in factor_en_map:
+        f_en = factor_en_map[f_name]
+        fac["executive_summary_en"] = f_en["executive_summary_en"]
+        if f_en["key_monitoring_indicators_en"]:
+            fac.setdefault("overall_assessment", {})["key_monitoring_indicators_en"] = f_en["key_monitoring_indicators_en"]
+        if f_en["data_gaps_en"]:
+            fac["data_gaps_en"] = f_en["data_gaps_en"]
+    for it in fac.get("items", []):
+        t = it.get("title")
+        if t in items_en_map:
+            it.update(items_en_map[t])
+
+merged_str = json.dumps(data, ensure_ascii=False, indent=2)
+with open("pestel_analysis_merged.json", "w", encoding="utf-8") as f:
+    f.write(merged_str)
+
+print("Total chars:", len(merged_str))
+print("Lines:", len(merged_str.splitlines()))
