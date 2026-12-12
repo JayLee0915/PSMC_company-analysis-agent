@@ -14,6 +14,7 @@ const TAB_NAMES = {
   pestel: ["總體環境分析", "PESTEL"],
   industry: ["產業與競爭者", "Industry & Competitors"],
   operation: ["營運分析", "Company (Operational)"],
+  insights: ["商業洞察", "Insights"],
   jobs: ["職缺分析", "Jobs"],
 };
 
@@ -22,6 +23,7 @@ const DATASET_LABELS = {
   operation: ["營運分析資料", "Operational analysis data"],
   pestel: ["總體環境分析資料", "PESTEL analysis data"],
   jobs: ["職缺資料", "Job openings data"],
+  news: ["每日公司新聞資料", "Daily company news data"],
 };
 
 function getDatasetStatus(state) {
@@ -35,12 +37,14 @@ export function SourcesPage() {
   const op = useJson("company_operational.json");
   const pes = useJson("pestel_analysis.json");
   const jobs = useJson("job_openings.json");
+  const news = useJson("company_news.json");
 
   const datasets = [
     { key: "industry", file: "industry_analysis.json", state: ind },
     { key: "operation", file: "company_operational.json", state: op },
     { key: "pestel", file: "pestel_analysis.json", state: pes },
     { key: "jobs", file: "job_openings.json", state: jobs },
+    { key: "news", file: "company_news.json", state: news },
   ];
 
   const map = new Map();
@@ -116,6 +120,16 @@ export function SourcesPage() {
       type: c.source_type,
       used: "jobs",
       status: c.official_career_url ? "available" : "unavailable",
+    })
+  );
+  news.data?.items?.forEach((n) =>
+    add({
+      name: n.source_name,
+      url: n.source_url,
+      type: n.source_type || "Media / third party",
+      date: n.published_date || n.date_found,
+      used: "insights",
+      status: n.source_url ? "available" : "unavailable",
     })
   );
 
