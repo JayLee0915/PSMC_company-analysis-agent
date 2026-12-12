@@ -1,0 +1,564 @@
+/* Dark theme overrides for the original App.css rules.
+   Edit freely while keeping contrast and topbar controls readable. */
+[data-theme="dark"] body,
+[data-theme="dark"] :root {
+  background: #12151c;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .main-content {
+  background: #12151c;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .data-status {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status strong {
+  color: #e6c27a;
+}
+
+[data-theme="dark"] .status-dot {
+  background: #d9a84e;
+}
+
+[data-theme="dark"] .topbar {
+  background: #181c24;
+  border-bottom: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .breadcrumb {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .breadcrumb strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .market-tag {
+  background: #1c283b;
+  color: #9cb8de;
+}
+
+[data-theme="dark"] .language-button {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .eyebrow {
+  color: #8ea1bf;
+}
+
+[data-theme="dark"] .page-description {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .date-info span {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .date-info strong {
+  color: #d6dde8;
+}
+
+[data-theme="dark"] .section-heading p {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .company-count {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .company-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .company-card:hover,
+[data-theme="dark"] .kpi-card:hover,
+[data-theme="dark"] .financial-summary-card:hover {
+  border-color: #5b78a3;
+}
+
+[data-theme="dark"] .company-number {
+  color: #8fa6c9;
+}
+
+[data-theme="dark"] .number-1 {
+  color: #7fa6dc;
+}
+
+[data-theme="dark"] .company-role {
+  background: #232a35;
+  color: #b7c0d1;
+}
+
+[data-theme="dark"] .company-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-label {
+  color: #b7c0d1;
+  background: #232a35;
+}
+
+[data-theme="dark"] .kpi-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .kpi-label {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .kpi-value {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .kpi-unit {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .kpi-card p {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .chart-placeholder {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .chart-placeholder-icon {
+  color: #7fa6dc;
+}
+
+[data-theme="dark"] .chart-placeholder p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .comparison-table {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .comparison-row {
+  border-bottom: 1px solid #2c3442;
+  color: #c7cedb;
+}
+
+[data-theme="dark"] .comparison-row strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .comparison-header {
+  background: #202631;
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .data-status-card span {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status-card strong {
+  color: #e0a04e;
+}
+
+[data-theme="dark"] .empty-state {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .empty-icon {
+  background: #1e293b;
+  color: #8db6ee;
+}
+
+[data-theme="dark"] .empty-state p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-summary-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .financial-summary-card > span {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-summary-card strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-summary-card small {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .financial-summary-card p {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .chart-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .chart-card h3 {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .chart-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .chart-unit {
+  color: #b7c0d1;
+  background: #232a35;
+}
+
+[data-theme="dark"] .chart-legend span {
+  color: #b7c0d1;
+}
+
+[data-theme="dark"] .chart-empty {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .year-select {
+  background: var(--pg-surface-2);
+  border: 1px solid #323b4a;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-table-wrapper {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .financial-table th,
+[data-theme="dark"] .financial-table td {
+  border-bottom: 1px solid #2c3442;
+}
+
+[data-theme="dark"] .financial-table th {
+  background: #202631;
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-table td {
+  color: #c7cedb;
+}
+
+[data-theme="dark"] .financial-table td:first-child strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-table td:first-child small {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .methodology-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .methodology-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .methodology-tags span {
+  color: #9be0c4;
+  background: #192b24;
+}
+
+[data-theme="dark"] .page-footer {
+  border-top: 1px solid #323b4a;
+  color: #96a0b4;
+}
+/* Dark theme overrides for the original App.css rules.
+   Edit freely while keeping contrast and topbar controls readable. */
+[data-theme="dark"] body,
+[data-theme="dark"] :root {
+  background: #12151c;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .main-content {
+  background: #12151c;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .data-status {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status strong {
+  color: #e6c27a;
+}
+
+[data-theme="dark"] .status-dot {
+  background: #d9a84e;
+}
+
+[data-theme="dark"] .topbar {
+  background: #181c24;
+  border-bottom: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .breadcrumb {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .breadcrumb strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .market-tag {
+  background: #1c283b;
+  color: #9cb8de;
+}
+
+[data-theme="dark"] .language-button {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .eyebrow {
+  color: #8ea1bf;
+}
+
+[data-theme="dark"] .page-description {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .date-info span {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .date-info strong {
+  color: #d6dde8;
+}
+
+[data-theme="dark"] .section-heading p {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .company-count {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .company-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .company-card:hover,
+[data-theme="dark"] .kpi-card:hover,
+[data-theme="dark"] .financial-summary-card:hover {
+  border-color: #5b78a3;
+}
+
+[data-theme="dark"] .company-number {
+  color: #8fa6c9;
+}
+
+[data-theme="dark"] .number-1 {
+  color: #7fa6dc;
+}
+
+[data-theme="dark"] .company-role {
+  background: #232a35;
+  color: #b7c0d1;
+}
+
+[data-theme="dark"] .company-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-label {
+  color: #b7c0d1;
+  background: #232a35;
+}
+
+[data-theme="dark"] .kpi-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .kpi-label {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .kpi-value {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .kpi-unit {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .kpi-card p {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .chart-placeholder {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .chart-placeholder-icon {
+  color: #7fa6dc;
+}
+
+[data-theme="dark"] .chart-placeholder p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .comparison-table {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .comparison-row {
+  border-bottom: 1px solid #2c3442;
+  color: #c7cedb;
+}
+
+[data-theme="dark"] .comparison-row strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .comparison-header {
+  background: #202631;
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .data-status-card span {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .data-status-card strong {
+  color: #e0a04e;
+}
+
+[data-theme="dark"] .empty-state {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .empty-icon {
+  background: #1e293b;
+  color: #8db6ee;
+}
+
+[data-theme="dark"] .empty-state p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-summary-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .financial-summary-card > span {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-summary-card strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-summary-card small {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .financial-summary-card p {
+  color: #96a0b4;
+}
+
+[data-theme="dark"] .chart-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .chart-card h3 {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .chart-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .chart-unit {
+  color: #b7c0d1;
+  background: #232a35;
+}
+
+[data-theme="dark"] .chart-legend span {
+  color: #b7c0d1;
+}
+
+[data-theme="dark"] .chart-empty {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .year-select {
+  background: var(--pg-surface-2);
+  border: 1px solid #323b4a;
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-table-wrapper {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .financial-table th,
+[data-theme="dark"] .financial-table td {
+  border-bottom: 1px solid #2c3442;
+}
+
+[data-theme="dark"] .financial-table th {
+  background: #202631;
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .financial-table td {
+  color: #c7cedb;
+}
+
+[data-theme="dark"] .financial-table td:first-child strong {
+  color: #e3e7ee;
+}
+
+[data-theme="dark"] .financial-table td:first-child small {
+  color: #9ba4b8;
+}
+
+[data-theme="dark"] .methodology-card {
+  background: var(--pg-surface);
+  border: 1px solid #323b4a;
+}
+
+[data-theme="dark"] .methodology-card p {
+  color: #a3adbd;
+}
+
+[data-theme="dark"] .methodology-tags span {
+  color: #9be0c4;
+  background: #192b24;
+}
+
+[data-theme="dark"] .page-footer {
+  border-top: 1px solid #323b4a;
+  color: #96a0b4;
+}

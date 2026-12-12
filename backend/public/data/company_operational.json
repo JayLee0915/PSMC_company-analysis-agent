@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "project": "MSI Company Analysis Agent",
+    "section": "F2.3 Company Analysis — Operational",
+    "target_company": "MSI / 微星科技 (2377)",
+    "period": "2021–2025 (with 2026 strategic & operational outlook)",
+    "last_checked": "2026-12-11T11:45:00+00:00",
+    "last_rewritten": "2026-12-11T11:45:00+00:00",
+    "model": "grounded-synthesis-v1",
+    "input_evidence_count": 6,
+    "languages": [
+      "en",
+      "zh-TW"
+    ],
+    "methodology": [
+      "Prioritize official MSI annual reports, sustainability reports, and MOPS filings alongside reputable business press.",
+      "Separate factual operational disclosures from analytical interpretations.",
+      "Mark unrevealed granular breakdowns (such as exact segment/regional revenue percentages, customer names, or plant-by-plant capacity not publicly disclosed in summary filings) as 'Unavailable' rather than guessing."
+    ]
+  },
+  "evidence_sources": [
+    {
+      "id": "OP-01",
+      "dimension": "History & Overview",
+      "dimension_zh": "歷史沿革與公司概況",
+      "topic_en": "Company Foundation, TWSE Listing & Global Footprint",
+      "topic_zh": "創立背景、證交所掛牌與全球布局",
+      "fact_en": "Founded as a designer and manufacturer of mainboards and add-on cards, Micro-Star International Co., Ltd. (MSI, TWSE: 2377) has operated in the ICT industry for over three decades, markets products in over 120 countries worldwide, and reached annual revenue above NT$230 billion in 2025.",
+      "fact_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，並於 2025 年使年度營收突破 2,300 億新台幣。",
+      "published_or_updated": "2026-04-13",
+      "source_name": "MSI 2025 Annual Report & Official Filings",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Verified",
+      "relevance_to_msi_en": "Establishes MSI's long-standing hardware engineering heritage and global distribution reach.",
+      "relevance_to_msi_zh": "確立微星深厚的硬體工程底蘊與全球通路覆蓋能力。",
+      "limitations_en": "High-level corporate overview; detailed organizational headcount and plant-by-plant capacity require cross-checking full annual/ESG tables.",
+      "limitations_zh": "屬公司整體概況說明，各廠區產能與完整人力結構仍需參照年報與永續報告書細表。"
+    },
+    {
+      "id": "OP-02",
+      "dimension": "Products & Services",
+      "dimension_zh": "產品與服務線",
+      "topic_en": "Core Gaming Hardware & Expanded AI / Commercial Offerings",
+      "topic_zh": "核心電競硬體與擴展之 AI／商用產品線",
+      "fact_en": "MSI's product lineup covers laptops (including gaming, creator, and business series such as Stealth, Raider, and Titan), graphics cards, motherboards, desktops, monitors (including OLED gaming monitors), peripherals, handheld gaming devices (Claw series), servers, industrial computers, automotive electronics, and charging station hardware/software solutions.",
+      "fact_zh": "微星產品線涵蓋筆記型電腦（含電競、創作者與商務系列，如 Stealth、Raider、Titan 等）、顯示卡、主機板、桌上型電腦、顯示器（含 OLED 電競顯示器）、電競周邊、掌上型遊戲裝置（Claw 系列）、伺服器、工業電腦、車用電子及充電樁軟硬體解決方案。",
+      "published_or_updated": "2026-04-13",
+      "source_name": "MSI 2025 Annual Report & Official Product Disclosures",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Verified",
+      "relevance_to_msi_en": "Shows how MSI pairs its established gaming hardware base with newer AI PC, server, and vertical mobility/energy lines.",
+      "relevance_to_msi_zh": "呈現微星如何在既有電競硬體基礎上，延伸至 AI PC、伺服器及車用／能源等多元應用。",
+      "limitations_en": "Exact revenue contribution percentage per individual product line is not uniformly broken out across all public summaries and is treated cautiously if unverified.",
+      "limitations_zh": "各單一產品線之精確營收占比若未於公開摘要完整揭露，應審慎看待並避免自行推估。"
+    },
+    {
+      "id": "OP-03",
+      "dimension": "Segment & Geographic Revenue Breakdown",
+      "dimension_zh": "產品與地區營收結構",
+      "topic_en": "Granular Segment & Regional Revenue Share Disclosure Status",
+      "topic_zh": "細分產品線與區域營收占比揭露狀態",
+      "fact_en": "Unavailable in summary seed. While MSI reports consolidated revenue trends (reaching over NT$230 billion in 2025) and broad market presence across 120+ countries, granular line-by-line revenue shares by product and geographic region are not yet populated and must be verified directly from audited annual financial statement notes.",
+      "fact_zh": "Unavailable（尚缺細分數字）。微星雖揭露整體營收趨勢（2025 年突破 2,300 億元）與行銷逾 120 國，但各細分產品與各地區之精確營收占比尚未納入本檔，需直接核對經會計師查核之年報財務附註。",
+      "published_or_updated": "2026-12-11",
+      "source_name": "PRD Section 8 & MSI Annual Report Financial Notes",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Unavailable",
+      "relevance_to_msi_en": "Prevents guessing regional or product revenue shares and flags the exact place for team/agent verification.",
+      "relevance_to_msi_zh": "避免臆測區域或產品營收比重，並標示後續需由財報附註補齊的查核點。",
+      "limitations_en": "Do not infer product or regional revenue percentages from qualitative commentary.",
+      "limitations_zh": "不得僅憑質性敘述推估各產品或區域的營收占比。"
+    },
+    {
+      "id": "OP-04",
+      "dimension": "Major Customers",
+      "dimension_zh": "主要客戶",
+      "topic_en": "Customer Concentration & Channel Disclosure Status",
+      "topic_zh": "主要客戶集中度與通路揭露狀態",
+      "fact_en": "Unavailable. Individual end-customer and retail distributor names are generally not publicly disclosed unless a single customer accounts for 10% or more of consolidated revenue in audited financial statement notes; MSI sells primarily through global retail, e-commerce, distributor, and enterprise B2B channels across 120+ countries.",
+      "fact_zh": "Unavailable（無法取得具體客戶名稱）。除非單一客戶占合併營收達 10% 以上而須於查核財報附註揭露，否則個別終端客戶與經銷商名稱通常不予公開；微星主要透過遍及逾 120 國之全球零售、電商、代理商及企業 B2B 通路銷售。",
+      "published_or_updated": "2026-12-11",
+      "source_name": "PRD Section 8 & Section 15 / MSI Annual Report Disclosures",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Unavailable",
+      "relevance_to_msi_en": "Follows PRD Section 15 rule to explicitly mark undisclosed customer names as Unavailable with explanation.",
+      "relevance_to_msi_zh": "依循 PRD 第 15 節規範，將未公開揭露之客戶名稱明確標示為 Unavailable 並說明原因。",
+      "limitations_en": "Specific customer names and exact revenue share per distributor are not disclosed in public summaries.",
+      "limitations_zh": "公開摘要未揭露具體客戶名單及各通路之精確營收占比。"
+    },
+    {
+      "id": "OP-05",
+      "dimension": "Assets, R&D, Patents & Workforce",
+      "dimension_zh": "資產、研發、專利與人力資源",
+      "topic_en": "R&D Focus, Regionalized Manufacturing, Patents & Workforce Overview",
+      "topic_zh": "研發重心、區域化製造布局、專利與人力概況",
+      "fact_en": "MSI focuses R&D on gaming hardware, AI hardware-software integration, cloud computing, servers, automotive electronics, AIoT, and eco-design, while implementing diversified and localized production across Taiwan, mainland China, and overseas facilities and holding SBTi validation and EPEAT Climate+ Champion recognition. Exact current patent counts, equipment book values, and plant-by-plant headcount figures are marked Unavailable pending extraction from annual/ESG quantitative tables.",
+      "fact_zh": "微星研發聚焦電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色設計，營運上推動台灣、中國大陸及海外據點之多元化與區域化製造布局，並取得 SBTi 驗證及 EPEAT Climate+ Champion 榮譽。至於最新專利總數、機器設備帳面價值及各廠區精確員工人數，因尚未自年報／永續報告書量化附表逐項摘錄，暫標示為 Unavailable。",
+      "published_or_updated": "2026-04-13",
+      "source_name": "MSI 2025 Annual Report & 2024 Sustainability Report",
+      "source_url": "https://storage-asset.msi.com/file/pdf/2024_msi_csr_eng.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Verified",
+      "relevance_to_msi_en": "Covers PRD F2.3 assets, R&D, manufacturing footprint, and resource disclosures while separating verified qualitative facts from unextracted quantitative counts.",
+      "relevance_to_msi_zh": "涵蓋 PRD F2.3 所需之資產、研發、製造布局與資源揭露，並區分已驗證質性事實與尚未摘錄之量化數字。",
+      "limitations_en": "Quantitative headcount, patent portfolio counts, and plant capacity numbers require direct table extraction from the full annual/ESG report.",
+      "limitations_zh": "具體員工人數、專利件數與各廠產能數據仍需由完整年報與永續報告書附表進一步摘錄。"
+    },
+    {
+      "id": "OP-06",
+      "dimension": "Recent Developments & Strategy",
+      "dimension_zh": "近期動態與發展策略",
+      "topic_en": "AI PC, AI Server, Immersion Cooling & Claw Handheld Momentum",
+      "topic_zh": "AI PC、AI 伺服器、浸沒式冷卻與 Claw 掌機進展",
+      "fact_en": "MSI's recent strategic initiatives include expanding AI PCs and AI servers (including immersion cooling technology), scaling AIoT and automotive/charging solutions, and broadening gaming hardware offerings such as the Claw handheld series.",
+      "fact_zh": "微星近期策略布局包括擴展 AI PC 與 AI 伺服器（含浸沒式冷卻技術）、深化 AIoT 與車用／充電方案，以及拓展 Claw 掌上型遊戲裝置等電競產品。",
+      "published_or_updated": "2026-04-13",
+      "source_name": "MSI 2025 Annual Report & Public Disclosures",
+      "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
+      "source_type": "Company disclosure",
+      "data_quality": "Verified",
+      "relevance_to_msi_en": "Connects operational execution directly to MSI's post-2023 revenue recovery and diversification beyond traditional PCs.",
+      "relevance_to_msi_zh": "將營運執行與微星 2023 年後的營收回升及跳脫傳統 PC 的多元化布局直接連結。",
+      "limitations_en": "Future commercial impact of newer AI server, automotive, and handheld initiatives remains subject to execution and market adoption.",
+      "limitations_zh": "AI 伺服器、車用與掌機等新業務的實際營收貢獻與獲利表現仍取決於執行進度與市場接受度。"
+    }
+  ],
+  "analysis": {
+    "executive_summary_en": "MSI (2377) is a Taiwan-based hardware manufacturer with over 30 years of ICT history and global sales across more than 120 countries, reaching annual revenue above NT$230 billion in 2025. While its core strength remains in gaming laptops, motherboards, graphics cards, and monitors, it is actively expanding into AI PCs, AI servers (including immersion cooling), AIoT, and automotive/charging solutions alongside diversified regional manufacturing.",
+    "executive_summary_zh": "微星科技（2377）深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，2025 年營收突破 2,300 億新台幣。公司在鞏固電競筆電、主機板、顯示卡與顯示器等核心業務的同時，正積極拓展 AI PC、AI 伺服器（含浸沒式冷卻技術）、AIoT 及車用／充電方案，並搭配多元化與區域化製造布局。",
+    "history_and_overview": {
+      "summary_en": "Fact: Founded around motherboard and add-on card engineering, MSI has grown over three decades into a global hardware brand selling in 120+ countries, with 2025 revenue surpassing NT$230 billion. Interpretation: Strong engineering roots in high-performance hardware allow MSI to pivot into compute-heavy AI and gaming categories.",
+      "summary_zh": "事實（Fact）：微星自早期主機板與介面卡起家，累積逾 30 年硬體研發與製造經驗，行銷版圖涵蓋逾 120 個國家，2025 年營收突破 2,300 億元。推論（Interpretation）：長期累積的高效能硬體工程能力，使其具備向 AI 運算與多元應用延伸的基礎。",
+      "data_quality": "Verified",
+      "evidence_ids": [
+        "OP-01"
+      ]
+    },
+    "products_and_services": {
+      "summary_en": "Fact: MSI offers laptops (gaming, creator, business series such as Stealth, Raider, and Titan), graphics cards, motherboards, desktops, monitors (including OLED gaming monitors), peripherals, Claw handheld gaming devices, servers, industrial computers, automotive electronics, and charging station hardware/software solutions.",
+      "summary_zh": "事實（Fact）：微星產品涵蓋筆記型電腦（電競、創作者、商務系列，如 Stealth、Raider、Titan）、顯示卡、主機板、桌上型電腦、顯示器（含 OLED 電競顯示器）、周邊、Claw 掌機、伺服器、工業電腦、車用電子及充電樁軟硬體方案。",
+      "data_quality": "Verified",
+      "evidence_ids": [
+        "OP-02"
+      ]
+    },
+    "segment_and_geographic_breakdown": {
+      "summary_en": "Fact: MSI operates across 120+ countries and surpassed NT$230 billion in 2025 annual revenue, but granular revenue percentages by individual product line and geographic region are marked Unavailable until verified directly from audited financial statement notes.",
+      "summary_zh": "事實（Fact）：微星銷售遍及逾 120 個國家且 2025 年營收逾 2,300 億元，但各細分產品線與各地區之精確營收占比標示為 Unavailable，需直接核對經查核財報附註。",
+      "status": "Unavailable",
+      "data_quality": "Unavailable",
+      "evidence_ids": [
+        "OP-03"
+      ]
+    },
+    "major_customers": {
+      "summary_en": "Fact: Specific customer names are Unavailable in public summaries, as individual buyers are not named unless exceeding major concentration thresholds in audited financial notes; MSI distributes primarily through global retail, e-commerce, distributor, and enterprise B2B channels.",
+      "summary_zh": "事實（Fact）：公開摘要中具體客戶名稱標示為 Unavailable（除非單一客戶達財報附註重大揭露門檻，否則不予具名）；微星主要透過全球零售、電商、代理商及企業 B2B 通路銷售。",
+      "status": "Unavailable",
+      "data_quality": "Unavailable",
+      "evidence_ids": [
+        "OP-04"
+      ]
+    },
+    "assets_rd_and_resources": {
+      "summary_en": "Fact: MSI focuses R&D on gaming hardware, AI hardware-software integration, cloud computing, servers, automotive electronics, AIoT, and eco-design, supported by diversified regional manufacturing and SBTi / EPEAT Climate+ Champion credentials; exact patent counts, equipment values, and plant headcount tables are marked Unavailable pending full report table extraction.",
+      "summary_zh": "事實（Fact）：微星研發聚焦電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色設計，並推動多元化與區域化製造布局及取得 SBTi／EPEAT Climate+ Champion 認可；具體專利件數、設備帳面價值與各廠員工人數附表則暫標示為 Unavailable。",
+      "data_quality": "Verified",
+      "evidence_ids": [
+        "OP-05"
+      ]
+    },
+    "recent_developments_and_strategy": {
+      "summary_en": "Interpretation: Expanding AI PCs, AI servers with immersion cooling, AIoT, automotive/charging products, and Claw handhelds helps diversify beyond traditional PC cycles, though execution and commercial scaling remain key factors to watch.",
+      "summary_zh": "推論（Interpretation）：布局 AI PC、浸沒式冷卻 AI 伺服器、AIoT、車用／充電產品與 Claw 掌機有助分散單一傳統 PC 景氣波動，惟實際放量與獲利成效仍須追蹤後續執行與市場需求。",
+      "data_quality": "Verified",
+      "evidence_ids": [
+        "OP-06"
+      ]
+    }
+  }
+}

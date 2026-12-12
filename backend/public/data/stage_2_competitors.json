@@ -1,0 +1,261 @@
+{
+  "stage": "stage_2_competitors",
+  "generated_at": "2026-12-08T14:44:48.896566+00:00",
+  "model": "openai/gpt-oss-120b",
+  "analysis": {
+    "competitors": [
+      {
+        "company": "ASUS",
+        "trend": "2021 年營收 5352.39 億，2022 年微幅上升至 5371.92 億，2023 年下降至 4823.14 億，2024 年回升至 5870.87 億，2025 年再升至 7389.05 億。淨利自 2021 年的 46,605,402 千元在 2022 年跌至 16,831,468 千元，2023 年略升至 17,889,851 千元，2024 年大幅增至 34,238,903 千元，2025 年達 48,216,607 千元，呈現 2024‑2025 年顯著回升趨勢。",
+        "profitability": "毛利率在 2022 年最低 13.8023%，之後 2023 年 15.0119%，2024 年提升至 17.625%，2025 年為 15.1054%。營業利益率同樣在 2022 年僅 2.4167%，2024 年升至 5.0411%，2025 年為 5.3669%。淨利率從 2022 年的 3.1332%提升至 2025 年的 6.5254%。ROA 於 2022、2023 年低於 4%，2024 年回升至 6.606%，2025 年為 8.116%。ROE 亦從 2022 年的 7.112%提升至 2025 年的 16.2138%。",
+        "efficiency": "存貨週轉率自 2021 年的 3.2115 次下降至 2022 年的 2.9895 次，之後持續上升至 2025 年的 3.5818 次。應收帳款週轉率在 2021‑2023 年由 6.6519 次下降至 5.851 次，2024 年回升至 6.4912 次，2025 年為 6.3412 次。總資產週轉率從 2021 年的 1.1885 次下降至 2023 年的 1.0141 次，2024 年回升至 1.1327 次，2025 年達 1.2438 次，顯示資產使用效率在後期改善。",
+        "strengths": [
+          {
+            "finding": "營收與淨利在 2024‑2025 年顯著回升",
+            "evidence": "2024 年營收 5870.87 億 (+21.72% YoY)，淨利 34,238,903 千元 (+91.39% YoY)；2025 年營收 7389.05 億 (+25.86% YoY)，淨利 48,216,607 千元 (+40.82% YoY)"
+          },
+          {
+            "finding": "毛利率與營業利益率在 2024‑2025 年提升",
+            "evidence": "2024 年毛利率 17.625%，營業利益率 5.0411%；2025 年毛利率 15.1054%，營業利益率 5.3669%"
+          },
+          {
+            "finding": "ROE 持續提升至 2025 年的 16.2138%",
+            "evidence": "ROE 2021 為 20.2158%（基準），2022 為 7.112%，2023 為 7.364%，2024 為 12.3122%，2025 為 16.2138%"
+          },
+          {
+            "finding": "存貨週轉率在 2023‑2025 年呈上升趨勢",
+            "evidence": "2023 年 3.0907 次，2024 年 3.512 次，2025 年 3.5818 次"
+          },
+          {
+            "finding": "總資產週轉率在 2024‑2025 年回升至 1.2438 次",
+            "evidence": "2024 年 1.1327 次，2025 年 1.2438 次"
+          }
+        ],
+        "risks": [
+          {
+            "finding": "2022 年淨利大幅下降與低利潤率",
+            "evidence": "淨利 16,831,468 千元，較 2021 年下降 -63.89%；毛利率 13.8023%，營業利益率 2.4167%，淨利率 3.1332%"
+          },
+          {
+            "finding": "2023 年營收下降",
+            "evidence": "營收 4823.14 億，較 2022 年下降 -10.22%"
+          },
+          {
+            "finding": "應收帳款週轉率在 2021‑2023 年下降，顯示收款效率減弱",
+            "evidence": "2021 年 6.6519 次，2022 年 6.2375 次，2023 年 5.851 次"
+          },
+          {
+            "finding": "ROA 在 2022‑2023 年低於 4%，顯示資產報酬率不足",
+            "evidence": "2022 年 ROA 3.4515%，2023 年 ROA 3.7613%"
+          },
+          {
+            "finding": "2022 年存貨週轉率下降至 2.9895 次，可能暗示存貨管理效率減弱",
+            "evidence": "2022 年 2.9895 次，低於 2021 年的 3.2115 次"
+          }
+        ],
+        "limitations": [
+          "僅有 2021‑2025 年的財務資料，缺乏更長期趨勢與同業比較。",
+          "未提供現金流、負債結構等資訊，無法完整評估償債能力與資金風險。",
+          "缺少分部營收與成本細節，無法判斷各事業線的貢獻度。"
+        ]
+      },
+      {
+        "company": "GIGABYTE",
+        "trend": "2021 年營收 1219.05 億元、淨利 13,335,146 仟元；2022 年營收下降至 1072.64 億元（-12.01%），淨利跌至 6,534,849 仟元（-51.0%），呈現顯著衰退。2023 年營收回升至 1367.73 億元（+27.51%），但淨利仍下滑至 4,781,085 仟元（-26.84%）。2024 年營收大幅增至 2651.49 億元（+93.86%），淨利同步提升至 10,755,148 仟元（+124.95%），2025 年持續成長，營收 3369.37 億元（+27.07%），淨利 13,284,693 仟元（+23.52%）。整體呈現波動後於 2024‑2025 年恢復成長。",
+        "profitability": "毛利率從 2021 年的 24.273% 下降至 2025 年的 10.4426%，營業利益率亦由 11.8834% 降至 4.9779%，淨利率由 10.9389% 降至 3.9428%，顯示獲利能力持續削弱。ROA 於 2021 年最高 22.4862%，之後跌至 2023 年的 6.5619%，2024 年回升至 11.12% 後在 2025 年下降至 9.9357%。ROE 同樣從 2021 年的 41.0842% 大幅下降至 2023 年的 12.943%，2024 年回升至 23.1257%，2025 年略降至 22.8495%。",
+        "efficiency": "存貨週轉次數 2021 年為 4.4151，2022 年下降至 3.7483，2023 年回升至 4.6732，2024 年顯著提升至 6.4528，2025 年稍降至 5.6937。應收帳款週轉次數 2021 年 13.034，2022 年降至 8.5986，2023 年 9.075，2024 年提升至 11.9，2025 年 10.808。總資產週轉率 2021 年 2.0556，2022 年 1.616，2023 年 1.8772，2024 年 2.7414，2025 年 2.52，顯示資產使用效率在 2024 年達到高點後略有回落。",
+        "strengths": [
+          {
+            "finding": "2024 年營收與淨利大幅成長",
+            "evidence": "2024 年營收 2651.49 億元（+93.86%），淨利 10,755,148 仟元（+124.95%）"
+          },
+          {
+            "finding": "2024 年存貨週轉率提升至最高",
+            "evidence": "2024 年存貨週轉 6.4528 次"
+          },
+          {
+            "finding": "2024 年應收帳款週轉率提升",
+            "evidence": "2024 年應收帳款週轉 11.9 次"
+          },
+          {
+            "finding": "2024 年總資產週轉率提升至最高",
+            "evidence": "2024 年總資產週轉 2.7414 次"
+          },
+          {
+            "finding": "2024、2025 年 ROE 維持在 20% 以上",
+            "evidence": "2024 年 ROE 23.1257%，2025 年 ROE 22.8495%"
+          }
+        ],
+        "risks": [
+          {
+            "finding": "毛利率持續下降",
+            "evidence": "毛利率由 2021 年 24.273% 下降至 2025 年 10.4426%"
+          },
+          {
+            "finding": "營業與淨利率下降趨勢",
+            "evidence": "營業利益率從 2021 年 11.8834% 降至 2025 年 4.9779%；淨利率從 2021 年 10.9389% 降至 2025 年 3.9428%"
+          },
+          {
+            "finding": "2022 年營收與淨利大幅下滑",
+            "evidence": "2022 年營收 -12.01%，淨利 -51.0%"
+          },
+          {
+            "finding": "2023 年淨利持續下滑",
+            "evidence": "2023 年淨利 -26.84%（相較 2022 年）"
+          },
+          {
+            "finding": "ROA 波動且在 2023 年降至低點",
+            "evidence": "ROA 2023 年 6.5619%，低於 2021 年的 22.4862%"
+          },
+          {
+            "finding": "2022 年存貨與應收帳款週轉率下降",
+            "evidence": "2022 年存貨週轉 3.7483（低於 2021 年 4.4151），應收帳款週轉 8.5986（低於 2021 年 13.034）"
+          }
+        ],
+        "limitations": [
+          "僅有 2021‑2025 年的財務資料，缺少現金流、負債結構及資本支出等資訊。",
+          "未提供同業比較基準，無法評估相對競爭力。",
+          "未提供季節性或市場環境因素，限制對變動原因的判斷。"
+        ]
+      }
+    ],
+    "comparison_data": [
+      {
+        "year": 2021,
+        "companies": {
+          "ASUS": {
+            "revenue_billion_ntd": 5352.39,
+            "gross_margin_percent": 20.6086,
+            "operating_margin_percent": 9.2156,
+            "net_margin_percent": 8.7074,
+            "roa_percent": 10.3491,
+            "roe_percent": 20.2158,
+            "inventory_turnover": 3.2115,
+            "receivables_turnover": 6.6519,
+            "total_asset_turnover": 1.1885
+          },
+          "GIGABYTE": {
+            "revenue_billion_ntd": 1219.05,
+            "gross_margin_percent": 24.273,
+            "operating_margin_percent": 11.8834,
+            "net_margin_percent": 10.9389,
+            "roa_percent": 22.4862,
+            "roe_percent": 41.0842,
+            "inventory_turnover": 4.4151,
+            "receivables_turnover": 13.034,
+            "total_asset_turnover": 2.0556
+          }
+        }
+      },
+      {
+        "year": 2022,
+        "companies": {
+          "ASUS": {
+            "revenue_billion_ntd": 5371.92,
+            "gross_margin_percent": 13.8023,
+            "operating_margin_percent": 2.4167,
+            "net_margin_percent": 3.1332,
+            "roa_percent": 3.4515,
+            "roe_percent": 7.112,
+            "inventory_turnover": 2.9895,
+            "receivables_turnover": 6.2375,
+            "total_asset_turnover": 1.1016
+          },
+          "GIGABYTE": {
+            "revenue_billion_ntd": 1072.64,
+            "gross_margin_percent": 15.4909,
+            "operating_margin_percent": 5.4494,
+            "net_margin_percent": 6.0923,
+            "roa_percent": 9.8453,
+            "roe_percent": 17.7945,
+            "inventory_turnover": 3.7483,
+            "receivables_turnover": 8.5986,
+            "total_asset_turnover": 1.616
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "companies": {
+          "ASUS": {
+            "revenue_billion_ntd": 4823.14,
+            "gross_margin_percent": 15.0119,
+            "operating_margin_percent": 2.3147,
+            "net_margin_percent": 3.7092,
+            "roa_percent": 3.7613,
+            "roe_percent": 7.364,
+            "inventory_turnover": 3.0907,
+            "receivables_turnover": 5.851,
+            "total_asset_turnover": 1.0141
+          },
+          "GIGABYTE": {
+            "revenue_billion_ntd": 1367.73,
+            "gross_margin_percent": 12.1189,
+            "operating_margin_percent": 3.579,
+            "net_margin_percent": 3.4956,
+            "roa_percent": 6.5619,
+            "roe_percent": 12.943,
+            "inventory_turnover": 4.6732,
+            "receivables_turnover": 9.075,
+            "total_asset_turnover": 1.8772
+          }
+        }
+      },
+      {
+        "year": 2024,
+        "companies": {
+          "ASUS": {
+            "revenue_billion_ntd": 5870.87,
+            "gross_margin_percent": 17.625,
+            "operating_margin_percent": 5.0411,
+            "net_margin_percent": 5.832,
+            "roa_percent": 6.606,
+            "roe_percent": 12.3122,
+            "inventory_turnover": 3.512,
+            "receivables_turnover": 6.4912,
+            "total_asset_turnover": 1.1327
+          },
+          "GIGABYTE": {
+            "revenue_billion_ntd": 2651.49,
+            "gross_margin_percent": 10.595,
+            "operating_margin_percent": 4.8186,
+            "net_margin_percent": 4.0563,
+            "roa_percent": 11.12,
+            "roe_percent": 23.1257,
+            "inventory_turnover": 6.4528,
+            "receivables_turnover": 11.9,
+            "total_asset_turnover": 2.7414
+          }
+        }
+      },
+      {
+        "year": 2025,
+        "companies": {
+          "ASUS": {
+            "revenue_billion_ntd": 7389.05,
+            "gross_margin_percent": 15.1054,
+            "operating_margin_percent": 5.3669,
+            "net_margin_percent": 6.5254,
+            "roa_percent": 8.116,
+            "roe_percent": 16.2138,
+            "inventory_turnover": 3.5818,
+            "receivables_turnover": 6.3412,
+            "total_asset_turnover": 1.2438
+          },
+          "GIGABYTE": {
+            "revenue_billion_ntd": 3369.37,
+            "gross_margin_percent": 10.4426,
+            "operating_margin_percent": 4.9779,
+            "net_margin_percent": 3.9428,
+            "roa_percent": 9.9357,
+            "roe_percent": 22.8495,
+            "inventory_turnover": 5.6937,
+            "receivables_turnover": 10.808,
+            "total_asset_turnover": 2.52
+          }
+        }
+      }
+    ],
+    "comparison_method": "跨公司數值由 Python 根據年度財務資料計算，AI 不負責自行計算比較數字。"
+  }
+}
