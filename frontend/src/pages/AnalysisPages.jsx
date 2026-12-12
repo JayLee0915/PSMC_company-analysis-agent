@@ -46,28 +46,41 @@ function PestelSummary({ factors }) {
   );
 }
 
-function PestelItem({ item }) {
+function PestelItem({ item, lang }) {
+  const isEn = lang === "en";
+  const title = isEn && item.title_en ? item.title_en : item.title;
+  const facts =
+    isEn && Array.isArray(item.source_facts_en) && item.source_facts_en.length > 0
+      ? item.source_facts_en
+      : item.source_facts;
+  const implication =
+    isEn && item.msi_implication_en ? item.msi_implication_en : item.msi_implication;
+  const response =
+    isEn && item.strategic_response_en ? item.strategic_response_en : item.strategic_response;
+  const uncertainty =
+    isEn && item.uncertainty_en ? item.uncertainty_en : item.uncertainty;
+
   return (
     <article className="pg-item">
       <header>
-        <h5>{item.title}</h5>
+        <h5>{title}</h5>
         <span className="pg-badges">
           <Impact value={item.impact} />
           <span className="pg-badge">{tr("影響程度", "Impact")}: {item.impact_level}</span>
           <span className="pg-badge">{tr("可能性", "Likelihood")}: {item.likelihood}</span>
         </span>
       </header>
-      {item.source_facts?.map((f, i) => (
+      {facts?.map((f, i) => (
         <p key={i}><Statement type="fact" /> {f}</p>
       ))}
-      {item.msi_implication && (
-        <p><Statement type="interpretation" /> {item.msi_implication}</p>
+      {implication && (
+        <p><Statement type="interpretation" /> {implication}</p>
       )}
-      {item.strategic_response && (
-        <p><span className="pg-label">{tr("可能的因應", "Possible response")}</span> {item.strategic_response}</p>
+      {response && (
+        <p><span className="pg-label">{tr("可能的因應", "Possible response")}</span> {response}</p>
       )}
-      {item.uncertainty && (
-        <p className="pg-caveat"><span className="pg-label">{tr("不確定性", "Uncertainty")}</span> {item.uncertainty}</p>
+      {uncertainty && (
+        <p className="pg-caveat"><span className="pg-label">{tr("不確定性", "Uncertainty")}</span> {uncertainty}</p>
       )}
       <ul className="pg-sources">
         {item.evidence_refs?.map((r) => (
@@ -83,10 +96,21 @@ function PestelItem({ item }) {
 
 export function PestelPage({ lang }) {
   const state = useJson("pestel_analysis.json");
+  const isEn = lang === "en";
   return (
     <LoadGate state={state}>
       {(d) => {
         const m = d.metadata || {};
+        const hasEnAll =
+          Array.isArray(d.factors) &&
+          d.factors.length > 0 &&
+          d.factors.every(
+            (f) =>
+              Boolean(f.executive_summary_en) &&
+              Array.isArray(f.items) &&
+              f.items.every((it) => Boolean(it.title_en) && Array.isArray(it.source_facts_en) && it.source_facts_en.length > 0)
+          );
+
         return (
           <>
             <PageIntro updated={m.reviewed_at || m.generated_at}>
@@ -95,7 +119,7 @@ export function PestelPage({ lang }) {
                 "Six outside factors that shape MSI's business. Each one shows what it means, whether it helps or hurts, and where the information comes from."
               )}
             </PageIntro>
-            <ZhOnlyNote lang={lang} />
+            {!hasEnAll && <ZhOnlyNote lang={lang} />}
             <p className="pg-note">
               {tr("AI 撰寫：", "AI-written: ")}{m.model} · {tr("產生於", "generated")} {formatDate(m.generated_at)} ·{" "}
               {tr("內容為推論，來源事實另行標示。", "Text is interpretation; source facts are labeled separately.")}
@@ -104,28 +128,42 @@ export function PestelPage({ lang }) {
                    sub={tr("▲機會 ▼威脅 ◇不明確（項目數）", "▲ opportunities, ▼ threats, ◇ unclear (number of items)")}>
               <PestelSummary factors={d.factors} />
             </Block>
-            {d.factors.map((f) => (
-              <details className="pg-fold" id={`pestel-${f.factor}`} key={f.factor}>
-                <summary>
-                  <span>{tr(f.factor_zh, FACTOR_EN[f.factor] || f.factor)}</span>
-                  <span className="pg-fold-meta">{f.items.length} {tr("項", "items")}</span>
-                </summary>
-                <p>{f.executive_summary}</p>
-                {f.items.map((it) => <PestelItem item={it} key={it.title} />)}
-                {f.overall_assessment?.key_monitoring_indicators?.length > 0 && (
-                  <>
-                    <h5>{tr("持續追蹤的指標", "What to keep watching")}</h5>
-                    <ul>{f.overall_assessment.key_monitoring_indicators.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </>
-                )}
-                {f.data_gaps?.length > 0 && (
-                  <>
-                    <h5><Quality value="unavailable" /> {tr("資料缺口", "Data gaps")}</h5>
-                    <ul>{f.data_gaps.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </>
-                )}
-              </details>
-            ))}
+            {d.factors.map((f) => {
+              const summary =
+                isEn && f.executive_summary_en ? f.executive_summary_en : f.executive_summary;
+              const indicators =
+                isEn && Array.isArray(f.overall_assessment?.key_monitoring_indicators_en) &&
+                f.overall_assessment.key_monitoring_indicators_en.length > 0
+                  ? f.overall_assessment.key_monitoring_indicators_en
+                  : f.overall_assessment?.key_monitoring_indicators;
+              const gaps =
+                isEn && Array.isArray(f.data_gaps_en) && f.data_gaps_en.length > 0
+                  ? f.data_gaps_en
+                  : f.data_gaps;
+
+              return (
+                <details className="pg-fold" id={`pestel-${f.factor}`} key={f.factor}>
+                  <summary>
+                    <span>{tr(f.factor_zh, FACTOR_EN[f.factor] || f.factor)}</span>
+                    <span className="pg-fold-meta">{f.items.length} {tr("項", "items")}</span>
+                  </summary>
+                  <p>{summary}</p>
+                  {f.items.map((it) => <PestelItem item={it} lang={lang} key={it.title} />)}
+                  {indicators?.length > 0 && (
+                    <>
+                      <h5>{tr("持續追蹤的指標", "What to keep watching")}</h5>
+                      <ul>{indicators.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </>
+                  )}
+                  {gaps?.length > 0 && (
+                    <>
+                      <h5><Quality value="unavailable" /> {tr("資料缺口", "Data gaps")}</h5>
+                      <ul>{gaps.map((x) => <li key={x}>{x}</li>)}</ul>
+                    </>
+                  )}
+                </details>
+              );
+            })}
           </>
         );
       }}
@@ -285,40 +323,40 @@ export function IndustryPage({ annual, lang }) {
                 <SourceType value="Manually entered" /> {tr("依產品需求文件第 14 節；股票代號與業務重疊待對照證交所與年報再確認。", "From PRD section 14. Stock codes and business overlap are still to be double-checked against TWSE and the annual reports.")}
               </p>
             </Block>
-<Block title={tr("產品競爭比較", "Competitive Product Comparison")}>
-  <div style={{ overflowX: "auto" }}>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">{tr("比較項目", "Product category")}</th>
-          <th scope="col">MSI</th>
-          <th scope="col">GIGABYTE</th>
-          <th scope="col">ASUS</th>
-        </tr>
-      </thead>
-      <tbody>
-        {[
-          ["主機板", "Motherboards"],
-          ["顯示卡", "Graphics cards"],
-          ["電競筆電", "Gaming laptops"],
-        ].map(([zh, en]) => (
-          <tr key={en}>
-            <th scope="row">{tr(zh, en)}</th>
-            <td>{tr("有布局", "Offered")}</td>
-            <td>{tr("有布局", "Offered")}</td>
-            <td>{tr("有布局", "Offered")}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p className="pg-note">
-    {tr(
-      "三家公司在這三類產品市場直接競爭。評估 MSI 的產品差異時，可從同晶片組、同板型、相近價位的主機板開始，比較擴充性、連接埠與保固。",
-      "The three companies compete across these categories. To assess MSI's product differences, start with motherboards that share the same chipset and form factor at similar prices, then compare expandability, ports, and warranty."
-    )}
-  </p>
-</Block>
+            <Block title={tr("產品競爭比較", "Competitive Product Comparison")}>
+              <div style={{ overflowX: "auto" }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{tr("比較項目", "Product category")}</th>
+                      <th scope="col">MSI</th>
+                      <th scope="col">GIGABYTE</th>
+                      <th scope="col">ASUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["主機板", "Motherboards"],
+                      ["顯示卡", "Graphics cards"],
+                      ["電競筆電", "Gaming laptops"],
+                    ].map(([zh, en]) => (
+                      <tr key={en}>
+                        <th scope="row">{tr(zh, en)}</th>
+                        <td>{tr("有布局", "Offered")}</td>
+                        <td>{tr("有布局", "Offered")}</td>
+                        <td>{tr("有布局", "Offered")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="pg-note">
+                {tr(
+                  "三家公司在這三類產品市場直接競爭。評估 MSI 的產品差異時，可從同晶片組、同板型、相近價位的主機板開始，比較擴充性、連接埠與保固。",
+                  "The three companies compete across these categories. To assess MSI's product differences, start with motherboards that share the same chipset and form factor at similar prices, then compare expandability, ports, and warranty."
+                )}
+              </p>
+            </Block>
             <CompetitorComparison annual={annual} />
 
             <Block title={tr("競爭壓力（白話）", "Competitive pressure in plain words")}>
