@@ -34,6 +34,24 @@ COMPANIES = {
 
 YEARS = range(2021, 2026)
 
+# 金額單位為新台幣仟元，允許 1 仟元的誤差
+VALIDATION_TOLERANCE = 1.0
+
+FLOW_ACCOUNTS = [
+    "營業收入合計",
+    "營業成本合計",
+    "本期淨利（淨損）",
+]
+
+# 各項財務比率的單位
+METRIC_UNITS = {
+    "roa_percent": "%",
+    "roe_percent": "%",
+    "inventory_turnover": "次",
+    "receivables_turnover": "次",
+    "total_asset_turnover": "次",
+}
+
 
 def load_json(path):
     with path.open("r", encoding="utf-8") as file:
@@ -46,20 +64,28 @@ def get_records(data):
     return data
 
 
-def get_account_value(items, account, field):
+def get_account_item(items, account):
     for item in items:
         if item.get("account") == account:
-            value = item.get(field)
-
-            if value is None:
-                return None
-
-            try:
-                return float(value)
-            except (ValueError, TypeError):
-                return None
-
+            return item
     return None
+
+
+def get_account_value(items, account, field):
+    item = get_account_item(items, account)
+
+    if item is None:
+        return None
+
+    value = item.get(field)
+
+    if value is None:
+        return None
+
+    try:
+        return float(value)
+    except (ValueError, TypeError):
+        return None
 
 
 def average_value(beginning, ending):
@@ -82,6 +108,92 @@ def calculate_ratio(numerator, denominator, percentage=False):
         result *= 100
 
     return round(result, 4)
+
+
+def validate_annual_income(quarterly_records):
+    """
+    驗證四季單季損益加總是否等於 Q4 年度累計數字。
+    """
+
+    annual_values = {}
+
+    for account in FLOW_ACCOUNTS:
+        quarterly_sum = 0
+        complete = True
+
+        for quarter in range(1, 5):
+            record = quarterly_records[quarter]
+            items = record.get("items", [])
+
+            item = get_account_item(items, account)
+
+            if item is None:
+                print(f"    [錯誤] 缺少科目：{account}")
+                complete = False
+                break
+
+            if item.get("conversion_status") != "Converted":
+                print(
+                    f"    [錯誤] {account} "
+                    f"Q{quarter} 尚未成功轉換"
+                )
+                complete = False
+                break
+
+            value = get_account_value(
+                items,
+                account,
+                "quarterly_value",
+            )
+
+            if value is None:
+                print(
+                    f"    [錯誤] {account} "
+                    f"Q{quarter} 缺少單季數值"
+                )
+                complete = False
+                break
+
+            quarterly_sum += value
+
+        if not complete:
+            return None
+
+        # Q4 的年度累計數字作為驗證基準
+        q4_items = quarterly_records[4].get("items", [])
+
+        q4_cumulative = get_account_value(
+            q4_items,
+            account,
+            "cumulative_value",
+        )
+
+        if q4_cumulative is None:
+            print(
+                f"    [錯誤] {account} "
+                "缺少 Q4 年度累計數字"
+            )
+            return None
+
+        difference = abs(quarterly_sum - q4_cumulative)
+
+        print(
+            f"    {account}："
+            f"四季加總={quarterly_sum:,.0f}，"
+            f"Q4 累計={q4_cumulative:,.0f}，"
+            f"差異={difference:,.0f}"
+        )
+
+        if difference > VALIDATION_TOLERANCE:
+            print(
+                f"    [驗證失敗] {account} "
+                "四季加總與全年累計不一致"
+            )
+            return None
+
+        annual_values[account] = quarterly_sum
+
+    return annual_values
 
 
 def main():
@@ -117,9 +229,14 @@ def main():
     calculated_count = 0
     unavailable_count = 0
 
+    validation_passed = 0
+    validation_failed = 0
+
     for code, company_name in COMPANIES.items():
 
         for year in YEARS:
+            print(f"\n========== {company_name} {year} ==========")
+
             quarterly_records = income_map.get(
                 (code, year),
                 {},
@@ -131,7 +248,27 @@ def main():
                     f"[略過] {company_name} {year}："
                     "缺少完整四季損益表"
                 )
+                validation_failed += 1
                 continue
+
+            # 驗證四季加總與 Q4 年度累計數字
+            annual_values = validate_annual_income(
+                quarterly_records
+            )
+
+            if annual_values is None:
+                print(
+                    f"[略過] {company_name} {year}："
+                    "損益表年度交叉驗證失敗"
+                )
+                validation_failed += 1
+                continue
+
+            validation_passed += 1
+
+            annual_revenue = annual_values["營業收入合計"]
+            annual_cost = annual_values["營業成本合計"]
+            annual_net_income = annual_values["本期淨利（淨損）"]
 
             # 年初：前一年 Q4
             beginning_balance = balance_map.get(
@@ -150,45 +287,6 @@ def main():
                 )
                 continue
 
-            # 加總四季單季損益
-            annual_revenue = 0
-            annual_cost = 0
-            annual_net_income = 0
-
-            flow_accounts = {
-                "營業收入合計": 0,
-                "營業成本合計": 0,
-                "本期淨利（淨損）": 0,
-            }
-
-            flow_complete = True
-
-            for quarter in range(1, 5):
-                record = quarterly_records[quarter]
-                items = record.get("items", [])
-
-                for account in flow_accounts:
-                    value = get_account_value(
-                        items,
-                        account,
-                        "quarterly_value",
-                    )
-
-                    if value is None:
-                        flow_complete = False
-                        break
-
-                    flow_accounts[account] += value
-
-                if not flow_complete:
-                    break
-
-            if flow_complete:
-                annual_revenue = flow_accounts["營業收入合計"]
-                annual_cost = flow_accounts["營業成本合計"]
-                annual_net_income = flow_accounts["本期淨利（淨損）"]
-
-            # 年初及年末資產負債表科目
             beginning_items = beginning_balance.get(
                 "items", []
             )
@@ -205,6 +303,8 @@ def main():
             ]
 
             averages = {}
+
+            balance_complete = True
 
             for account in balance_accounts:
                 beginning = get_account_value(
@@ -224,32 +324,46 @@ def main():
                     ending,
                 )
 
+                if averages[account] is None:
+                    print(
+                        f"    [錯誤] 缺少資產負債表科目："
+                        f"{account}"
+                    )
+                    balance_complete = False
+
+            if not balance_complete:
+                print(
+                    f"[略過] {company_name} {year}："
+                    "資產負債表資料不完整"
+                )
+                continue
+
             # 年度財務比率
             metrics = {
                 "roa_percent": calculate_ratio(
-                    annual_net_income if flow_complete else None,
+                    annual_net_income,
                     averages["資產總額"],
                     percentage=True,
                 ),
 
                 "roe_percent": calculate_ratio(
-                    annual_net_income if flow_complete else None,
+                    annual_net_income,
                     averages["權益總額"],
                     percentage=True,
                 ),
 
                 "inventory_turnover": calculate_ratio(
-                    annual_cost if flow_complete else None,
+                    annual_cost,
                     averages["存貨"],
                 ),
 
                 "receivables_turnover": calculate_ratio(
-                    annual_revenue if flow_complete else None,
+                    annual_revenue,
                     averages["應收帳款淨額"],
                 ),
 
                 "total_asset_turnover": calculate_ratio(
-                    annual_revenue if flow_complete else None,
+                    annual_revenue,
                     averages["資產總額"],
                 ),
             }
@@ -260,12 +374,14 @@ def main():
                 if value is None:
                     formatted_metrics[name] = {
                         "value": None,
+                        "unit": METRIC_UNITS[name],
                         "status": "Unavailable",
                     }
                     unavailable_count += 1
                 else:
                     formatted_metrics[name] = {
                         "value": value,
+                        "unit": METRIC_UNITS[name],
                         "status": "Calculated",
                     }
                     calculated_count += 1
@@ -278,23 +394,27 @@ def main():
                 "annual": True,
                 "income_basis": "四季單季損益加總",
                 "balance_basis": "年初與年末餘額平均",
+                "income_validation": "Passed",
                 "metrics": formatted_metrics,
             })
 
-            print(
-                f"[完成] {company_name} {year}"
-            )
+            print(f"[完成] {company_name} {year}")
 
     output = {
         "description": "年度財務比率",
         "calculation_basis": {
-            "income": "四季單季損益加總",
+            "income": "四季單季損益加總，並與 Q4 年度累計數字交叉驗證",
             "average_balance": "年初與年末資產負債表餘額平均",
             "roa": "全年淨利 / 平均總資產",
             "roe": "全年淨利 / 平均權益",
             "inventory_turnover": "全年營業成本 / 平均存貨",
             "receivables_turnover": "全年營收 / 平均應收帳款",
             "total_asset_turnover": "全年營收 / 平均總資產",
+        },
+        "validation_summary": {
+            "passed": validation_passed,
+            "failed": validation_failed,
+            "tolerance": VALIDATION_TOLERANCE,
         },
         "record_count": len(results),
         "calculated_metrics": calculated_count,
@@ -318,6 +438,8 @@ def main():
 
     print("\n========== 年度財務比率計算結果 ==========")
     print(f"年度資料：{len(results)}")
+    print(f"交叉驗證成功：{validation_passed}")
+    print(f"交叉驗證失敗：{validation_failed}")
     print(f"成功計算指標：{calculated_count}")
     print(f"無法計算指標：{unavailable_count}")
     print(f"輸出檔案：{OUTPUT_FILE}")

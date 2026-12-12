@@ -58,22 +58,27 @@
       "ratios": {
         "roa_percent": {
           "value": 10.3491,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 20.2158,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 3.2115,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 6.6519,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.1885,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -129,22 +134,27 @@
       "ratios": {
         "roa_percent": {
           "value": 3.4515,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 7.112,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 2.9895,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 6.2375,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.1016,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -200,22 +210,27 @@
       "ratios": {
         "roa_percent": {
           "value": 3.7613,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 7.364,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 3.0907,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 5.851,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.0141,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -271,22 +286,27 @@
       "ratios": {
         "roa_percent": {
           "value": 6.606,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 12.3122,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 3.512,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 6.4912,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.1327,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -342,22 +362,27 @@
       "ratios": {
         "roa_percent": {
           "value": 8.116,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 16.2138,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 3.5818,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 6.3412,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.2438,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -413,22 +438,27 @@
       "ratios": {
         "roa_percent": {
           "value": 22.4862,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 41.0842,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 4.4151,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 13.034,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.0556,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -484,22 +514,27 @@
       "ratios": {
         "roa_percent": {
           "value": 9.8453,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 17.7945,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 3.7483,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 8.5986,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.616,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -555,22 +590,27 @@
       "ratios": {
         "roa_percent": {
           "value": 6.5619,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 12.943,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 4.6732,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 9.075,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.8772,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -626,22 +666,27 @@
       "ratios": {
         "roa_percent": {
           "value": 11.12,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 23.1257,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 6.4528,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 11.9,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.7414,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -697,22 +742,27 @@
       "ratios": {
         "roa_percent": {
           "value": 9.9357,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 22.8495,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 5.6937,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 10.808,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.52,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -768,22 +818,27 @@
       "ratios": {
         "roa_percent": {
           "value": 18.8161,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 40.961,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 5.0003,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 7.907,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.2441,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -839,22 +894,27 @@
       "ratios": {
         "roa_percent": {
           "value": 10.5808,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 20.8685,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 4.6013,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 7.5163,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 1.9161,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -910,22 +970,27 @@
       "ratios": {
         "roa_percent": {
           "value": 8.4937,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 15.283,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 5.1083,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 9.3617,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.063,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -981,22 +1046,27 @@
       "ratios": {
         "roa_percent": {
           "value": 7.2594,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 13.1829,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 4.9443,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 9.0722,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.1146,
+          "unit": "次",
           "status": "Calculated"
         }
       },
@@ -1052,22 +1122,27 @@
       "ratios": {
         "roa_percent": {
           "value": 5.2835,
+          "unit": "%",
           "status": "Calculated"
         },
         "roe_percent": {
           "value": 10.696,
+          "unit": "%",
           "status": "Calculated"
         },
         "inventory_turnover": {
           "value": 4.8446,
+          "unit": "次",
           "status": "Calculated"
         },
         "receivables_turnover": {
           "value": 9.1864,
+          "unit": "次",
           "status": "Calculated"
         },
         "total_asset_turnover": {
           "value": 2.116,
+          "unit": "次",
           "status": "Calculated"
         }
       },
