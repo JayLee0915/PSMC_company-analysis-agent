@@ -1,5 +1,5 @@
 """
-Company Analysis Agent - Entry-Level Job Openings Collector (PRD F4)
+Company Analysis Agent - Entry-Level Job Openings Collector (PRD F4 & F5)
 Run from project root:
     python backend/collectors/job_openings_collector.py
 
@@ -10,6 +10,7 @@ Outputs:
 """
 
 import json
+import re
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -95,6 +96,8 @@ ROLE_CATEGORIES = [
     },
 ]
 
+DATE_PATTERN = re.compile(r"(\d{4}-\d{2}-\d{2})")
+
 
 def build_prefiltered_links(company_kw: str, role_term: str) -> dict:
     q_104 = urllib.parse.quote(f"{company_kw} {role_term}")
@@ -109,21 +112,149 @@ def build_prefiltered_links(company_kw: str, role_term: str) -> dict:
     }
 
 
-def prune_old_snapshots(snapshot_dir: Path, keep_days: int = 30) -> None:
+def extract_snapshot_date(file_path: Path) -> str | None:
+    match = DATE_PATTERN.search(file_path.stem)
+    return match.group(1) if match else None
+
+
+def prune_old_snapshots(snapshot_dir: Path, keep_days: int = 30, reference_dt: datetime | None = None) -> None:
     if not snapshot_dir.exists():
         return
-    cutoff = datetime.now(timezone.utc) - timedelta(days=keep_days)
+    ref = reference_dt or datetime.now(timezone.utc)
+    cutoff = ref - timedelta(days=keep_days)
     for file_path in snapshot_dir.glob("job_openings_*.json"):
+        date_str = extract_snapshot_date(file_path)
+        if not date_str:
+            continue
         try:
-            date_part = file_path.stem.replace("job_openings_", "")
-            file_dt = datetime.strptime(date_part, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            file_dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
             if file_dt < cutoff:
                 file_path.unlink()
         except ValueError:
             continue
 
 
-def build_payload(now_dt: datetime) -> dict:
+def list_snapshot_dates(snapshot_dir: Path) -> list[str]:
+    if not snapshot_dir.exists():
+        return []
+    dates = set()
+    for file_path in snapshot_dir.glob("job_openings_*.json"):
+        d = extract_snapshot_date(file_path)
+        if d:
+            dates.add(d)
+    return sorted(dates, reverse=True)
+
+
+def load_previous_snapshot(snapshot_dir: Path, current_date_str: str) -> tuple[str | None, dict | None]:
+    if not snapshot_dir.exists():
+        return None, None
+
+    candidates = []
+    for file_path in snapshot_dir.glob("job_openings_*.json"):
+        date_str = extract_snapshot_date(file_path)
+        if not date_str or date_str >= current_date_str:
+            continue
+        candidates.append((date_str, file_path))
+
+    if not candidates:
+        return None, None
+
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    prev_date, prev_path = candidates[0]
+    try:
+        prev_data = json.loads(prev_path.read_text(encoding="utf-8"))
+        return prev_date, prev_data
+    except (OSError, json.JSONDecodeError):
+        return prev_date, None
+
+
+def job_identity_key(job: dict) -> str:
+    if job.get("id"):
+        return str(job["id"]).strip().lower()
+    parts = [
+        str(job.get("company_code", "")).strip().lower(),
+        str(job.get("job_title_en") or job.get("job_title_zh") or "").strip().lower(),
+        str(job.get("location_en") or job.get("location_zh") or "").strip().lower(),
+    ]
+    return "|".join(parts)
+
+
+def compact_job_diff_item(job: dict, change_status: str, snapshot_date: str) -> dict:
+    return {
+        "id": job.get("id", ""),
+        "company_code": job.get("company_code", ""),
+        "company_en": job.get("company_en", ""),
+        "company_zh": job.get("company_zh", ""),
+        "role_category": job.get("role_category", ""),
+        "job_title_en": job.get("job_title_en", ""),
+        "job_title_zh": job.get("job_title_zh", ""),
+        "location_en": job.get("location_en", ""),
+        "location_zh": job.get("location_zh", ""),
+        "source_url": job.get("source_url", ""),
+        "change_status": change_status,
+        "snapshot_date": snapshot_date,
+    }
+
+
+def build_comparison(
+    current_openings: list[dict],
+    current_date_str: str,
+    prev_date: str | None,
+    prev_data: dict | None,
+) -> dict:
+    if not prev_date or not prev_data:
+        new_items = [compact_job_diff_item(j, "new", current_date_str) for j in current_openings]
+        return {
+            "previous_snapshot_date": "Unavailable",
+            "current_snapshot_date": current_date_str,
+            "new_count": len(new_items),
+            "still_open_count": 0,
+            "closed_count": 0,
+            "new_items": new_items,
+            "still_open_items": [],
+            "closed_items": [],
+            "note_en": (
+                "Initial baseline snapshot created. Subsequent scheduled runs compare against the previous snapshot "
+                "to classify new, still open, and closed openings."
+            ),
+            "note_zh": (
+                "已建立基準快照。後續排程執行時將自動比對前次快照，標記「新增」、「仍開放」與「已關閉」職缺。"
+            ),
+        }
+
+    prev_openings = prev_data.get("verified_sample_openings") or []
+    prev_map = {job_identity_key(j): j for j in prev_openings}
+    curr_map = {job_identity_key(j): j for j in current_openings}
+
+    new_items = []
+    still_open_items = []
+    closed_items = []
+
+    for key, job in curr_map.items():
+        if key in prev_map:
+            still_open_items.append(compact_job_diff_item(job, "still_open", current_date_str))
+        else:
+            new_items.append(compact_job_diff_item(job, "new", current_date_str))
+
+    for key, job in prev_map.items():
+        if key not in curr_map:
+            closed_items.append(compact_job_diff_item(job, "closed", prev_date))
+
+    return {
+        "previous_snapshot_date": prev_date,
+        "current_snapshot_date": current_date_str,
+        "new_count": len(new_items),
+        "still_open_count": len(still_open_items),
+        "closed_count": len(closed_items),
+        "new_items": new_items,
+        "still_open_items": still_open_items,
+        "closed_items": closed_items,
+        "note_en": f"Compared against snapshot from {prev_date}.",
+        "note_zh": f"已與 {prev_date} 快照完成比對。",
+    }
+
+
+def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
     now_iso = now_dt.isoformat()
     today_str = now_dt.strftime("%Y-%m-%d")
 
@@ -162,6 +293,111 @@ def build_payload(now_dt: datetime) -> dict:
             }
         )
 
+    openings = [
+        {
+            "id": "JOB-GIGABYTE-01",
+            "company_code": "2376",
+            "company_en": "GIGABYTE Technology",
+            "company_zh": "技嘉科技 (GIGABYTE)",
+            "role_category": "PjM",
+            "job_title_en": "Sales PM (Americas Region)",
+            "job_title_zh": "Sales PM（美洲區）",
+            "location_en": "Xindian Dist., New Taipei City, Taiwan",
+            "location_zh": "台灣新北市新店區",
+            "experience_requirement_en": "No experience required (Entry-level eligible)",
+            "experience_requirement_zh": "經歷不拘（新鮮人可）",
+            "source_name": "GIGABYTE Official 104 Recruitment Portal (eRecruitor)",
+            "source_type": "Company disclosure",
+            "data_quality": "Verified",
+            "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
+            "date_found": today_str,
+            "status": "open",
+        },
+        {
+            "id": "JOB-GIGABYTE-02",
+            "company_code": "2376",
+            "company_en": "GIGABYTE Technology",
+            "company_zh": "技嘉科技 (GIGABYTE)",
+            "role_category": "Engineer",
+            "job_title_en": "Server / IPC Motherboard Engineer / Assistant Engineer",
+            "job_title_zh": "Server/IPC MB工程師/助工-P2F1",
+            "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
+            "location_zh": "台灣桃園市平鎮區",
+            "experience_requirement_en": "No experience required (Entry-level eligible)",
+            "experience_requirement_zh": "經歷不拘（新鮮人可）",
+            "source_name": "GIGABYTE Official 104 Recruitment Portal (eRecruitor)",
+            "source_type": "Company disclosure",
+            "data_quality": "Verified",
+            "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
+            "date_found": today_str,
+            "status": "open",
+        },
+        {
+            "id": "JOB-GIGABYTE-03",
+            "company_code": "2376",
+            "company_en": "GIGABYTE Technology",
+            "company_zh": "技嘉科技 (GIGABYTE)",
+            "role_category": "Engineer",
+            "job_title_en": "DIP Assistant Engineer",
+            "job_title_zh": "DIP助理工程師-APD4",
+            "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
+            "location_zh": "台灣桃園市平鎮區",
+            "experience_requirement_en": "No experience required / Fresh graduates welcome",
+            "experience_requirement_zh": "無經驗可／歡迎應屆畢業生",
+            "source_name": "1111 Job Bank & GIGABYTE Official Portal",
+            "source_type": "Media / third party",
+            "data_quality": "Verified",
+            "source_url": "https://www.1111.com.tw/corp/2003577/",
+            "date_found": today_str,
+            "status": "open",
+        },
+        {
+            "id": "JOB-MSI-01",
+            "company_code": "2377",
+            "company_en": "MSI (Micro-Star International)",
+            "company_zh": "微星科技 (MSI)",
+            "role_category": "Specialist",
+            "job_title_en": "Overseas Channel Sales / Marketing Specialist (Fresh Graduate Program)",
+            "job_title_zh": "海外通路業務推廣／行銷活動企劃專員（應屆畢業生或3年以下新鮮人）",
+            "location_en": "New Taipei City / Taiwan",
+            "location_zh": "台灣新北市中和區／全台",
+            "experience_requirement_en": "Fresh graduates or under 3 years experience",
+            "experience_requirement_zh": "應屆畢業生或3年以下職場新鮮人",
+            "source_name": "MSI Official Talent Recruitment Portal",
+            "source_type": "Company disclosure",
+            "data_quality": "Verified",
+            "source_url": "https://hrrecruit.msi.com/",
+            "date_found": today_str,
+            "status": "open",
+        },
+        {
+            "id": "JOB-ASUS-01",
+            "company_code": "2357",
+            "company_en": "ASUSTeK Computer (ASUS)",
+            "company_zh": "華碩電腦 (ASUS)",
+            "role_category": "Staff",
+            "job_title_en": "E-Commerce PC Peripheral Assembly & Testing Staff",
+            "job_title_zh": "網購電腦周邊零件組裝／測試人員",
+            "location_en": "Wugu Dist., New Taipei City, Taiwan",
+            "location_zh": "台灣新北市五股區",
+            "experience_requirement_en": "No experience required (Entry-level eligible)",
+            "experience_requirement_zh": "無經驗可",
+            "source_name": "1111 Job Bank (ASUS Official Employer Page)",
+            "source_type": "Media / third party",
+            "data_quality": "Verified",
+            "source_url": "https://www.1111.com.tw/corp/2160005/",
+            "date_found": today_str,
+            "status": "open",
+        },
+    ]
+
+    prev_date, prev_data = load_previous_snapshot(snapshot_dir, today_str)
+    comparison = build_comparison(openings, today_str, prev_date, prev_data)
+
+    existing_dates = set(list_snapshot_dates(snapshot_dir))
+    existing_dates.add(today_str)
+    available_snapshots = sorted(existing_dates, reverse=True)
+
     return {
         "metadata": {
             "project": "MSI Company Analysis Agent",
@@ -174,6 +410,7 @@ def build_payload(now_dt: datetime) -> dict:
             "last_checked": now_iso,
             "snapshot_date": today_str,
             "retention_days": 30,
+            "available_snapshots": available_snapshots,
             "languages": ["en", "zh-TW"],
             "compliance_note_en": (
                 "Per PRD F4 and Section 9, official company career pages are prioritized first, "
@@ -183,118 +420,18 @@ def build_payload(now_dt: datetime) -> dict:
                 "依循 PRD 第 F4 節與第 9 節規範，優先提供企業官方招募網站，並針對限制自動化爬蟲之 104 與 1111 人力銀行提供已套用「台灣／無經驗可／目標職類」條件之預篩選搜尋連結。"
             ),
         },
-        "verified_sample_openings": [
-            {
-                "id": "JOB-GIGABYTE-01",
-                "company_code": "2376",
-                "company_en": "GIGABYTE Technology",
-                "company_zh": "技嘉科技 (GIGABYTE)",
-                "role_category": "PjM",
-                "job_title_en": "Sales PM (Americas Region)",
-                "job_title_zh": "Sales PM（美洲區）",
-                "location_en": "Xindian Dist., New Taipei City, Taiwan",
-                "location_zh": "台灣新北市新店區",
-                "experience_requirement_en": "No experience required (Entry-level eligible)",
-                "experience_requirement_zh": "經歷不拘（新鮮人可）",
-                "source_name": "GIGABYTE Official 104 Recruitment Portal (eRecruitor)",
-                "source_type": "Company disclosure",
-                "data_quality": "Verified",
-                "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-                "date_found": today_str,
-                "status": "open",
-            },
-            {
-                "id": "JOB-GIGABYTE-02",
-                "company_code": "2376",
-                "company_en": "GIGABYTE Technology",
-                "company_zh": "技嘉科技 (GIGABYTE)",
-                "role_category": "Engineer",
-                "job_title_en": "Server / IPC Motherboard Engineer / Assistant Engineer",
-                "job_title_zh": "Server/IPC MB工程師/助工-P2F1",
-                "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
-                "location_zh": "台灣桃園市平鎮區",
-                "experience_requirement_en": "No experience required (Entry-level eligible)",
-                "experience_requirement_zh": "經歷不拘（新鮮人可）",
-                "source_name": "GIGABYTE Official 104 Recruitment Portal (eRecruitor)",
-                "source_type": "Company disclosure",
-                "data_quality": "Verified",
-                "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-                "date_found": today_str,
-                "status": "open",
-            },
-            {
-                "id": "JOB-GIGABYTE-03",
-                "company_code": "2376",
-                "company_en": "GIGABYTE Technology",
-                "company_zh": "技嘉科技 (GIGABYTE)",
-                "role_category": "Engineer",
-                "job_title_en": "DIP Assistant Engineer",
-                "job_title_zh": "DIP助理工程師-APD4",
-                "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
-                "location_zh": "台灣桃園市平鎮區",
-                "experience_requirement_en": "No experience required / Fresh graduates welcome",
-                "experience_requirement_zh": "無經驗可／歡迎應屆畢業生",
-                "source_name": "1111 Job Bank & GIGABYTE Official Portal",
-                "source_type": "Media / third party",
-                "data_quality": "Verified",
-                "source_url": "https://www.1111.com.tw/corp/2003577/",
-                "date_found": today_str,
-                "status": "open",
-            },
-            {
-                "id": "JOB-MSI-01",
-                "company_code": "2377",
-                "company_en": "MSI (Micro-Star International)",
-                "company_zh": "微星科技 (MSI)",
-                "role_category": "Specialist",
-                "job_title_en": "Overseas Channel Sales / Marketing Specialist (Fresh Graduate Program)",
-                "job_title_zh": "海外通路業務推廣／行銷活動企劃專員（應屆畢業生或3年以下新鮮人）",
-                "location_en": "New Taipei City / Taiwan",
-                "location_zh": "台灣新北市中和區／全台",
-                "experience_requirement_en": "Fresh graduates or under 3 years experience",
-                "experience_requirement_zh": "應屆畢業生或3年以下職場新鮮人",
-                "source_name": "MSI Official Talent Recruitment Portal",
-                "source_type": "Company disclosure",
-                "data_quality": "Verified",
-                "source_url": "https://hrrecruit.msi.com/",
-                "date_found": today_str,
-                "status": "open",
-            },
-            {
-                "id": "JOB-ASUS-01",
-                "company_code": "2357",
-                "company_en": "ASUSTeK Computer (ASUS)",
-                "company_zh": "華碩電腦 (ASUS)",
-                "role_category": "Staff",
-                "job_title_en": "E-Commerce PC Peripheral Assembly & Testing Staff",
-                "job_title_zh": "網購電腦周邊零件組裝／測試人員",
-                "location_en": "Wugu Dist., New Taipei City, Taiwan",
-                "location_zh": "台灣新北市五股區",
-                "experience_requirement_en": "No experience required (Entry-level eligible)",
-                "experience_requirement_zh": "無經驗可",
-                "source_name": "1111 Job Bank (ASUS Official Employer Page)",
-                "source_type": "Media / third party",
-                "data_quality": "Verified",
-                "source_url": "https://www.1111.com.tw/corp/2160005/",
-                "date_found": today_str,
-                "status": "open",
-            },
-        ],
+        "verified_sample_openings": openings,
         "companies": company_entries,
-        "comparison_with_previous": {
-            "previous_snapshot_date": "Unavailable",
-            "new_count": 5,
-            "still_open_count": 0,
-            "closed_count": 0,
-            "note_en": "Initial baseline snapshot created. Subsequent scheduled runs compare against the previous day's snapshot to classify new, still open, and closed openings.",
-            "note_zh": "已建立基準快照。後續每日排程執行時將自動比對前一日快照，標記「新增」、「持續開放」與「已關閉」職缺。",
-        },
+        "comparison_with_previous": comparison,
     }
 
 
 def main():
     now_dt = datetime.now(timezone.utc)
-    payload = build_payload(now_dt)
+    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    prune_old_snapshots(SNAPSHOT_DIR, keep_days=30, reference_dt=now_dt)
+
+    payload = build_payload(now_dt, SNAPSHOT_DIR)
 
     PROCESSED_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     PROCESSED_OUTPUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -304,10 +441,8 @@ def main():
         FRONTEND_OUTPUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"[OK] Synced job openings to {FRONTEND_OUTPUT}")
 
-    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
     snapshot_path = SNAPSHOT_DIR / f"job_openings_{now_dt.strftime('%Y-%m-%d')}.json"
     snapshot_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    prune_old_snapshots(SNAPSHOT_DIR, keep_days=30)
     print(f"[OK] Saved daily snapshot to {snapshot_path}")
 
 
