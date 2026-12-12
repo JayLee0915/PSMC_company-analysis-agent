@@ -126,54 +126,102 @@ export function JobsPage() {
   return (
     <LoadGate state={state}>
       {(d) => {
-        const m = d.metadata;
+        const m = d.metadata || {};
         const prev = d.comparison_with_previous || {};
-        const byCompany = d.companies.map((c) => ({
+        const historyList = Array.isArray(d.history)
+          ? d.history
+          : Array.isArray(prev.history)
+          ? prev.history
+          : Array.isArray(prev.changes)
+          ? prev.changes
+          : [];
+        const byCompany = (d.companies || []).map((c) => ({
           c,
-          jobs: d.verified_sample_openings.filter((j) => j.company_code === c.company_code),
+          jobs: (d.verified_sample_openings || []).filter((j) => j.company_code === c.company_code),
         }));
+
         return (
           <>
             <PageIntro updated={m.last_checked}>
               {tr("微星與兩家競爭者目前的入門級職缺（台灣）。", "Current entry-level openings at MSI and its two competitors in Taiwan.")}
             </PageIntro>
             <p className="pg-note">
-              {tr("快照日期", "Snapshot")}: {m.snapshot_date} · {tr("保留", "kept for")} {m.retention_days} {tr("天", "days")}
+              {tr("最後檢查", "Last checked")}: {m.last_checked ? formatDate(m.last_checked) : "—"}
+              {m.last_rewritten ? ` · ${tr("最後改寫", "Last rewritten")}: ${formatDate(m.last_rewritten)}` : ""}
+              {" · "}
+              {tr("快照日期", "Snapshot")}: {m.snapshot_date || "—"}
+              {m.retention_days !== undefined ? ` · ${tr("保留", "kept for")} ${m.retention_days} ${tr("天", "days")}` : ""}
             </p>
-            <p className="pg-note">{pick(m, "compliance_note")}</p>
+            {m.compliance_note && <p className="pg-note">{pick(m, "compliance_note")}</p>}
 
-            <Block title={tr("與前次比較", "Compared with the previous check")}>
+            <Block title={tr("與前次比較與歷史紀錄", "Comparison with previous check & history")}>
               <ul className="pg-stats">
                 <li><strong>{prev.new_count ?? "—"}</strong> {tr("新增", "new")}</li>
                 <li><strong>{prev.still_open_count ?? "—"}</strong> {tr("仍開放", "still open")}</li>
                 <li><strong>{prev.closed_count ?? "—"}</strong> {tr("已關閉", "closed")}</li>
               </ul>
-              <p className="pg-note">{pick(prev, "note")}</p>
+              {prev.note && <p className="pg-note">{pick(prev, "note")}</p>}
+              {prev.previous_snapshot_date && (
+                <p className="pg-note">
+                  {tr("前次快照日期", "Previous snapshot")}: {prev.previous_snapshot_date}
+                </p>
+              )}
+              {historyList.length > 0 && (
+                <ul>
+                  {historyList.map((item, idx) => (
+                    <li key={item.id || item.date || idx}>
+                      {typeof item === "string"
+                        ? item
+                        : `${item.date ? `${item.date}: ` : ""}${pick(item, "summary") || pick(item, "note") || pick(item, "job_title") || JSON.stringify(item)}`}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Block>
 
             {byCompany.map(({ c, jobs }) => (
-              <Block key={c.company_code} title={tr(c.company_zh, c.company_en)}
-                     sub={c.is_target ? tr("目標公司", "Target company") : tr("競爭者", "Competitor")}>
+              <Block
+                key={c.company_code}
+                title={tr(c.company_zh, c.company_en)}
+                sub={c.is_target ? tr("目標公司", "Target company") : tr("競爭者", "Competitor")}
+              >
                 {jobs.length === 0 ? (
                   <p className="pg-note">
                     <Quality value="unavailable" />{" "}
-                    {tr("在已檢查的來源中未找到職缺，不代表其他地方沒有。", "No openings were found in the sources checked. This does not mean none exist elsewhere.")}
+                    {tr(
+                      "在已檢查的來源中未找到職缺，不代表其他地方沒有。",
+                      "No openings were found in the sources checked. This does not mean none exist elsewhere."
+                    )}
                   </p>
                 ) : (
                   <div className="pg-scroll">
                     <table className="pg-table">
-                      <thead><tr>
-                        <th>{tr("職稱", "Job title")}</th><th>{tr("類別", "Role")}</th><th>{tr("地點", "Location")}</th>
-                        <th>{tr("經歷要求", "Experience")}</th><th>{tr("來源", "Source")}</th><th>{tr("發現日", "Found")}</th>
-                      </tr></thead>
+                      <thead>
+                        <tr>
+                          <th>{tr("職稱", "Job title")}</th>
+                          <th>{tr("類別", "Role")}</th>
+                          <th>{tr("地點", "Location")}</th>
+                          <th>{tr("經歷要求", "Experience")}</th>
+                          <th>{tr("來源", "Source")}</th>
+                          <th>{tr("發現日", "Found")}</th>
+                        </tr>
+                      </thead>
                       <tbody>
                         {jobs.map((j) => (
                           <tr key={j.id}>
-                            <td><a href={j.source_url} target="_blank" rel="noreferrer noopener">{pick(j, "job_title")}</a></td>
+                            <td>
+                              <a href={j.source_url} target="_blank" rel="noreferrer noopener">
+                                {pick(j, "job_title")}
+                              </a>
+                            </td>
                             <td>{j.role_category}</td>
                             <td>{pick(j, "location")}</td>
                             <td>{pick(j, "experience_requirement")}</td>
-                            <td><SourceType value={j.source_type} /> <Quality value={j.data_quality} /><br />{j.source_name}</td>
+                            <td>
+                              <SourceType value={j.source_type} /> <Quality value={j.data_quality} />
+                              <br />
+                              {j.source_name}
+                            </td>
                             <td>{j.date_found}</td>
                           </tr>
                         ))}
@@ -189,15 +237,23 @@ export function JobsPage() {
                   {c.role_search_links?.map((r) => (
                     <li key={r.role_key}>
                       <strong>{r.role_key}</strong>
-                      <a href={r["104_prefiltered_url"]} target="_blank" rel="noreferrer noopener">104</a>
-                      <a href={r["1111_prefiltered_url"]} target="_blank" rel="noreferrer noopener">1111</a>
+                      <a href={r["104_prefiltered_url"]} target="_blank" rel="noreferrer noopener">
+                        104
+                      </a>
+                      <a href={r["1111_prefiltered_url"]} target="_blank" rel="noreferrer noopener">
+                        1111
+                      </a>
                     </li>
                   ))}
                 </ul>
               </Block>
             ))}
+
             <p className="pg-note">
-              {tr("職務依職責而非僅依職稱分類。104／1111 若阻擋自動讀取，僅提供預先篩選的搜尋連結。", "Roles are grouped by responsibilities, not by title alone. Where 104 or 1111 block automated access, only pre-filtered search links are given.")}
+              {tr(
+                "職務依職責而非僅依職稱分類。104／1111 若阻擋自動讀取，僅提供預先篩選的搜尋連結。",
+                "Roles are grouped by responsibilities, not by title alone. Where 104 or 1111 block automated access, only pre-filtered search links are given."
+              )}
             </p>
           </>
         );
