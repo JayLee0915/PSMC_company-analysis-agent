@@ -7,6 +7,7 @@ import "./theme-dark.css";
 import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
+import RevenueChart from "./RevenueChart.jsx";
 
 const navigation = [
   { id: "overview", label: "總覽", icon: "▦" },
@@ -845,20 +846,14 @@ function App() {
                 <div className="section-heading">
                   <div>
                     <h3>{tr("營收趨勢")}</h3>
-                    <p>{tr("月營收資料與後續歷史趨勢分析")}</p>
+                    <p>{tr("三家公司月營收比較", "Monthly revenue of the three companies")}</p>
                   </div>
                   <span className="data-label">
-                    {revenueData.length > 0 ? tr("已取得單月資料") : tr("尚無資料")}
+                    {tr("TWSE 月營收", "TWSE monthly revenue")}
                   </span>
                 </div>
 
-                <div className="chart-placeholder">
-                  <div className="chart-placeholder-icon">▥</div>
-                  <h4>{tr("營收趨勢圖")}</h4>
-                  <p>
-                    {tr(`目前只有 ${dataPeriod} 的月營收資料。蒐集完整歷史資料後，將在此呈現營收趨勢。`, `Only ${dataPeriod} monthly revenue is available so far. The trend will appear as scheduled updates add history.`)}
-                  </p>
-                </div>
+                <RevenueChart />
               </section>
 
               <section className="dashboard-section">
