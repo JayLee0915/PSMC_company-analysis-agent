@@ -357,6 +357,49 @@ export function IndustryPage({ annual, lang }) {
                 )}
               </p>
             </Block>
+            <Block title={tr("共同業務案例：B850 主機板", "Shared Segment: B850 Motherboards")}>
+  <div style={{ overflowX: "auto" }}>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{tr("比較項目", "Metric")}</th>
+          <th scope="col">MSI</th>
+          <th scope="col">GIGABYTE</th>
+          <th scope="col">ASUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{tr("型號與官方規格", "Model and official specs")}</th>
+          <td><a href="https://tw.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification">MAG B850 TOMAHAWK MAX WIFI</a></td>
+          <td><a href="https://www.gigabyte.com/tw/Motherboard/B850-AORUS-ELITE-WIFI7-rev-1x/sp">B850 AORUS ELITE WIFI7 (Rev. 1.x)</a></td>
+          <td><a href="https://www.asus.com/tw/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/">TUF GAMING B850-PLUS WIFI</a></td>
+        </tr>
+        <tr>
+          <th scope="row">{tr("M.2 SSD 插槽數", "M.2 SSD slots")}</th>
+          <td>4</td>
+          <td>3</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th scope="row">{tr("有線網路規格", "Ethernet link speed")}</th>
+          <td>5 Gbps</td>
+          <td>2.5 Gbps</td>
+          <td>2.5 Gbps</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p className="pg-note">
+    {tr(
+      "三款皆為 AMD B850、ATX。MSI 在本組多一個 M.2 SSD 插槽，並提供 5 GbE，適合有多顆 SSD 或高速區網需求的買家。M.2 可用頻寬受 CPU 與插槽配置影響，請見官方規格。",
+      "All three use AMD B850 and ATX. MSI offers one additional M.2 SSD slot and 5 GbE in this comparison, useful for buyers who need multiple SSDs or a faster local network. M.2 bandwidth depends on CPU and slot configuration."
+    )}
+  </p>
+  <p className="pg-note">
+    {tr("來源：三家台灣官網，查詢日期 2026-12-13。", "Source: Taiwan manufacturer websites, accessed 2026-12-13.")}
+  </p>
+</Block>
             <CompetitorComparison annual={annual} />
 
             <Block title={tr("競爭壓力（白話）", "Competitive pressure in plain words")}>
