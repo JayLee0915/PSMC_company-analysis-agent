@@ -6,6 +6,11 @@
   },
   {
     "company_code": "2357",
+    "period": "2025-11",
+    "revenue": 66884631.0
+  },
+  {
+    "company_code": "2357",
     "period": "2026-09",
     "revenue": 97243019.0
   },
@@ -15,9 +20,19 @@
     "revenue": 107619902.0
   },
   {
+    "company_code": "2357",
+    "period": "2026-11",
+    "revenue": 96063114.0
+  },
+  {
     "company_code": "2376",
     "period": "2025-10",
     "revenue": 28318245.0
+  },
+  {
+    "company_code": "2376",
+    "period": "2025-11",
+    "revenue": 30729748.0
   },
   {
     "company_code": "2376",
@@ -30,9 +45,19 @@
     "revenue": 67036128.0
   },
   {
+    "company_code": "2376",
+    "period": "2026-11",
+    "revenue": 62952601.0
+  },
+  {
     "company_code": "2377",
     "period": "2025-10",
     "revenue": 20624113.0
+  },
+  {
+    "company_code": "2377",
+    "period": "2025-11",
+    "revenue": 20118435.0
   },
   {
     "company_code": "2377",
@@ -43,5 +68,10 @@
     "company_code": "2377",
     "period": "2026-10",
     "revenue": 19460578.0
+  },
+  {
+    "company_code": "2377",
+    "period": "2026-11",
+    "revenue": 18759355.0
   }
 ]
