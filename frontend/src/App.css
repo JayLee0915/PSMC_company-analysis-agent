@@ -814,7 +814,7 @@ select {
 
 /* ---------- Audio Guide ---------- */
 .audio-guide-bar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 10px;
@@ -842,6 +842,12 @@ select {
 .audio-guide-voice {
   font-size: 11px;
   color: #6e7888;
+}
+
+.audio-guide-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5479ad;
 }
 
 @media (max-width: 600px) {
