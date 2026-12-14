@@ -275,16 +275,31 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
   /* ----- Overview ----- */
   narrate.overview = () => {
     const rec = (code) => revenue.find((r) => r.company_code === code);
+    const projectNarration = () => {
+      const pc = getProjectContent(T);
+      return [
+        T("專案簡介。", "Project summary."),
+        ...pc.paragraphs,
+        T("基本設定：", "Key settings: ") +
+          pc.facts.map((f) => `${f.label}${T("：", ": ")}${f.value}`).join(T("；", "; ")) +
+          T("。", "."),
+        T("本平台涵蓋：", "The platform covers: ") + pc.covers.join(T("、", ", ")) + T("。", "."),
+        T(
+          `目標使用者共有 ${pc.users.length} 類。`,
+          `There are ${pc.users.length} target user groups.`
+        ),
+        ...pc.users.map((u, i) =>
+          T(`第 ${i + 1} 類，${u.title}：${u.text}`, `Number ${i + 1}, ${u.title}: ${u.text}`)
+        ),
+      ].join(" ");
+    };
     const msi = rec("2377");
     const lines = [
       T(
         "這是微星科技，股票代號 2377 的企業分析與商業情報平台，並與同業華碩及技嘉進行比較。",
         "This is a company analysis and business intelligence platform for MSI, stock code 2377, compared with its peers ASUS and GIGABYTE."
       ),
-      T(
-        "這個專案是 AI 輔助的企業研究工具，只分析微星，並固定與技嘉、華碩比較。系統優先使用開放資料與其他合法來源，每筆資料都標示來源類型，網頁依排程自動更新。主要使用者包括大專院校學生、學術研究者、求職者與社會新鮮人、商業與市場分析師，以及沒有商業或技術背景的一般使用者。",
-        "This project is an AI-assisted research tool that analyzes only MSI, always compared with GIGABYTE and ASUS. It uses open data first plus other legally accessible sources, labels every item by source type, and updates automatically on a schedule. Its target users are university and college students, academic researchers, jobseekers and early-career users, business and market analysts, and general users without a business or technical background."
-      ),
+      projectNarration(),
       T(`目前顯示的月營收資料年月為 ${period}。`, `The monthly revenue data shown is for ${period}.`),
     ];
     if (msi) {
@@ -766,21 +781,35 @@ function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onN
 
 /* ---------- Company logo + project introduction (Overview) ---------- */
 
-// Logo files live in frontend/public. If a file is missing, a text badge is shown instead.
-const LOGO_FILES = { "2377": "msi-logo.png" };
+// Logo files live in frontend/public. Several common names/formats are tried in order;
+// if none exists, a text badge is shown instead.
+const LOGO_CANDIDATES = {
+  "2377": [
+    "msi-logo.png",
+    "msi-logo.svg",
+    "msi-logo.jpg",
+    "msi-logo.jpeg",
+    "msi-logo.webp",
+    "msi_logo.png",
+    "msi.png",
+    "MSI.png",
+  ],
+};
 
 function CompanyLogo({ code, size = "md" }) {
-  const [failed, setFailed] = useState(false);
-  const file = LOGO_FILES[code];
+  const [attempt, setAttempt] = useState(0);
+  const candidates = LOGO_CANDIDATES[code] || [];
+  const file = candidates[attempt];
   const short = SHORT_NAMES[code]?.en || code;
 
   return (
     <span className={`logo-tile logo-${size}`}>
-      {file && !failed ? (
+      {file ? (
         <img
+          key={file}
           src={`${import.meta.env.BASE_URL}${file}`}
           alt={`${short} logo`}
-          onError={() => setFailed(true)}
+          onError={() => setAttempt((n) => n + 1)}
         />
       ) : (
         <span className="logo-fallback" aria-label={`${short} logo`}>
@@ -791,65 +820,84 @@ function CompanyLogo({ code, size = "md" }) {
   );
 }
 
+/* Single source of truth for the project summary: used by the page AND the audio guide. */
+function getProjectContent(T) {
+  return {
+    paragraphs: [
+      T(
+        "Company Analysis Agent 是一套 AI 輔助的企業研究工具，專門分析一家台灣上市公司：微星科技（MSI，股票代號 2377）。微星與兩家競爭者，技嘉（2376）和華碩（2357），皆為固定設定，訪客不需要輸入或選擇公司。",
+        "The Company Analysis Agent is an AI-assisted research tool that analyzes one Taiwan-listed company: MSI (Micro-Star International, stock code 2377). MSI and its two competitors, GIGABYTE (2376) and ASUS (2357), are fixed, so visitors do not type or choose a company."
+      ),
+      T(
+        "系統優先使用開放資料及其他合法取得的來源，並標示每筆資料的來源類型，進行三個層次的分析：總體環境、產業與競爭者、公司本身。結果整理成商業洞察與圖表，並列出微星與競爭者目前的新鮮人職缺。",
+        "It collects open data first, plus other legally accessible sources, each labeled by type. It then runs a three-level analysis (macro environment, industry and competitors, and the company itself) and turns the results into business insights, charts, and current entry-level job openings at MSI and its competitors."
+      ),
+      T(
+        "本網頁託管於 GitHub 並依排程自動更新，你看到的是最近一次排程更新的資料，也能與先前版本比較。目的是節省人工研究時間，同時讓每個數字與論述都能追溯到來源。",
+        "The page is hosted on GitHub and updates on a schedule, so you see the data from the last scheduled run and can compare it with earlier versions. The goal is to save manual research time while keeping every number and claim traceable to a source."
+      ),
+    ],
+    facts: [
+      {
+        label: T("分析對象", "Target company"),
+        value: T("微星科技 MSI · 2377", "MSI (Micro-Star) · 2377"),
+      },
+      {
+        label: T("比較對象", "Compared with"),
+        value: T("技嘉、華碩", "GIGABYTE, ASUS"),
+      },
+      {
+        label: T("分析期間", "Analysis period"),
+        value: T("近 5 個會計年度（2021–2025）", "Last 5 fiscal years (2021–2025)"),
+      },
+      {
+        label: T("資料更新", "Updates"),
+        value: T("依排程自動更新", "Scheduled, automatic"),
+      },
+    ],
+    covers: [
+      T("總體環境（PESTEL）", "Macro environment (PESTEL)"),
+      T("產業與競爭者", "Industry and competitors"),
+      T("公司營運與財務", "Company operations and finance"),
+      T("商業洞察與圖表", "Business insights and charts"),
+      T("新鮮人職缺", "Entry-level job openings"),
+    ],
+    users: [
+      {
+        title: T("大專院校學生", "University and college students"),
+        text: T(
+          "為課程報告或職涯規劃研究公司。",
+          "Researching companies for coursework or career planning."
+        ),
+      },
+      {
+        title: T("學術研究者", "Academic researchers"),
+        text: T("研究單一公司或產業。", "Studying a company or an industry."),
+      },
+      {
+        title: T("求職者與社會新鮮人", "Jobseekers and early-career users"),
+        text: T(
+          "對 PM、PjM、專案協調等職務有興趣，想比較潛在雇主。",
+          "Interested in PM, PjM, project coordination, or related roles, and comparing potential employers."
+        ),
+      },
+      {
+        title: T("商業與市場分析師", "Business and market analysts"),
+        text: T("進行公司或產業研究。", "Doing company or industry research."),
+      },
+      {
+        title: T("沒有商業或技術背景的一般使用者", "General users without a business or technical background"),
+        text: T(
+          "報告會用白話解釋名詞，例如 ROE 代表什麼。",
+          "The report explains terms in plain language, for example what ROE means."
+        ),
+      },
+    ],
+  };
+}
+
 function ProjectIntro() {
-  const facts = [
-    {
-      label: tr("分析對象", "Target company"),
-      value: tr("微星科技 MSI · 2377", "MSI (Micro-Star) · 2377"),
-    },
-    {
-      label: tr("比較對象", "Compared with"),
-      value: tr("技嘉、華碩", "GIGABYTE, ASUS"),
-    },
-    {
-      label: tr("分析期間", "Analysis period"),
-      value: tr("近 5 個會計年度（2021–2025）", "Last 5 fiscal years (2021–2025)"),
-    },
-    {
-      label: tr("資料更新", "Updates"),
-      value: tr("依排程自動更新", "Scheduled, automatic"),
-    },
-  ];
-
-  const covers = [
-    tr("總體環境（PESTEL）", "Macro environment (PESTEL)"),
-    tr("產業與競爭者", "Industry and competitors"),
-    tr("公司營運與財務", "Company operations and finance"),
-    tr("商業洞察與圖表", "Business insights and charts"),
-    tr("新鮮人職缺", "Entry-level job openings"),
-  ];
-
-  const users = [
-    {
-      title: tr("大專院校學生", "University and college students"),
-      text: tr(
-        "為課程報告或職涯規劃研究公司。",
-        "Researching companies for coursework or career planning."
-      ),
-    },
-    {
-      title: tr("學術研究者", "Academic researchers"),
-      text: tr("研究單一公司或產業。", "Studying a company or an industry."),
-    },
-    {
-      title: tr("求職者與社會新鮮人", "Jobseekers and early-career users"),
-      text: tr(
-        "對 PM、PjM、專案協調等職務有興趣，想比較潛在雇主。",
-        "Interested in PM, PjM, project coordination, or related roles, and comparing potential employers."
-      ),
-    },
-    {
-      title: tr("商業與市場分析師", "Business and market analysts"),
-      text: tr("進行公司或產業研究。", "Doing company or industry research."),
-    },
-    {
-      title: tr("沒有商業或技術背景的一般使用者", "General users without a business or technical background"),
-      text: tr(
-        "報告會用白話解釋名詞，例如 ROE 代表什麼。",
-        "The report explains terms in plain language, for example what ROE means."
-      ),
-    },
-  ];
+  const { paragraphs, facts, covers, users } = getProjectContent(tr);
 
   return (
     <section className="project-intro" aria-labelledby="project-intro-title">
@@ -858,24 +906,9 @@ function ProjectIntro() {
         <div className="project-intro-text">
           <p className="eyebrow">{tr("關於本專案", "ABOUT THIS PROJECT")}</p>
           <h3 id="project-intro-title">{tr("專案簡介", "Project summary")}</h3>
-          <p>
-            {tr(
-              "Company Analysis Agent 是一套 AI 輔助的企業研究工具，專門分析一家台灣上市公司：微星科技（MSI，股票代號 2377）。微星與兩家競爭者，技嘉（2376）和華碩（2357），皆為固定設定，訪客不需要輸入或選擇公司。",
-              "The Company Analysis Agent is an AI-assisted research tool that analyzes one Taiwan-listed company: MSI (Micro-Star International, stock code 2377). MSI and its two competitors, GIGABYTE (2376) and ASUS (2357), are fixed, so visitors do not type or choose a company."
-            )}
-          </p>
-          <p>
-            {tr(
-              "系統優先使用開放資料及其他合法取得的來源，並標示每筆資料的來源類型，進行三個層次的分析：總體環境、產業與競爭者、公司本身。結果整理成商業洞察與圖表，並列出微星與競爭者目前的新鮮人職缺。",
-              "It collects open data first, plus other legally accessible sources, each labeled by type. It then runs a three-level analysis (macro environment, industry and competitors, and the company itself) and turns the results into business insights, charts, and current entry-level job openings at MSI and its competitors."
-            )}
-          </p>
-          <p>
-            {tr(
-              "本網頁託管於 GitHub 並依排程自動更新，你看到的是最近一次排程更新的資料，也能與先前版本比較。目的是節省人工研究時間，同時讓每個數字與論述都能追溯到來源。",
-              "The page is hosted on GitHub and updates on a schedule, so you see the data from the last scheduled run and can compare it with earlier versions. The goal is to save manual research time while keeping every number and claim traceable to a source."
-            )}
-          </p>
+          {paragraphs.map((text) => (
+            <p key={text.slice(0, 24)}>{text}</p>
+          ))}
         </div>
       </div>
 
@@ -1619,7 +1652,7 @@ function App() {
                     </span>
                     <span className="company-role">{tr(company.role)}</span>
                   </div>
-                  {LOGO_FILES[company.code] && (
+                  {LOGO_CANDIDATES[company.code] && (
                     <CompanyLogo code={company.code} size="sm" />
                   )}
                   <h4>{tr(company.name)}</h4>
