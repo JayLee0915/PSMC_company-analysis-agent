@@ -25,15 +25,15 @@
       "dimension_zh": "歷史沿革與公司概況",
       "topic_en": "Company Foundation, TWSE Listing & Global Footprint",
       "topic_zh": "創立背景、證交所掛牌與全球布局",
-      "fact_en": "Founded as a designer and manufacturer of mainboards and add-on cards, Micro-Star International Co., Ltd. (MSI, TWSE: 2377) has operated in the ICT industry for over three decades, markets products in over 120 countries worldwide, and reached annual revenue above NT$230 billion in 2025.",
-      "fact_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，並於 2025 年使年度營收突破 2,300 億新台幣。",
+      "fact_en": "Founded as a designer and manufacturer of mainboards and add-on cards, Micro-Star International Co., Ltd. (MSI, TWSE: 2377) has operated in the ICT hardware sector for over three decades and distributes products across more than 120 countries.",
+      "fact_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）硬體領域逾 30 年，業務與通路覆蓋全球超過 120 個國家。",
       "published_or_updated": "2026-04-13",
       "source_name": "MSI 2025 Annual Report & Official Filings",
       "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
       "source_type": "Company disclosure",
       "data_quality": "Verified",
-      "relevance_to_msi_en": "Establishes MSI's long-standing hardware engineering heritage and global distribution reach.",
-      "relevance_to_msi_zh": "確立微星深厚的硬體工程底蘊與全球通路覆蓋能力。",
+      "relevance_to_msi_en": "Establishes MSI's long-standing hardware engineering heritage and global operational reach.",
+      "relevance_to_msi_zh": "呈現微星長期累積的硬體工程經驗與全球營運覆蓋範圍。",
       "limitations_en": "High-level corporate overview; detailed organizational headcount and plant-by-plant capacity require cross-checking full annual/ESG tables.",
       "limitations_zh": "屬公司整體概況說明，各廠區產能與完整人力結構仍需參照年報與永續報告書細表。"
     },
@@ -61,15 +61,15 @@
       "dimension_zh": "產品與地區營收結構",
       "topic_en": "Granular Segment & Regional Revenue Share Disclosure Status",
       "topic_zh": "細分產品線與區域營收占比揭露狀態",
-      "fact_en": "Unavailable in summary seed. While MSI reports consolidated revenue trends (reaching over NT$230 billion in 2025) and broad market presence across 120+ countries, granular line-by-line revenue shares by product and geographic region are not yet populated and must be verified directly from audited annual financial statement notes.",
-      "fact_zh": "Unavailable（尚缺細分數字）。微星雖揭露整體營收趨勢（2025 年突破 2,300 億元）與行銷逾 120 國，但各細分產品與各地區之精確營收占比尚未納入本檔，需直接核對經會計師查核之年報財務附註。",
+      "fact_en": "Unavailable in summary seed. While MSI operates across 120+ countries with multiple hardware lines, granular percentage breakdowns by product segment and geographic region are not populated in summary disclosures and must be verified from audited annual financial statement notes.",
+      "fact_zh": "Unavailable（尚缺細分數據）。微星雖於全球逾 120 國布局多條硬體產品線，但各細分產品與各地區之精確營收比重尚未納入本檔，需直接核對經會計師查核之年報財務附註。",
       "published_or_updated": "2026-12-11",
       "source_name": "PRD Section 8 & MSI Annual Report Financial Notes",
       "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
       "source_type": "Company disclosure",
       "data_quality": "Unavailable",
-      "relevance_to_msi_en": "Prevents guessing regional or product revenue shares and flags the exact place for team/agent verification.",
-      "relevance_to_msi_zh": "避免臆測區域或產品營收比重，並標示後續需由財報附註補齊的查核點。",
+      "relevance_to_msi_en": "Prevents guessing segment or regional revenue splits and flags the exact place for financial note verification.",
+      "relevance_to_msi_zh": "避免臆測各產品線或區域之營收占比，並標示後續需查核財報附註的項目。",
       "limitations_en": "Do not infer product or regional revenue percentages from qualitative commentary.",
       "limitations_zh": "不得僅憑質性敘述推估各產品或區域的營收占比。"
     },
@@ -129,11 +129,11 @@
     }
   ],
   "analysis": {
-    "executive_summary_en": "Micro-Star International Co., Ltd. (MSI, TWSE: 2377) leverages over three decades of ICT engineering heritage to maintain a global presence across 120+ countries, generating annual revenue above NT$230 billion in 2025. While historical core revenue has centered on gaming motherboards, graphics cards, laptops (Stealth, Raider, Titan), and monitors, MSI is actively expanding into AI PCs, AI servers with immersion cooling, Claw handheld gaming devices, and automotive/charging solutions. Monthly revenue for 2026-11 reached NT$18.76 billion (-6.76% YoY, -3.60% MoM), bringing year-to-date revenue to NT$201.34 billion (-5.62% YoY). Operational talent pipelines are actively supported across Taiwan via the official recruitment portal and targeted listings for Product Managers, Project Managers, Engineers, Specialists, and administrative staff.",
-    "executive_summary_zh": "微星科技（MSI，股票代號 2377）深耕資通信（ICT）產業逾 30 年，產品行銷全球超過 120 個國家，2025 年年度營收突破 2,300 億新台幣。微星以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan）及顯示器等核心電競硬體為基礎，積極推進 AI PC、具備浸沒式冷卻技術之 AI 伺服器、Claw 掌機與車用／充電樁解決方案。2026 年 11 月最新單月營收達 187.59 億元（年減 6.76%，月減 3.60%），前 11 個月累計營收達 2,013.35 億元（年減 5.62%）。在組織營運上，微星持續透過官方人才招募網與各大徵才管道，積極延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員，厚植營運與研發能量。",
+    "executive_summary_en": "Micro-Star International Co., Ltd. (MSI, TWSE: 2377) brings over three decades of ICT hardware engineering experience across more than 120 countries. Its day-to-day operations center on gaming motherboards, graphics cards, laptops (Stealth, Raider, Titan), and monitors, alongside expanding execution in AI PCs, servers with immersion cooling, Claw handheld gaming devices, and automotive/EV charging solutions. On the organizational side, MSI supports R&D and regionalized manufacturing while hiring across Taiwan via its official career portal and job boards for Product Managers, Project Managers, Engineers, Specialists, and staff.",
+    "executive_summary_zh": "微星科技（MSI，股票代號 2377）深耕資通信硬體領域逾 30 年，營運據點與通路遍及全球超過 120 個國家。 日常營運以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan 系列）及顯示器為核心，並持續推進 AI PC、浸沒式冷卻伺服器、Claw 掌機與車用／充電樁方案。 在組織與資源運作上，微星兼顧研發與區域化製造布局，並透過官方招募網與人力管道延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員。",
     "history_and_overview": {
-      "summary_en": "Founded as a designer and manufacturer of motherboards and add-on cards, MSI has operated in the ICT industry for over 30 years and is listed on the Taiwan Stock Exchange (TWSE: 2377). The company markets branded products across more than 120 countries globally and delivered annual revenue exceeding NT$230 billion in 2025.",
-      "summary_zh": "微星科技由早期主機板與介面卡設計製造起家，深耕資通信產業超過 30 年，並於台灣證券交易所掛牌上市（TWSE: 2377）。其自有品牌產品行銷全球逾 120 個國家，2025 年全年營收突破 2,300 億新台幣。",
+      "summary_en": "Founded as a designer and manufacturer of motherboards and add-on cards, MSI has operated in the ICT sector for over three decades and is listed on the Taiwan Stock Exchange (TWSE: 2377), distributing branded hardware across more than 120 countries.",
+      "summary_zh": "微星科技由主機板與介面卡設計製造起家，深耕資通信產業超過 30 年並於台灣證券交易所掛牌上市（TWSE: 2377），自有品牌硬體行銷全球逾 120 個國家。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-01"
@@ -148,8 +148,8 @@
       ]
     },
     "segment_and_geographic_breakdown": {
-      "summary_en": "Unavailable in public seed summary. Although MSI achieved consolidated annual revenue above NT$230 billion in 2025 and sells products across 120+ countries, granular percentage breakdowns by product segment and geographic region are not populated in summary disclosures and require verification against audited financial statement notes.",
-      "summary_zh": "Unavailable（摘要資料暫缺細分數據）。微星 2025 年合併營收突破 2,300 億新台幣且銷售遍及全球 120 餘國，但各細分產品線與地理區域的具體營收貢獻比例尚未於公開摘要中完整量化，需以經會計師查核之財務報告附註為準。",
+      "summary_en": "Unavailable in public seed summary. Although MSI operates across 120+ countries with multiple hardware lines, granular percentage breakdowns by product segment and geographic region are not populated in summary disclosures and require verification against audited annual financial statement notes.",
+      "summary_zh": "Unavailable（摘要資料暫缺細分數據）。微星雖於全球逾 120 餘國推展多項硬體業務，但各細分產品線與地理區域的精確營收比重尚未於公開摘要中完整揭露，需以經會計師查核之財務報告附註為準。",
       "status": "Unavailable",
       "data_quality": "Unavailable",
       "evidence_ids": [
@@ -174,8 +174,8 @@
       ]
     },
     "recent_developments_and_strategy": {
-      "summary_en": "MSI's strategic roadmap prioritizes the rapid rollout of AI PCs, AI servers with immersion cooling capabilities, edge AIoT applications, automotive/EV charging solutions, and the expansion of the Claw handheld ecosystem. Operationally, monthly revenue for 2026-11 stood at NT$18.76 billion (-6.76% YoY, -3.60% MoM), bringing 2026 cumulative year-to-date revenue to NT$201.34 billion (-5.62% YoY), reflecting cyclical industry normalization as newly introduced AI server, automotive, and handheld initiatives scale up.",
-      "summary_zh": "微星近期策略重心在於加速擴展 AI PC、導入具備浸沒式冷卻技術之 AI 伺服器、深化 AIoT 與車用／充電樁方案，並拓展 Claw 電競掌機產品生態系。營運實績方面，2026 年 11 月單月合併營收為 187.59 億元（年減 6.76%，月減 3.60%），2026 年前 11 個月累計營收達 2,013.35 億元（年減 5.62%），反映產業景氣調節下，微星持續推動 AI 伺服器、車用與掌機等新興動能之商業化進展。",
+      "summary_en": "MSI's operational and strategic roadmap focuses on rolling out AI PCs, expanding AI servers with immersion cooling technology, scaling edge AIoT and automotive/EV charging hardware-software solutions, and building out the Claw handheld gaming ecosystem as these newer lines move from launch into broader commercial execution.",
+      "summary_zh": "微星近期營運與策略重心在於推進 AI PC 普及、擴展具備浸沒式冷卻技術之 AI 伺服器、深化邊緣 AIoT 與車用／充電樁軟硬體整合方案，並拓展 Claw 電競掌機產品線，推動新興業務由導入邁向更廣泛的商業化落地。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-06"
