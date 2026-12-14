@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
 import "./pages.css";
@@ -619,6 +618,8 @@ function App() {
   const [loadError, setLoadError] = useState("");
   const [annualLoading, setAnnualLoading] = useState(true);
   const [annualError, setAnnualError] = useState("");
+  const [industryReady, setIndustryReady] = useState(null);
+  const [jobsReady, setJobsReady] = useState(null);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/monthly_revenue.json`)
@@ -646,6 +647,16 @@ function App() {
         setAnnualError(error.message);
       })
       .finally(() => setAnnualLoading(false));
+
+    fetch(`${import.meta.env.BASE_URL}data/industry_analysis.json`)
+      .then((response) => response.ok)
+      .then((ok) => setIndustryReady(ok))
+      .catch(() => setIndustryReady(false));
+
+    fetch(`${import.meta.env.BASE_URL}data/job_openings.json`)
+      .then((response) => response.ok)
+      .then((ok) => setJobsReady(ok))
+      .catch(() => setJobsReady(false));
   }, []);
 
   const currentPage = navigation.find(
@@ -921,11 +932,11 @@ function App() {
                   </div>
                   <div className="data-status-card">
                     <span>{tr("產業資料")}</span>
-                    <strong>{tr("尚未取得")}</strong>
+                    <strong>{industryReady === null ? tr("載入中") : industryReady ? tr("已取得") : tr("尚未取得")}</strong>
                   </div>
                   <div className="data-status-card">
                     <span>{tr("職缺資料")}</span>
-                    <strong>{tr("尚未取得")}</strong>
+                    <strong>{jobsReady === null ? tr("載入中") : jobsReady ? tr("已取得") : tr("尚未取得")}</strong>
                   </div>
                 </div>
               </section>
@@ -967,8 +978,18 @@ function App() {
           )}
 
           <footer className="page-footer">
-            <span>COMPANY ANALYSIS AGENT</span>
-            <span>Data-driven · AI-powered</span>
+            <span>
+              {tr(
+                "1151 PMCS-EMI · [Group 1] · 指導教授：駱世民 (Prof. Shihmin Lo)",
+                "1151 PMCS-EMI · [Group 1] · Instructor: Prof. Shihmin Lo (駱世民)"
+              )}
+            </span>
+            <span>
+              {tr(
+                "本網頁僅供學習用途，不構成投資或求職建議。",
+                "For educational purposes only. This is not investment or career advice."
+              )}
+            </span>
           </footer>
         </section>
       </main>
