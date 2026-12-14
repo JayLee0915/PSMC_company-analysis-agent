@@ -16,7 +16,7 @@
       "Engineer",
       "Staff"
     ],
-    "last_checked": "2026-12-14T02:49:49.659171+00:00",
+    "last_checked": "2026-12-14T05:17:13.448040+00:00",
     "snapshot_date": "2026-12-14",
     "retention_days": 30,
     "available_snapshots": [
@@ -47,8 +47,8 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-      "date_found": "2026-12-14",
-      "status": "open"
+      "status": "open",
+      "date_found": "2026-12-13"
     },
     {
       "id": "JOB-GIGABYTE-02",
@@ -66,8 +66,8 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-      "date_found": "2026-12-14",
-      "status": "open"
+      "status": "open",
+      "date_found": "2026-12-13"
     },
     {
       "id": "JOB-GIGABYTE-03",
@@ -85,8 +85,8 @@
       "source_type": "Media / third party",
       "data_quality": "Verified",
       "source_url": "https://www.1111.com.tw/corp/2003577/",
-      "date_found": "2026-12-14",
-      "status": "open"
+      "status": "open",
+      "date_found": "2026-12-13"
     },
     {
       "id": "JOB-MSI-01",
@@ -104,8 +104,8 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://hrrecruit.msi.com/",
-      "date_found": "2026-12-14",
-      "status": "open"
+      "status": "open",
+      "date_found": "2026-12-13"
     },
     {
       "id": "JOB-ASUS-01",
@@ -123,8 +123,8 @@
       "source_type": "Media / third party",
       "data_quality": "Verified",
       "source_url": "https://www.1111.com.tw/corp/2160005/",
-      "date_found": "2026-12-14",
-      "status": "open"
+      "status": "open",
+      "date_found": "2026-12-13"
     }
   ],
   "companies": [

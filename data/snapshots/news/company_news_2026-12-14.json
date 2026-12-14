@@ -7,7 +7,7 @@
       "GIGABYTE / 技嘉科技 (2376)",
       "ASUS / 華碩電腦 (2357)"
     ],
-    "last_checked": "2026-12-14T02:49:48.321000+00:00",
+    "last_checked": "2026-12-14T05:17:12.122303+00:00",
     "snapshot_date": "2026-12-14",
     "retention_days": 30,
     "available_snapshots": [
@@ -23,8 +23,8 @@
   },
   "comparison_with_previous": {
     "previous_snapshot_date": "2026-12-13",
-    "newly_added_count": 1,
-    "unchanged_count": 8,
+    "newly_added_count": 0,
+    "unchanged_count": 9,
     "note_en": "Compared against news snapshot from 2026-12-13.",
     "note_zh": "已與 2026-12-13 新聞快照完成比對。"
   },
@@ -85,7 +85,24 @@
       "source_portal_url": "https://gnn.gamer.com.tw"
     },
     {
-      "id": "NEWS-2377-2026-12-14-3",
+      "id": "NEWS-2376-2026-12-14-1",
+      "company_code": "2376",
+      "company_en": "GIGABYTE Technology",
+      "company_zh": "技嘉科技 (GIGABYTE)",
+      "title_en": "受限英偉達芯片現上海 台灣技嘉科技追蹤源頭",
+      "title_zh": "受限英偉達芯片現上海 台灣技嘉科技追蹤源頭",
+      "summary_en": "Public news headline tracked for GIGABYTE Technology (2026-11-30).",
+      "summary_zh": "追蹤 技嘉科技 (GIGABYTE) 公開新聞標題（2026-11-30）。受限英偉達芯片現上海 台灣技嘉科技追蹤源頭 - 大紀元",
+      "published_date": "2026-11-30",
+      "date_found": "2026-12-14",
+      "source_name": "大紀元",
+      "source_type": "Media / third party",
+      "data_quality": "Verified",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjbWRzQzh6bHZ1dFEyc21Qb3g0U1htUVJvRlpTR09VSXROcE4zb1JCd1VVVC1zaHhaek5WYlV4Q3FCZm1GMThBVGVmaWR5bmY1YUhYVDY4NnRrc095bnVDLXhB0gFnQVVfeXFMUHVpQkJvVU14ZF9WUDQxWUllSE83Z0xYc0JCdXBCZG5rb0FsUF9SMlkzcHp4dXdESllBZU5rT1MxRkpNMTQ0eXVvbFpLdDhFNGIyYnpjT3Jlbkk3Z3hfVmp2c05fQjNIdw?oc=5",
+      "source_portal_url": "https://www.epochtimes.com"
+    },
+    {
+      "id": "NEWS-2377-2026-12-14-2",
       "company_code": "2377",
       "company_en": "MSI (Micro-Star International)",
       "company_zh": "微星科技 (MSI)",
@@ -102,7 +119,7 @@
       "source_portal_url": "https://www.digitimes.com.tw"
     },
     {
-      "id": "NEWS-2377-2026-12-14-2",
+      "id": "NEWS-2377-2026-12-14-3",
       "company_code": "2377",
       "company_en": "MSI (Micro-Star International)",
       "company_zh": "微星科技 (MSI)",
@@ -136,24 +153,7 @@
       "source_portal_url": "https://3c.ltn.com.tw"
     },
     {
-      "id": "NEWS-2376-2026-12-14-3",
-      "company_code": "2376",
-      "company_en": "GIGABYTE Technology",
-      "company_zh": "技嘉科技 (GIGABYTE)",
-      "title_en": "技嘉 40 週年特展 10/29 登場！松菸免費入場，AI 互動體驗、 限量徽章與黃金抽獎",
-      "title_zh": "技嘉 40 週年特展 10/29 登場！松菸免費入場，AI 互動體驗、 限量徽章與黃金抽獎",
-      "summary_en": "Public news headline tracked for GIGABYTE Technology (2026-10-29).",
-      "summary_zh": "追蹤 技嘉科技 (GIGABYTE) 公開新聞標題（2026-10-29）。技嘉 40 週年特展 10/29 登場！松菸免費入場，AI 互動體驗、 限量徽章與黃金抽獎 - T客邦",
-      "published_date": "2026-10-29",
-      "date_found": "2026-12-14",
-      "source_name": "T客邦",
-      "source_type": "Media / third party",
-      "data_quality": "Verified",
-      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VT1VIMGViN1VTcngxVzIzSExlNjJlSnJMQlJjZ3NPSEE3SFpONlpNUGl3dWp3al85ZUhZTlY4MzlNMy1qdlhsenJzMUFmNjdPdnE5Y1Q2TjdBQzc3NlFlTDd0R2dQQmRYeEYzMlQwVXhvQXNGaWJWZjFkQXhXTGM?oc=5",
-      "source_portal_url": "https://www.techbang.com"
-    },
-    {
-      "id": "NEWS-2376-2026-12-14-1",
+      "id": "NEWS-2376-2026-12-14-2",
       "company_code": "2376",
       "company_en": "GIGABYTE Technology",
       "company_zh": "技嘉科技 (GIGABYTE)",
@@ -170,7 +170,7 @@
       "source_portal_url": "https://www.computerdiy.com.tw"
     },
     {
-      "id": "NEWS-2376-2026-12-14-2",
+      "id": "NEWS-2376-2026-12-14-3",
       "company_code": "2376",
       "company_en": "GIGABYTE Technology",
       "company_zh": "技嘉科技 (GIGABYTE)",
@@ -187,7 +187,7 @@
       "source_portal_url": "https://www.ithome.com.tw"
     },
     {
-      "id": "NEWS-2357-2026-12-14-2",
+      "id": "NEWS-2357-2026-12-14-3",
       "company_code": "2357",
       "company_en": "ASUSTeK Computer (ASUS)",
       "company_zh": "華碩電腦 (ASUS)",
@@ -204,7 +204,7 @@
       "source_portal_url": "https://money.udn.com"
     },
     {
-      "id": "NEWS-2357-2026-12-14-3",
+      "id": "NEWS-2357-2026-12-14-2",
       "company_code": "2357",
       "company_en": "ASUSTeK Computer (ASUS)",
       "company_zh": "華碩電腦 (ASUS)",
