@@ -2,7 +2,7 @@ import { useState } from "react";
 import { tr, pick, getLang } from "../i18n.jsx";
 import {
   useJson, LoadGate, Quality, Statement, SourceType, SourceLink,
-  PageIntro, Block, ZhOnlyNote, formatDate,
+  PageIntro, Block, formatDate,
 } from "./Shared.jsx";
 
 const val = (rec, section, key) => {
@@ -11,6 +11,30 @@ const val = (rec, section, key) => {
 };
 const fmt = (n, d = 2) =>
   n === null ? "—" : n.toLocaleString(getLang() === "zh" ? "zh-TW" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function pickField(obj, baseKey) {
+  if (!obj) return "";
+  const lang = getLang();
+  const zhVal = obj[`${baseKey}_zh`];
+  const enVal = obj[`${baseKey}_en`];
+  if (lang === "en") return enVal || zhVal || obj[baseKey] || "";
+  return zhVal || enVal || obj[baseKey] || "";
+}
+
+function pickArray(obj, baseKey) {
+  if (!obj) return [];
+  const lang = getLang();
+  const zhArr = obj[`${baseKey}_zh`];
+  const enArr = obj[`${baseKey}_en`];
+  if (lang === "en") {
+    if (Array.isArray(enArr) && enArr.length) return enArr;
+    if (Array.isArray(zhArr) && zhArr.length) return zhArr;
+  } else {
+    if (Array.isArray(zhArr) && zhArr.length) return zhArr;
+    if (Array.isArray(enArr) && enArr.length) return enArr;
+  }
+  return Array.isArray(obj[baseKey]) ? obj[baseKey] : [];
+}
 
 /* ───────────── Insights ───────────── */
 
@@ -171,13 +195,16 @@ function CompanyNewsSection() {
   );
 }
 
-export function InsightsPage({ annual, lang }) {
+export function InsightsPage({ annual }) {
   const ins = useJson("financial_insights.json");
   const pes = useJson("pestel_analysis.json");
+  const news = useJson("company_news.json");
+  const rev = useJson("monthly_revenue.json");
+
   return (
     <LoadGate state={ins}>
       {(d) => {
-        const s = d.analysis.synthesis;
+        const s = d.analysis?.synthesis || {};
         const ot = (pes.data?.factors || []).reduce(
           (acc, f) => {
             acc.o.push(...(f.overall_assessment?.opportunities || []));
@@ -186,13 +213,41 @@ export function InsightsPage({ annual, lang }) {
           },
           { o: [], t: [] }
         );
+
+        const msiRev = Array.isArray(rev.data)
+          ? rev.data.find((r) => String(r.company_code) === "2377")
+          : null;
+        const newsSnap = news.data?.metadata?.snapshot_date;
+        const newsCount = Array.isArray(news.data?.items)
+          ? news.data.items.filter((it) => String(it.company_code) === "2377").length
+          : 0;
+
+        const execSummary = pickField(s, "executive_summary");
+        const strengths = pickArray(s, "msi_strengths");
+        const weaknesses = pickArray(s, "msi_weaknesses");
+        const risks = pickArray(s, "risks");
+        const peerComparison = pickArray(s, "peer_comparison");
+        const watchlist = pickArray(s, "watchlist");
+        const limitations = pickArray(s, "limitations");
+
         return (
           <>
-            <PageIntro updated={d.generated_at}>{s.executive_summary}</PageIntro>
-            <ZhOnlyNote lang={lang} />
+            <PageIntro updated={news.data?.metadata?.last_checked || d.generated_at}>
+              {execSummary}
+            </PageIntro>
+
             <p className="pg-note">
-              <Statement type="interpretation" /> {tr("AI 撰寫", "Written by AI")}: {d.model} · {tr("產生於", "generated")} {formatDate(d.generated_at)} ·{" "}
-              {tr("依據", "based on")} {d.period} {tr("年度財務資料", "annual financial data")}
+              <Statement type="interpretation" />{" "}
+              {tr("模型", "Model")}: {d.model || "—"} ·{" "}
+              {tr("分析產生於", "Synthesis generated")}: {formatDate(d.generated_at)} ·{" "}
+              {tr("最新新聞快照", "Latest news snapshot")}: {newsSnap || "—"} ({newsCount}{" "}
+              {tr("則微星新聞", "MSI items")})
+              {msiRev?.period
+                ? ` · ${tr("最新月營收", "Latest monthly revenue")} (${msiRev.period}): NT$ ${fmt(
+                    Number(msiRev.monthly_revenue) / 100000,
+                    2
+                  )} ${tr("億元", "100M")}`
+                : ""}
             </p>
 
             <CalculatedFacts annual={annual} />
@@ -200,24 +255,46 @@ export function InsightsPage({ annual, lang }) {
             <CompanyNewsSection />
 
             <div className="pg-two">
-              <Block title={tr("優勢", "Strengths")}><Statement type="interpretation" /><List items={s.msi_strengths} /></Block>
-              <Block title={tr("劣勢", "Weaknesses")}><Statement type="interpretation" /><List items={s.msi_weaknesses} /></Block>
+              <Block title={tr("優勢", "Strengths")}>
+                <Statement type="interpretation" />
+                <List items={strengths} />
+              </Block>
+              <Block title={tr("劣勢", "Weaknesses")}>
+                <Statement type="interpretation" />
+                <List items={weaknesses} />
+              </Block>
               <Block title={tr("機會", "Opportunities")}>
-                <Statement type="interpretation" /><List items={ot.o} />
-                <p className="pg-src">{tr("取自「總體環境分析」頁。", "Taken from the PESTEL tab.")}</p>
+                <Statement type="interpretation" />
+                <List items={ot.o} />
+                <p className="pg-src">
+                  {tr("取自「總體環境分析」頁。", "Taken from the PESTEL tab.")}
+                </p>
               </Block>
               <Block title={tr("威脅", "Threats")}>
-                <Statement type="interpretation" /><List items={ot.t} />
-                <p className="pg-src">{tr("取自「總體環境分析」頁。", "Taken from the PESTEL tab.")}</p>
+                <Statement type="interpretation" />
+                <List items={ot.t} />
+                <p className="pg-src">
+                  {tr("取自「總體環境分析」頁。", "Taken from the PESTEL tab.")}
+                </p>
               </Block>
             </div>
 
-            <Block title={tr("主要風險", "Key risks")}><Statement type="interpretation" /><List items={s.risks} /></Block>
-            <Block title={tr("與同業比較", "Compared with competitors")}><Statement type="interpretation" /><List items={s.peer_comparison} /></Block>
-            <Block title={tr("持續觀察", "What to watch")}><List items={s.watchlist} /></Block>
-            <Block title={tr("限制", "Limitations")}
-                   sub={tr("這份分析的已知缺口。", "Known gaps in this analysis.")}>
-              <List items={s.limitations} />
+            <Block title={tr("主要風險", "Key risks")}>
+              <Statement type="interpretation" />
+              <List items={risks} />
+            </Block>
+            <Block title={tr("與同業比較", "Compared with competitors")}>
+              <Statement type="interpretation" />
+              <List items={peerComparison} />
+            </Block>
+            <Block title={tr("持續觀察", "What to watch")}>
+              <List items={watchlist} />
+            </Block>
+            <Block
+              title={tr("限制", "Limitations")}
+              sub={tr("這份分析的已知缺口。", "Known gaps in this analysis.")}
+            >
+              <List items={limitations} />
             </Block>
           </>
         );
