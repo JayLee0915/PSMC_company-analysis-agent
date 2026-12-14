@@ -1419,6 +1419,45 @@ function FinancialPage({ records, selectedYear, setSelectedYear }) {
   );
 }
 
+/* Back / Next buttons shown at the bottom of every tab. */
+function PageNav({ activePage, onGo }) {
+  const idx = navigation.findIndex((n) => n.id === activePage);
+  const prev = idx > 0 ? navigation[idx - 1] : null;
+  const next = idx >= 0 && idx < navigation.length - 1 ? navigation[idx + 1] : null;
+  const row = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 10,
+    flexWrap: "wrap",
+    margin: "28px 0 8px",
+  };
+  return (
+    <nav style={row} aria-label={tr("上一頁／下一頁", "Previous / next page")}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {prev && (
+          <button type="button" className="audio-guide-btn" onClick={() => onGo(prev.id)}>
+            <span aria-hidden="true">←</span>
+            <span>{tr("上一頁：", "Back: ")}{navLabel(prev)}</span>
+          </button>
+        )}
+        {activePage !== "overview" && (
+          <button type="button" className="audio-guide-btn" onClick={() => onGo("overview")}>
+            <span aria-hidden="true">⌂</span>
+            <span>{tr("回到總覽", "Back to Summary")}</span>
+          </button>
+        )}
+      </div>
+      {next && (
+        <button type="button" className="audio-guide-btn" onClick={() => onGo(next.id)}>
+          <span>{tr("下一頁：", "Next: ")}{navLabel(next)}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
+    </nav>
+  );
+}
+
 function App() {
   const { lang, theme, toggleLang, toggleTheme } = usePrefs();
   const [navOpen, setNavOpen] = useState(false);
@@ -1554,6 +1593,7 @@ function App() {
           </div>
           <p>Company Analysis Agent</p>
           <p>Version 1.0.0</p>
+          <p>{tr("本網頁僅供學習用途，不構成投資或求職建議。", "For educational purposes only. This is not investment or career advice.")}</p>
         </div>
       </aside>
 
@@ -1810,6 +1850,15 @@ function App() {
           ) : (
             <SourcesPage />
           )}
+
+          <PageNav
+            activePage={activePage}
+            onGo={(id) => {
+              setActivePage(id);
+              window.history.replaceState(null, "", `#${id}`);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
 
           <footer className="page-footer">
             <span>
