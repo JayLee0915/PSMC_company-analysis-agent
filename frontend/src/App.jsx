@@ -529,12 +529,11 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
     openings.forEach((o) => {
       byCompany[o.company_code] = (byCompany[o.company_code] || 0) + 1;
     });
-    const diff = d.comparison_with_previous || {};
     const roles = (d.metadata?.target_roles || []).join(T("、", ", "));
     const lines = [
       T(
-        `職缺分析追蹤微星、華碩與技嘉在${d.metadata?.region === "Taiwan" ? "台灣" : d.metadata?.region || ""}的招募訊號，鎖定 ${roles} 等職務類別。最近一次快照日期是 ${d.metadata?.snapshot_date || diff.current_snapshot_date || "—"}。`,
-        `The jobs analysis tracks hiring signals at MSI, ASUS, and GIGABYTE in ${d.metadata?.region || "the region"}, focusing on roles such as ${roles}. The latest snapshot is dated ${d.metadata?.snapshot_date || diff.current_snapshot_date || "unknown"}.`
+        `職缺分析追蹤微星、華碩與技嘉在${d.metadata?.region === "Taiwan" ? "台灣" : d.metadata?.region || ""}的招募訊號，鎖定 ${roles} 等職務類別。最近一次快照日期是 ${d.metadata?.snapshot_date || "—"}。`,
+        `The jobs analysis tracks hiring signals at MSI, ASUS, and GIGABYTE in ${d.metadata?.region || "the region"}, focusing on roles such as ${roles}. The latest snapshot is dated ${d.metadata?.snapshot_date || "unknown"}.`
       ),
       T(
         `目前已驗證的職缺範例共 ${openings.length} 筆：` +
@@ -550,14 +549,6 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
         `${cn(o.company_code)}${T("：", ": ")}${[pk(o, "job_title"), pk(o, "location")].filter(Boolean).join(T("，", ", "))}${T("。", ".")}`
       )
     );
-    if (diff.current_snapshot_date) {
-      lines.push(
-        T(
-          `和前一次快照 ${diff.previous_snapshot_date} 相比，新增 ${diff.new_count} 筆，持續開放 ${diff.still_open_count} 筆，已關閉 ${diff.closed_count} 筆。`,
-          `Compared with the previous snapshot on ${diff.previous_snapshot_date}, ${diff.new_count} are new, ${diff.still_open_count} are still open, and ${diff.closed_count} have closed.`
-        )
-      );
-    }
     lines.push(
       T(
         "職缺只包含公開資訊，頁面也提供各公司官方徵才網站與職務搜尋連結，方便進一步查詢。",
