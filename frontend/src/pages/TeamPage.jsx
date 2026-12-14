@@ -6,13 +6,6 @@ export const INSTRUCTOR = { zh: "駱世民", en: "Prof. Shihmin Lo" };
 
 export const TEAM = [
   {
-    zh: "徐美珠",
-    en: "Devina Valenti",
-    roleZh: "整合並完成 PRD、營運分析、產業分析與團隊成員頁；網頁功能（雙語、語音導覽、主題切換）。",
-    roleEn:
-      "Finalized and gathered the PRD, Company Operational, Industry Analysis and Team Member pages; web features (bilingual, audio guide, theme).",
-  },
-  {
     zh: "李則言",
     en: "Jay",
     roleZh: "專案儲存庫架構與設定、財務分析流程、年度財務比率計算與驗證、PESTEL 分析、財務資料與前端整合。",
@@ -32,6 +25,13 @@ export const TEAM = [
     roleZh: "GitHub Actions 自動化（排程更新資料）、月營收歷史追蹤、商業智慧圖表（微星、華碩、技嘉月營收比較）。",
     roleEn:
       "GitHub Actions automation (scheduled data updates), monthly revenue history tracking, Business Intelligence chart (monthly revenue comparison of MSI, ASUS and GIGABYTE).",
+  },
+  {
+    zh: "徐美珠",
+    en: "Devina Valenti",
+    roleZh: "完成小組 PRD、營運分析、產業分析與職缺分析、團隊成員頁；網頁功能（雙語、語音導覽、主題切換、頁尾）。",
+    roleEn:
+      "Finalized Group PRD, Company Operational, Industry Analysis and Jobs, Team Member web features (bilingual, audio guide, theme, footer).",
   },
   {
     zh: "柯喬安",
