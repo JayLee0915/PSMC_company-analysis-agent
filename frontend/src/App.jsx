@@ -816,16 +816,16 @@ function getProjectContent(T) {
   return {
     paragraphs: [
       T(
-        "Company Analysis Agent 是一套 AI 輔助的企業研究工具，專門分析一家台灣上市公司：微星科技（MSI，股票代號 2377）。微星與兩家競爭者，技嘉（2376）和華碩（2357），皆為固定設定，訪客不需要輸入或選擇公司。",
-        "The Company Analysis Agent is an AI-assisted research tool that analyzes one Taiwan-listed company: MSI (Micro-Star International, stock code 2377). MSI and its two competitors, GIGABYTE (2376) and ASUS (2357), are fixed, so visitors do not type or choose a company."
+        "Company Analysis Agent 是一套 AI 輔助的企業研究工具，專門分析一家台灣上市公司：微星科技（MSI，股票代號 2377），並與兩家競爭者技嘉（2376）和華碩（2357）比較。三家公司皆為固定設定，訪客不需要輸入或選擇公司。",
+        "The Company Analysis Agent is an AI-assisted research tool that analyzes one Taiwan-listed company: MSI (Micro-Star International, stock code 2377). MSI is compared with two competitors, GIGABYTE (2376) and ASUS (2357). All three companies are fixed, so visitors do not need to enter or choose a company."
       ),
       T(
-        "系統優先使用開放資料及其他合法取得的來源，並標示每筆資料的來源類型，進行三個層次的分析：總體環境、產業與競爭者、公司本身。結果整理成商業洞察與圖表，並列出微星與競爭者目前的新鮮人職缺。",
-        "It collects open data first, plus other legally accessible sources, each labeled by type. It then runs a three-level analysis (macro environment, industry and competitors, and the company itself) and turns the results into business insights, charts, and current entry-level job openings at MSI and its competitors."
+        "系統優先使用開放資料及其他合法取得的來源，並標示每筆資料的來源類型，進行三個層次的分析：總體環境、產業與競爭者、公司本身。結果整理成商業洞察、圖表，以及微星與競爭者目前的新鮮人職缺。",
+        "The tool collects open data first, plus other legally accessible sources, and labels each item by source type. It then runs a three-level analysis (macro environment, industry and competitors, and the company itself) and presents the results as business insights, charts, and current entry-level job openings at MSI and its competitors."
       ),
       T(
-        "本網頁託管於 GitHub 並依排程自動更新，你看到的是最近一次排程更新的資料，也能與先前版本比較。目的是節省人工研究時間，同時讓每個數字與論述都能追溯到來源。",
-        "The page is hosted on GitHub and updates on a schedule, so you see the data from the last scheduled run and can compare it with earlier versions. The goal is to save manual research time while keeping every number and claim traceable to a source."
+        "本網頁託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則由官方徵才網站與人力銀行人工整理，因為其職缺無法被自動讀取（遭封鎖或未公開提供），且人力銀行限制自動爬取；深入分析（總體環境、產業、營運、財務與商業洞察）由 AI 協助產生，不會自動更新。目的是節省人工研究時間，同時讓每個數字與論述都能追溯到來源。",
+        "The website is hosted on GitHub Pages. Monthly revenue, company news, and job openings are refreshed automatically every day at 9:00 a.m. (Taipei time). ASUS openings are fetched from its official campus recruitment page. MSI and GIGABYTE openings are curated manually from their official portals and job banks, because their listings are blocked or not exposed to automated access and the job banks restrict scraping. The in-depth analyses (PESTEL, industry, operations, financials, and insights) are generated with AI assistance and are not refreshed automatically. The goal is to save manual research time while keeping every number and claim traceable to a source."
       ),
     ],
     facts: [
@@ -843,7 +843,7 @@ function getProjectContent(T) {
       },
       {
         label: T("資料更新", "Updates"),
-        value: T("依排程自動更新", "Scheduled, automatic"),
+        value: T("每日 09:00 自動更新（台北時間）", "Daily at 9:00 a.m. (Taipei time)"),
       },
     ],
     covers: [
