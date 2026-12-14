@@ -18,8 +18,10 @@ const navigation = [
   { id: "insights", label: "商業洞察", icon: "✧" },
   { id: "jobs", label: "職缺分析", icon: "♙" },
   { id: "sources", label: "資料來源", icon: "▧" },
-  { id: "team", label: "團隊成員", icon: "☺" },
+  { id: "team", label: "團隊成員", en: "Team Member", icon: "☺" },
 ];
+
+const navLabel = (item) => tr(item.label, item.en);
 
 const companies = [
   { name: "微星科技 MSI", code: "2377", role: "目標公司" },
@@ -734,13 +736,13 @@ function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onN
   const playPage = () => {
     const built = narrations();
     const item = navigation.find((n) => n.id === activePage);
-    const label = item ? tr(item.label) : "";
+    const label = item ? navLabel(item) : "";
     const body = built[activePage] ? built[activePage]() : "";
     startQueue("page", [{ page: activePage, text: `${label}。 ${body}` }]);
   };
 
   const nowLabel = nowPage
-    ? tr(navigation.find((n) => n.id === nowPage)?.label || "")
+    ? navLabel(navigation.find((n) => n.id === nowPage) || { label: "" })
     : "";
 
   return (
@@ -1544,7 +1546,7 @@ function App() {
               aria-current={activePage === item.id ? "page" : undefined}
             >
               <span className="nav-icon">{item.icon}</span>
-              {tr(item.label)}
+              {navLabel(item)}
             </button>
           ))}
         </nav>
@@ -1572,7 +1574,7 @@ function App() {
           <div className="breadcrumb">
             <span>Company Analysis</span>
             <span>/</span>
-            <strong>{tr(currentPage.label)}</strong>
+            <strong>{navLabel(currentPage)}</strong>
           </div>
 
           <div className="topbar-actions">
@@ -1601,7 +1603,7 @@ function App() {
           <div className="page-heading">
             <div>
               <p className="eyebrow">COMPANY ANALYSIS PLATFORM</p>
-              <h2>{tr(currentPage.label)}</h2>
+              <h2>{navLabel(currentPage)}</h2>
               <p className="page-description">{tr("微星科技（MSI）企業分析與商業情報平台")}</p>
               <AudioGuide
                 activePage={activePage}
