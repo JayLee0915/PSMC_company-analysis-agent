@@ -821,12 +821,12 @@ function getProjectContent(T) {
         "The Company Analysis Agent is an AI research tool that analyzes MSI (Micro-Star International, stock code 2377) alongside two competitors: GIGABYTE (2376) and ASUS (2357). Because these three companies are fixed, visitors do not need to pick or type in a company name."
       ),
       T(
-        "系統會蒐集開放資料及其他合法取得的來源，標示每筆資料的來源類型，並從總體環境、產業與競爭者、公司本身三個層次進行分析，最後以圖表、商業洞察與新鮮人職缺呈現。",
-        "The tool gathers open data and other legally accessible sources, labels where each piece of information comes from, and breaks down the analysis across three levels: the macro environment, the industry and competitors, and MSI itself. Visitors can explore the results through charts, business insights, and entry-level job openings."
+        "系統會蒐集開放資料及其他合法取得的來源，標示每筆資料的來源類型，並從總體環境、產業與競爭者、公司本身三個層次進行分析，最後以圖表、即時與定期更新的商業洞察（Insights）以及新鮮人職缺呈現。",
+        "The tool gathers open data and other legally accessible sources, labels where each piece of information comes from, and breaks down the analysis across three levels: the macro environment, the industry and competitors, and MSI itself. Visitors can explore the results through charts, live and regularly refreshed business insights (Insights), and entry-level job openings."
       ),
       T(
-        "本網站託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則因官方頁面或人力銀行限制自動讀取，因此直接採用靜態資料。此外，AI 產生的產業分析與營運分析會於每週一上午 10:00（台北時間）或手動觸發時自動更新，結合最新營收、新聞與徵才資訊以及已驗證的證據資料；其餘項目（如 PESTEL、年度財報與靜態洞察）則維持既有資料。目標是節省研究時間，同時讓每個數字與論述都能追溯來源。",
-        "Hosted on GitHub Pages, the site updates monthly revenue, company news, and job openings automatically every day at 9:00 a.m. (Taipei time). ASUS job openings are pulled directly from its official campus recruitment page, while MSI and GIGABYTE listings are kept static because automated fetching is blocked or restricted on their portals and job boards. In addition, the AI-generated Industry Analysis and Company Operational Analysis refresh automatically every Monday at 10:00 a.m. (Taipei time)—or whenever triggered manually—blending recent revenue, news, and hiring updates with verified evidence, while other sections like PESTEL, annual financials, and static insights remain unchanged unless updated manually. The goal is to save research time while keeping every claim and number traceable to a source."
+        "本網站託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則因官方頁面或人力銀行限制自動讀取，因此直接採用靜態資料。此外，AI 產生的產業分析、營運分析與商業洞察（Insights）皆支援中英雙語並整合最新動態與即時／定期更新資料，讓每個數字與論述都能追溯來源。",
+        "Hosted on GitHub Pages, the site updates monthly revenue, company news, and job openings automatically every day at 9:00 a.m. (Taipei time). ASUS job openings are pulled directly from its official campus recruitment page, while MSI and GIGABYTE listings are kept static because automated fetching is blocked or restricted on their portals and job boards. In addition, the AI-generated Industry Analysis, Company Operational Analysis, and Business Insights (Insights) support both Chinese and English while incorporating live/regularly refreshed updates so every claim and number stays traceable to a source."
       ),
     ],
     facts: [
@@ -844,48 +844,41 @@ function getProjectContent(T) {
       },
       {
         label: T("資料更新", "Updates"),
-        value: T("每日 09:00 自動更新（台北時間）", "Daily at 9:00 a.m. (Taipei time)"),
+        value: T("每日 09:00 自動更新（台北時間）· Insights 即時／定期同步", "Daily at 9:00 a.m. (Taipei time) · Insights live/periodic sync"),
       },
     ],
     covers: [
       T("總體環境（PESTEL）", "Macro environment (PESTEL)"),
       T("產業與競爭者", "Industry and competitors"),
       T("公司營運與財務", "Company operations and finance"),
-      T("商業洞察與圖表", "Business insights and charts"),
+      T("即時／定期更新的商業洞察與圖表", "Live/regularly updated business insights and charts"),
       T("新鮮人職缺", "Entry-level job openings"),
     ],
     users: [
       {
         title: T("大專院校學生", "University and college students"),
         text: T(
-          "為課程報告或職涯規劃研究公司。",
-          "Researching companies for coursework or career planning."
+          "正在準備課程報告、個案研究或求職面試，需要快速掌握微星與同業的營運背景、財務表現與產業脈絡。",
+          "Students preparing coursework, case studies, or interviews who want a quick, structured view of MSI, its peers, and the broader hardware industry."
         ),
       },
       {
-        title: T("學術研究者", "Academic researchers"),
-        text: T("研究單一公司或產業。", "Studying a company or an industry."),
-      },
-      {
-        title: T("求職者與社會新鮮人", "Jobseekers and early-career users"),
+        title: T("求職者與新鮮人", "Job seekers and entry-level applicants"),
         text: T(
-          "對 PM、PjM、專案協調等職務有興趣，想比較潛在雇主。",
-          "Interested in PM, PjM, project coordination, or related roles, and comparing potential employers."
+          "想了解微星、華碩與技嘉的徵才方向與職缺線索，並搭配營運與策略背景做面試準備。",
+          "Applicants exploring hiring clues at MSI, ASUS, and GIGABYTE alongside operational and strategic context for interview prep."
         ),
       },
       {
-        title: T("商業與市場分析師", "Business and market analysts"),
-        text: T("進行公司或產業研究。", "Doing company or industry research."),
-      },
-      {
-        title: T("沒有商業或技術背景的一般使用者", "General users without a business or technical background"),
+        title: T("產業與投資研究者", "Industry and equity researchers"),
         text: T(
-          "報告會用白話解釋名詞，例如 ROE 代表什麼。",
-          "The report explains terms in plain language, for example what ROE means."
+          "需要整合財報指標、月營收走勢、PESTEL 與最新動態的清楚起點，方便追蹤後續驗證。",
+          "Researchers looking for a clear starting point that connects financial ratios, monthly revenue trends, PESTEL, and recent updates."
         ),
       },
     ],
   };
+}
 }
 
 function ProjectIntro() {
