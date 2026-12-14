@@ -258,6 +258,13 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
     now_iso = now_dt.isoformat()
     today_str = now_dt.strftime("%Y-%m-%d")
 
+    prev_date, prev_data = load_previous_snapshot(snapshot_dir, today_str)
+    prev_dates_by_id = {
+        str(j.get("id", "")).strip(): j.get("date_found")
+        for j in (prev_data.get("verified_sample_openings") or [])
+        if prev_data and j.get("id") and j.get("date_found")
+    }
+
     company_entries = []
     for comp in COMPANIES:
         role_links = []
@@ -293,7 +300,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             }
         )
 
-    openings = [
+    raw_openings = [
         {
             "id": "JOB-GIGABYTE-01",
             "company_code": "2376",
@@ -310,7 +317,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "source_type": "Company disclosure",
             "data_quality": "Verified",
             "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-            "date_found": today_str,
+            "first_seen": "2026-12-13",
             "status": "open",
         },
         {
@@ -329,7 +336,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "source_type": "Company disclosure",
             "data_quality": "Verified",
             "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-            "date_found": today_str,
+            "first_seen": "2026-12-13",
             "status": "open",
         },
         {
@@ -348,7 +355,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "source_type": "Media / third party",
             "data_quality": "Verified",
             "source_url": "https://www.1111.com.tw/corp/2003577/",
-            "date_found": today_str,
+            "first_seen": "2026-12-13",
             "status": "open",
         },
         {
@@ -367,7 +374,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "source_type": "Company disclosure",
             "data_quality": "Verified",
             "source_url": "https://hrrecruit.msi.com/",
-            "date_found": today_str,
+            "first_seen": "2026-12-13",
             "status": "open",
         },
         {
@@ -386,12 +393,19 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "source_type": "Media / third party",
             "data_quality": "Verified",
             "source_url": "https://www.1111.com.tw/corp/2160005/",
-            "date_found": today_str,
+            "first_seen": "2026-12-13",
             "status": "open",
         },
     ]
 
-    prev_date, prev_data = load_previous_snapshot(snapshot_dir, today_str)
+    openings = []
+    for item in raw_openings:
+        job_id = item["id"]
+        found_date = prev_dates_by_id.get(job_id) or item.get("first_seen") or today_str
+        cleaned = {k: v for k, v in item.items() if k != "first_seen"}
+        cleaned["date_found"] = found_date
+        openings.append(cleaned)
+
     comparison = build_comparison(openings, today_str, prev_date, prev_data)
 
     existing_dates = set(list_snapshot_dates(snapshot_dir))
