@@ -1,1008 +1,164 @@
 {
-  "generated_at": "2026-12-12T09:42:58.402363+00:00",
-  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-14T15:46:02.390549+00:00",
+  "model": "groq:openai/gpt-oss-120b",
   "period": "2021-2025",
   "companies": [
-    "MSI",
-    "ASUS",
-    "GIGABYTE"
-  ],
-  "comparison_data": [
-    {
-      "year": 2021,
-      "metrics": {
-        "revenue_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 5352.3873,
-            "GIGABYTE": 1219.0536,
-            "MSI": 2018.1015
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_profit_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 1103.0548,
-            "GIGABYTE": 295.9003,
-            "MSI": 382.4428
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "operating_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 493.256,
-            "GIGABYTE": 144.8651,
-            "MSI": 199.7464
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "net_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 466.054,
-            "GIGABYTE": 133.3515,
-            "MSI": 169.21
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 20.6086,
-            "GIGABYTE": 24.273,
-            "MSI": 18.9506
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "ASUS": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "operating_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 9.2156,
-            "GIGABYTE": 11.8834,
-            "MSI": 9.8977
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "net_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 8.7074,
-            "GIGABYTE": 10.9389,
-            "MSI": 8.3846
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "ASUS": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "roa_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 10.3491,
-            "GIGABYTE": 22.4862,
-            "MSI": 18.8161
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "roe_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 20.2158,
-            "GIGABYTE": 41.0842,
-            "MSI": 40.961
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "inventory_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 3.2115,
-            "GIGABYTE": 4.4151,
-            "MSI": 5.0003
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "receivables_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 6.6519,
-            "GIGABYTE": 13.034,
-            "MSI": 7.907
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "total_asset_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 1.1885,
-            "GIGABYTE": 2.0556,
-            "MSI": 2.2441
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        }
-      }
-    },
-    {
-      "year": 2022,
-      "metrics": {
-        "revenue_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 5371.9193,
-            "GIGABYTE": 1072.6364,
-            "MSI": 1804.1124
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_profit_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 741.4458,
-            "GIGABYTE": 166.1608,
-            "MSI": 257.2808
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "operating_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 129.8223,
-            "GIGABYTE": 58.4521,
-            "MSI": 106.9589
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "net_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 168.3147,
-            "GIGABYTE": 65.3485,
-            "MSI": 99.6252
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 13.8023,
-            "GIGABYTE": 15.4909,
-            "MSI": 14.2608
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "operating_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 2.4167,
-            "GIGABYTE": 5.4494,
-            "MSI": 5.9286
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "net_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 3.1332,
-            "GIGABYTE": 6.0923,
-            "MSI": 5.5221
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "roa_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 3.4515,
-            "GIGABYTE": 9.8453,
-            "MSI": 10.5808
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "roe_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 7.112,
-            "GIGABYTE": 17.7945,
-            "MSI": 20.8685
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "inventory_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 2.9895,
-            "GIGABYTE": 3.7483,
-            "MSI": 4.6013
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "receivables_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 6.2375,
-            "GIGABYTE": 8.5986,
-            "MSI": 7.5163
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "total_asset_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 1.1016,
-            "GIGABYTE": 1.616,
-            "MSI": 1.9161
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        }
-      }
-    },
-    {
-      "year": 2023,
-      "metrics": {
-        "revenue_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 4823.1443,
-            "GIGABYTE": 1367.7341,
-            "MSI": 1829.6569
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_profit_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 724.0474,
-            "GIGABYTE": 165.7544,
-            "MSI": 228.4565
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "operating_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 111.6403,
-            "GIGABYTE": 48.9517,
-            "MSI": 88.1003
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "net_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 178.8985,
-            "GIGABYTE": 47.8109,
-            "MSI": 75.329
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          }
-        },
-        "gross_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 15.0119,
-            "GIGABYTE": 12.1189,
-            "MSI": 12.4863
-          },
-          "ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          },
-          "scale_ranking": null
-        },
-        "operating_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 2.3147,
-            "GIGABYTE": 3.579,
-            "MSI": 4.8151
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "net_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 3.7092,
-            "GIGABYTE": 3.4956,
-            "MSI": 4.1171
-          },
-          "ranking": {
-            "MSI": 1,
-            "ASUS": 2,
-            "GIGABYTE": 3
-          },
-          "scale_ranking": null
-        },
-        "roa_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 3.7613,
-            "GIGABYTE": 6.5619,
-            "MSI": 8.4937
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "roe_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 7.364,
-            "GIGABYTE": 12.943,
-            "MSI": 15.283
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "inventory_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 3.0907,
-            "GIGABYTE": 4.6732,
-            "MSI": 5.1083
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "receivables_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 5.851,
-            "GIGABYTE": 9.075,
-            "MSI": 9.3617
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "total_asset_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 1.0141,
-            "GIGABYTE": 1.8772,
-            "MSI": 2.063
-          },
-          "ranking": {
-            "MSI": 1,
-            "GIGABYTE": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        }
-      }
-    },
-    {
-      "year": 2024,
-      "metrics": {
-        "revenue_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 5870.871,
-            "GIGABYTE": 2651.4878,
-            "MSI": 1978.7191
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "gross_profit_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 1034.741,
-            "GIGABYTE": 280.9249,
-            "MSI": 241.9519
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "operating_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 295.9537,
-            "GIGABYTE": 127.7655,
-            "MSI": 71.1744
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "net_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 342.389,
-            "GIGABYTE": 107.5515,
-            "MSI": 67.9277
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "gross_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 17.625,
-            "GIGABYTE": 10.595,
-            "MSI": 12.2277
-          },
-          "ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          },
-          "scale_ranking": null
-        },
-        "operating_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 5.0411,
-            "GIGABYTE": 4.8186,
-            "MSI": 3.597
-          },
-          "ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "net_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 5.832,
-            "GIGABYTE": 4.0563,
-            "MSI": 3.4329
-          },
-          "ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "roa_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 6.606,
-            "GIGABYTE": 11.12,
-            "MSI": 7.2594
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "roe_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 12.3122,
-            "GIGABYTE": 23.1257,
-            "MSI": 13.1829
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "inventory_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 3.512,
-            "GIGABYTE": 6.4528,
-            "MSI": 4.9443
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "receivables_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 6.4912,
-            "GIGABYTE": 11.9,
-            "MSI": 9.0722
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "total_asset_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 1.1327,
-            "GIGABYTE": 2.7414,
-            "MSI": 2.1146
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        }
-      }
-    },
-    {
-      "year": 2025,
-      "metrics": {
-        "revenue_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 7389.0479,
-            "GIGABYTE": 3369.3666,
-            "MSI": 2301.9643
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "gross_profit_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 1116.1435,
-            "GIGABYTE": 351.851,
-            "MSI": 252.1261
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "operating_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 396.5607,
-            "GIGABYTE": 167.724,
-            "MSI": 63.8815
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "net_income_100m_ntd": {
-          "unit": "億元",
-          "values": {
-            "ASUS": 482.1661,
-            "GIGABYTE": 132.8469,
-            "MSI": 57.4781
-          },
-          "ranking": {},
-          "scale_ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          }
-        },
-        "gross_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 15.1054,
-            "GIGABYTE": 10.4426,
-            "MSI": 10.9526
-          },
-          "ranking": {
-            "ASUS": 1,
-            "MSI": 2,
-            "GIGABYTE": 3
-          },
-          "scale_ranking": null
-        },
-        "operating_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 5.3669,
-            "GIGABYTE": 4.9779,
-            "MSI": 2.7751
-          },
-          "ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "net_margin_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 6.5254,
-            "GIGABYTE": 3.9428,
-            "MSI": 2.4969
-          },
-          "ranking": {
-            "ASUS": 1,
-            "GIGABYTE": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "roa_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 8.116,
-            "GIGABYTE": 9.9357,
-            "MSI": 5.2835
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "ASUS": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "roe_percent": {
-          "unit": "%",
-          "values": {
-            "ASUS": 16.2138,
-            "GIGABYTE": 22.8495,
-            "MSI": 10.696
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "ASUS": 2,
-            "MSI": 3
-          },
-          "scale_ranking": null
-        },
-        "inventory_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 3.5818,
-            "GIGABYTE": 5.6937,
-            "MSI": 4.8446
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "receivables_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 6.3412,
-            "GIGABYTE": 10.808,
-            "MSI": 9.1864
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        },
-        "total_asset_turnover": {
-          "unit": "次",
-          "values": {
-            "ASUS": 1.2438,
-            "GIGABYTE": 2.52,
-            "MSI": 2.116
-          },
-          "ranking": {
-            "GIGABYTE": 1,
-            "MSI": 2,
-            "ASUS": 3
-          },
-          "scale_ranking": null
-        }
-      }
-    }
+    "2377",
+    "2357",
+    "2376"
   ],
   "analysis": {
-    "msi": {
+    "msi_analysis": {
       "company": "MSI",
-      "period": "2021-2025",
-      "executive_summary": "MSI revenue rebounded after 2022 dip, but margins, ROA/ROE sharply fell, indicating profit pressure despite sales growth.",
-      "revenue_analysis": "Revenue fell 10.6% in 2022, then rose 1.4% (2023), 8.1% (2024), 16.3% (2025), ending 14% above 2021 level.",
-      "profitability_analysis": "Gross margin dropped from 18.95% to 10.95%; operating margin from 9.90% to 2.78%; net margin from 8.38% to 2.50%.",
-      "efficiency_analysis": "ROA fell 18.8%→5.28%, ROE 40.96%→10.70%; asset turnover stayed ~2.0; inventory turnover ↓ to 4.84, receivables ↑ to 9.2.",
-      "strengths": [
-        "Revenue growth 2023‑2025",
-        "High receivables turnover (~9×)",
-        "Stable total asset turnover (~2×)",
-        "Strong EPS in early years"
-      ],
-      "weaknesses": [
-        "Gross, operating, net margins halved",
-        "ROA and ROE steep decline",
-        "Inventory turnover decreasing",
-        "Profitability erosion despite sales rise"
+      "overall_trend": "營收在2021年為2018.1億新台幣，2022年下降至1804.1億後，2023至2025年持續回升，2025年達2301.9億，呈現先跌後升的總體趨勢。毛利、營業利益與淨利則自2021年最高點持續下降，2025年分別為2521.3億、638.8億、574.8億，呈現明顯的獲利衰退。",
+      "profitability": "毛利率由2021年的18.95%逐年下降至2025年的10.95%，營業利益率從9.90%跌至2.78%，淨利率從8.38%跌至2.50%，顯示成本與費用壓力持續加大。ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，公司資產報酬與股東權益報酬均大幅衰退。",
+      "efficiency": "存貨週轉率在2021年為5.00次，至2025年降至4.84次，略有下降，顯示存貨管理效率稍減。應收帳款週轉率則由7.91次提升至9.19次，表明收款速度改善。總資產週轉率從2.24次跌至1.92次後回升至2.12次，資產使用效率在2023年以後逐步恢復。",
+      "important_findings": [
+        "營收雖在2023-2025年回升，但獲利指標持續惡化，營運利潤與淨利已跌至歷史低點。",
+        "毛利率與營業利益率的持續壓縮可能來自原材料、製造或研發成本上升，或是產品組合變化。",
+        "ROE的大幅下降暗示公司可能減少財務槓桿或盈利能力下降，需關注資本結構變化。",
+        "應收帳款週轉率改善顯示公司在信用政策或收款流程上有成效，但存貨週轉率的微幅下降仍需留意庫存積壓風險。"
       ],
       "risks": [
-        "Margin compression risk",
-        "Potential cash‑flow pressure",
-        "Dependence on volume growth",
-        "Lower return on equity"
-      ],
-      "watchlist": [
-        "2025 net margin <3%",
-        "ROE below 15% after 2023",
-        "Inventory turnover <5",
-        "Operating margin under 3%"
+        "毛利率與營業利益率持續下滑，若成本無法進一步控制，未來獲利可能進一步侵蝕。",
+        "ROA、ROE大幅下降，若資本回報無法回升，可能影響投資者信心與股價表現。",
+        "存貨週轉率下降可能導致資金佔用增加，若市場需求波動，存貨跌價風險上升。"
       ],
       "limitations": [
-        "Only 5‑year financials",
-        "No cash‑flow or debt data",
-        "No segment or market context",
-        "EPS not adjusted for share changes"
+        "分析僅基於2021-2025年的財務摘要，未包含現金流、資本支出或負債結構等資訊。",
+        "未提供產業比較或宏觀經濟背景，無法判斷外部因素對績效的影響。",
+        "缺乏分部營收與成本資料，無法辨識哪一產品線或市場貢獻了營收與獲利變化。"
       ]
     },
-    "competitors": {
-      "period": "2021-2025",
+    "competitor_analysis": {
       "competitors": [
         {
           "company": "ASUS",
-          "executive_summary": "ASUS維持台灣PC市場領先規模，營收在2021-2025年由5352億成長至7390億，年均約6%。2022-2023年毛利與營業利益大幅下滑後，2024起快速回升，2025年毛利率回到15%，營業與淨利率分別達5.4%與6.5%。ROA與ROE亦由2022的低點回升至2025的8%與16%。",
-          "financial_analysis": "營收變化：2021 5352億、2022 5372億(+0.4%)、2023 4823億(-9.2%)、2024 5871億(+21.7%)、2025 7390億(+25.7%)。毛利與營業利益在2022-2023低谷後於2024-2025顯著回升，毛利率從2021的20.6%跌至2022的13.8%，2024回升至17.6%，2025略降至15.1%。營業利益率同樣從2021的9.2%降至2022的2.4%，2025回升至5.4%。淨利率從2021的8.7%降至2022的3.1%，2025回升至6.5%。資產報酬率與股東權益報酬率在2022-2023低點後持續改善，2025分別為8.1%與16.2%。營運效率方面，存貨週轉率從3.21提升至3.58次，應收帳款週轉率維持在6.3-6.6次，總資產週轉率從1.19提升至1.24次。",
+          "trend": "Revenue was flat from 2021 to 2022, fell in 2023, then surged 21% in 2024 and 26% in 2025. Gross, operating and net margins dropped sharply in 2022, recovered modestly in 2023‑2024 and stabilized around 15%–17% (gross) and 5%–6% (operating) by 2025. ROA fell from 10.35% to 3.45% in 2022, then rose steadily to 8.12% in 2025; ROE showed a similar pattern, declining to 7% in 2022‑2023 and climbing to 16.21% in 2025. Asset‑turnover ratios improved from 1.19× in 2021 to 1.24× in 2025, while inventory turnover rose from 3.21× to 3.58× and receivables turnover remained stable around 6×.",
           "strengths": [
-            "營收規模最大且持續成長",
-            "2024-2025毛利率與營業利益率顯著回升",
-            "ROA與ROE在後期提升至接近行業中上水平",
-            "存貨與應收帳款週轉率穩定，資產運用效率提升"
-          ],
-          "weaknesses": [
-            "2022-2023毛利率與營業利益率大幅下滑，顯示獲利波動性高",
-            "毛利率仍低於同業（約15%）",
-            "相較於技嘉，總資產週轉率較低（1.24次）",
-            "缺乏現金流與負債資訊限制全面評估"
+            "Strong revenue rebound in 2024‑2025, reaching 738.9 billion NTD in 2025",
+            "Improving profitability after 2022, with net margin rising to 6.53% in 2025",
+            "ROE recovery to 16.21% and ROA to 8.12% by 2025",
+            "Increasing total‑asset turnover indicating better asset utilization"
           ],
           "risks": [
-            "全球PC需求波動與供應鏈瓶頸",
-            "高端產品競爭加劇，可能壓縮毛利",
-            "匯率變動影響新台幣計價的營收與成本"
-          ]
-        },
-        {
-          "company": "GIGABYTE",
-          "executive_summary": "技嘉在2021-2025年營收從1219億增至3370億，年均約20%。毛利率從2021的24.3%下降至2025的10.4%，營業與淨利率亦呈下降趨勢，但資產報酬率與股東權益報酬率仍保持在兩位數，顯示資本運用效率高。",
-          "financial_analysis": "營收變化：2021 1219億、2022 1073億(-12.0%)、2023 1368億(+27.4%)、2024 2651億(+94.0%)、2025 3369億(+27.2%)。毛利從2021的24.3%跌至2025的10.4%，營業利益率從11.9%降至5.0%，淨利率從10.9%降至3.9%。ROA在2021高達22.5%後下降至2025的9.9%，ROE從2021的41%回落至2025的22.9%。營運效率方面，存貨週轉率持續提升至2024的6.45次，2025為5.69次；應收帳款週轉率維持在10-13次；總資產週轉率在2024達到2.74次，2025為2.52次，顯示資產使用效率高於華碩。",
-          "strengths": [
-            "資產週轉率高（2024 2.74次）顯示資本運用效率佳",
-            "ROE在2024-2025仍保持在22%以上",
-            "應收帳款週轉率高，資金回收快",
-            "營收成長快速，特別是2024年翻倍增長"
-          ],
-          "weaknesses": [
-            "毛利率與營業、淨利率持續下降，獲利能力弱化",
-            "2022-2023毛利與營業利益下降後未完全恢復",
-            "ROA自2021的22.5%下降至2025的9.9%",
-            "缺乏負債與現金流資訊限制風險評估"
-          ],
-          "risks": [
-            "營收快速擴張可能伴隨成本控制挑戰",
-            "毛利率下降可能來自產品組合變化或價格壓力",
-            "高資產週轉率若伴隨低利潤率，可能影響長期獲利持續性"
+            "Margin volatility: gross margin fell from 20.6% (2021) to 13.8% (2022) and only partially recovered",
+            "Dependence on inventory efficiency; inventory turnover improvement is modest",
+            "Profitability still lower than 2021 levels despite recent gains"
           ]
         }
-      ],
-      "limitations": [
-        "缺乏MSI的財務與營運資料，無法直接比較競爭優勢與市場佔有率",
-        "未提供各公司負債、現金流、資本支出等關鍵財務指標",
-        "未提供細分產品線或地域營收，限制對市場結構的深入分析"
       ]
     },
     "synthesis": {
-      "executive_summary": "MSI's revenue recovered after the 2022 dip, reaching 14% above the 2021 level by 2025. However, profitability deteriorated sharply: gross margin fell from 18.95% to 10.95%, operating margin from 9.90% to 2.78%, and net margin from 8.38% to 2.50%. Return on assets dropped from 18.8% to 5.28% and return on equity from 40.96% to 10.70%. Compared with ASUS and GIGABYTE, MSI's margins and ROA/ROE are materially lower, while its receivables turnover (~9×) remains higher than peers. The company relies on volume growth to sustain revenue, but margin compression and declining returns pose significant financial pressure.",
-      "peer_comparison": "【2025 年 Python 計算比較事實】\n營收規模（由大至小）：ASUS > GIGABYTE > MSI。\n毛利金額規模（由大至小）：ASUS > GIGABYTE > MSI。\n營業利益金額規模（由大至小）：ASUS > GIGABYTE > MSI。\n稅後淨利金額規模（由大至小）：ASUS > GIGABYTE > MSI。\n毛利率（由高至低）：ASUS > MSI > GIGABYTE；數值：MSI 10.9526%、ASUS 15.1054%、GIGABYTE 10.4426%。\n營業利益率（由高至低）：ASUS > GIGABYTE > MSI。\n淨利率（由高至低）：ASUS > GIGABYTE > MSI。\nROA（由高至低）：GIGABYTE > ASUS > MSI。\nROE（由高至低）：GIGABYTE > ASUS > MSI。\n存貨週轉率（數值由高至低）：GIGABYTE > MSI > ASUS。\n應收帳款週轉率（數值由高至低）：GIGABYTE > MSI > ASUS。\n總資產週轉率（數值由高至低）：GIGABYTE > MSI > ASUS。\n注意：週轉率排名僅表示數值高低，不可直接等同於經營表現一定較好；金額排名代表規模，不代表利潤率或效率。",
+      "executive_summary": "MSI在2021‑2025年呈現營收先跌後升的趨勢，2025年營收回升至2301.9億新台幣，但毛利率、營業利益率與淨利率持續下滑，獲利指標已跌至歷史低點。相較之下，ASUS在2024‑2025年營收大幅回彈至738.9億新台幣，毛利率與營業利益率在2025年穩定於約15%與5%之間，ROA與ROE亦恢復至較高水平。缺乏GIGABYTE的財務資料，使得無法完整比較三家公司。2026年11月營收較上月下降3.6%，全年迄今下降5.6%。同時，MSI推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
+      "peer_comparison": [
+        "MSI營收在2025年為2301.9億新台幣，較ASUS的738.9億新台幣規模大約3倍，但MSI的毛利率僅10.95%且持續下降；ASUS的毛利率在2025年約15%至17%之間，較MSI為佳。",
+        "MSI的營業利益率2025年為2.78%，遠低於ASUS 2025年約5%‑6%的營業利益率，顯示MSI的營運效率較弱。",
+        "MSI的ROE從2021年的40.96%跌至2025年的10.70%，ASUS則從2022年的低點回升至2025年的16.21%，ASUS的股東回報表現較佳。",
+        "在資產運用方面，MSI的總資產週轉率在2025年回升至2.12次，ASUS則從1.19次提升至1.24次，MSI的資產使用效率較高，但兩者的存貨週轉率皆呈下降或僅小幅提升，需留意庫存管理。",
+        "缺乏GIGABYTE的營收、利潤、效率與風險指標，無法完成完整的同業比較。"
+      ],
       "msi_strengths": [
-        "Revenue growth in 2023‑2025 after 2022 dip",
-        "High receivables turnover (~9×) indicating fast cash collection",
-        "Stable total asset turnover around 2.0×",
-        "Strong EPS in early years (2021‑2022)"
+        "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
+        "應收帳款週轉率由7.91次提升至9.19次，收款效率改善。",
+        "總資產週轉率在2023年後逐步回升至2.12次，資產使用效率有回彈跡象。"
       ],
       "msi_weaknesses": [
-        "Gross, operating and net margins halved over the period",
-        "ROA and ROE steep decline, now far below ASUS and GIGABYTE",
-        "Inventory turnover decreased to 4.84, lower than peers",
-        "Profitability erosion despite sales growth",
-        "Margins and returns substantially lower than competitors"
+        "毛利率從2021年的18.95%下降至2025年的10.95%，毛利率壓縮嚴重。",
+        "營業利益率與淨利率分別跌至2.78%與2.50%，獲利能力持續衰退。",
+        "ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，資本回報大幅下降。",
+        "存貨週轉率從5.00次微降至4.84次，顯示庫存管理效率略有減弱。"
       ],
       "risks": [
-        "Margin compression risk as gross margin fell to 10.95%",
-        "Potential cash‑flow pressure due to shrinking profitability",
-        "Dependence on volume growth to offset margin decline",
-        "Lower return on equity limiting ability to attract equity capital",
-        "Risk of inventory buildup given declining inventory turnover"
+        "毛利率與營業利益率持續下滑，若成本無法有效控制，未來獲利可能進一步侵蝕。",
+        "ROA、ROE大幅下降，若資本回報無法回升，可能削弱投資者信心與股價表現。",
+        "存貨週轉率下降可能導致資金佔用增加，市場需求波動時存貨跌價風險上升。"
       ],
       "watchlist": [
-        "2025 net margin <3%",
-        "ROE below 15% after 2023",
-        "Inventory turnover <5",
-        "Operating margin under 3%"
+        "毛利率與營業利益率的變化趨勢",
+        "ROA與ROE的恢復情形",
+        "存貨週轉率與庫存天數",
+        "應收帳款週轉率持續改善程度",
+        "資本支出與現金流量（若取得相關資料）"
       ],
       "limitations": [
-        "Only 5‑year financials are available for MSI, ASUS and GIGABYTE",
-        "No cash‑flow, debt or capital‑expenditure data for any company",
-        "No segment, product‑line or geographic breakdown",
-        "EPS not adjusted for share changes",
-        "Peer comparison rankings will be calculated separately"
+        "僅有MSI與ASUS的財務摘要，缺乏GIGABYTE的營收、獲利、效率與風險指標，無法完成完整的三方比較。",
+        "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
+        "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
+      ],
+      "executive_summary_zh": "MSI在2021‑2025年呈現營收先跌後升的趨勢，2025年營收回升至2301.9億新台幣，但毛利率、營業利益率與淨利率持續下滑，獲利指標已跌至歷史低點。相較之下，ASUS在2024‑2025年營收大幅回彈至738.9億新台幣，毛利率與營業利益率在2025年穩定於約15%與5%之間，ROA與ROE亦恢復至較高水平。缺乏GIGABYTE的財務資料，使得無法完整比較三家公司。2026年11月營收較上月下降3.6%，全年迄今下降5.6%。同時，MSI推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
+      "executive_summary_en": "MSI showed a revenue trend of decline followed by recovery from 2021 to 2025, with 2025 revenue rebounding to NT$230.19 billion, but gross margin, operating margin and net margin continued to fall, pushing profitability metrics to historic lows. In contrast, ASUS saw a strong revenue rebound in 2024‑2025 to NT$73.89 billion, with gross margin and operating margin stabilizing around 15% and 5% in 2025, and ROA and ROE returning to higher levels. Lack of GIGABYTE financial data prevents a complete three‑company comparison. In November 2026, MSI’s monthly revenue fell 3.6% month‑over‑month and 5.6% year‑to‑date, while the company announced a new Avengers‑themed graphics card and partnerships with Zhonghua Chuangzhi and Zhenhong International to advance Edge AI and AI creation applications.",
+      "peer_comparison_zh": [
+        "MSI營收在2025年為2301.9億新台幣，較ASUS的738.9億新台幣規模大約3倍，但MSI的毛利率僅10.95%且持續下降；ASUS的毛利率在2025年約15%至17%之間，較MSI為佳。",
+        "MSI的營業利益率2025年為2.78%，遠低於ASUS 2025年約5%‑6%的營業利益率，顯示MSI的營運效率較弱。",
+        "MSI的ROE從2021年的40.96%跌至2025年的10.70%，ASUS則從2022年的低點回升至2025年的16.21%，ASUS的股東回報表現較佳。",
+        "在資產運用方面，MSI的總資產週轉率在2025年回升至2.12次，ASUS則從1.19次提升至1.24次，MSI的資產使用效率較高，但兩者的存貨週轉率皆呈下降或僅小幅提升，需留意庫存管理。",
+        "缺乏GIGABYTE的營收、利潤、效率與風險指標，無法完成完整的同業比較。"
+      ],
+      "peer_comparison_en": [
+        "MSI’s 2025 revenue of NT$230.19 billion is about three times ASUS’s NT$73.89 billion, but MSI’s gross margin is only 10.95% and continues to decline; ASUS’s gross margin in 2025 is around 15%‑17%, which is better than MSI’s.",
+        "MSI’s operating margin in 2025 is 2.78%, far below ASUS’s roughly 5%‑6% operating margin in 2025, indicating weaker operational efficiency for MSI.",
+        "MSI’s ROE fell from 40.96% in 2021 to 10.70% in 2025, whereas ASUS recovered from a low point in 2022 to 16.21% in 2025, showing better shareholder return for ASUS.",
+        "In terms of asset utilization, MSI’s total asset turnover rose to 2.12 times in 2025, while ASUS improved from 1.19 to 1.24 times; MSI’s asset usage efficiency is higher, but both companies’ inventory turnover either declined or only slightly improved, warranting attention to inventory management.",
+        "The lack of GIGABYTE’s revenue, profit, efficiency and risk metrics prevents a complete peer comparison."
+      ],
+      "msi_strengths_zh": [
+        "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
+        "應收帳款週轉率由7.91次提升至9.19次，收款效率改善。",
+        "總資產週轉率在2023年後逐步回升至2.12次，資產使用效率有回彈跡象。"
+      ],
+      "msi_strengths_en": [
+        "Revenue rebounded from 2023 to 2025, reaching NT$230.19 billion in 2025, indicating recovery in market demand.",
+        "Accounts receivable turnover improved from 7.91 to 9.19 times, showing better collection efficiency.",
+        "Total asset turnover gradually rose after 2023 to 2.12 times, suggesting a rebound in asset utilization efficiency."
+      ],
+      "msi_weaknesses_zh": [
+        "毛利率從2021年的18.95%下降至2025年的10.95%，毛利率壓縮嚴重。",
+        "營業利益率與淨利率分別跌至2.78%與2.50%，獲利能力持續衰退。",
+        "ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，資本回報大幅下降。",
+        "存貨週轉率從5.00次微降至4.84次，顯示庫存管理效率略有減弱。"
+      ],
+      "msi_weaknesses_en": [
+        "Gross margin fell from 18.95% in 2021 to 10.95% in 2025, indicating severe margin compression.",
+        "Operating margin and net margin dropped to 2.78% and 2.50% respectively, reflecting continued profit decline.",
+        "ROA declined from 18.82% to 5.28% and ROE from 40.96% to 10.70%, showing a sharp drop in capital returns.",
+        "Inventory turnover slipped from 5.00 to 4.84 times, indicating slightly weaker inventory management efficiency."
+      ],
+      "risks_zh": [
+        "毛利率與營業利益率持續下滑，若成本無法有效控制，未來獲利可能進一步侵蝕。",
+        "ROA、ROE大幅下降，若資本回報無法回升，可能削弱投資者信心與股價表現。",
+        "存貨週轉率下降可能導致資金佔用增加，市場需求波動時存貨跌價風險上升。"
+      ],
+      "risks_en": [
+        "Continued decline in gross margin and operating margin could further erode profitability if costs are not effectively controlled.",
+        "Sharp drops in ROA and ROE may weaken investor confidence and stock performance if capital returns do not recover.",
+        "Falling inventory turnover could increase capital tied up in stock and raise the risk of inventory write‑downs during demand fluctuations."
+      ],
+      "watchlist_zh": [
+        "毛利率與營業利益率的變化趨勢",
+        "ROA與ROE的恢復情形",
+        "存貨週轉率與庫存天數",
+        "應收帳款週轉率持續改善程度",
+        "資本支出與現金流量（若取得相關資料）"
+      ],
+      "watchlist_en": [
+        "Trend of gross margin and operating margin changes",
+        "Recovery of ROA and ROE",
+        "Inventory turnover and days inventory outstanding",
+        "Continued improvement of accounts receivable turnover",
+        "Capital expenditures and cash flow (if data becomes available)"
+      ],
+      "limitations_zh": [
+        "僅有MSI與ASUS的財務摘要，缺乏GIGABYTE的營收、獲利、效率與風險指標，無法完成完整的三方比較。",
+        "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
+        "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
+      ],
+      "limitations_en": [
+        "Only MSI and ASUS financial summaries are available; lack of GIGABYTE revenue, profit, efficiency and risk indicators prevents a full three‑company comparison.",
+        "Analysis does not include cash flow, capital expenditures, debt structure or liquidity metrics, potentially overlooking aspects of financial soundness.",
+        "Absence of industry, macro‑economic and market segment data limits assessment of external factors on company performance."
       ]
     }
-  }
+  },
+  "live_synced_at": "2026-12-14T15:46:02.390549+00:00"
 }
