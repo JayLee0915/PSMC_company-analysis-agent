@@ -1,7 +1,9 @@
 name: Run AI analysis
 
-# Manual only. Actions tab -> "Run AI analysis" -> Run workflow.
+# Otomatis jalan setiap Senin pukul 10:00 waktu Taipei (02:00 UTC) + bisa manual via tab Actions.
 on:
+  schedule:
+    - cron: "0 2 * * 1"
   workflow_dispatch:
     inputs:
       target:
@@ -26,6 +28,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       # gemini-2.5-flash is no longer offered to new API keys (returns 404), so use a current model.
       GEMINI_MODEL: gemini-3.8-flash
+      TARGET: ${{ github.event.inputs.target || 'both' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,23 +43,23 @@ jobs:
           cp frontend/public/data/company_operational.json /tmp/old/company_operational.json
 
       - name: Industry analysis (AI)
-        if: ${{ inputs.target == 'both' || inputs.target == 'industry' }}
+        if: ${{ env.TARGET == 'both' || env.TARGET == 'industry' }}
         run: python backend/analyzers/industry_analyzer.py
 
       - name: Wait one minute (free-tier rate limit)
-        if: ${{ inputs.target == 'both' }}
+        if: ${{ env.TARGET == 'both' }}
         run: sleep 70
 
       - name: Operational analysis (AI)
-        if: ${{ inputs.target == 'both' || inputs.target == 'operational' }}
+        if: ${{ env.TARGET == 'both' || env.TARGET == 'operational' }}
         run: python backend/analyzers/operational_analyzer.py
 
       - name: Check the new files before saving
         run: |
-          if [ "${{ inputs.target }}" = "both" ] || [ "${{ inputs.target }}" = "industry" ]; then
+          if [ "$TARGET" = "both" ] || [ "$TARGET" = "industry" ]; then
             python backend/automation/validate_analysis.py /tmp/old/industry_analysis.json frontend/public/data/industry_analysis.json
           fi
-          if [ "${{ inputs.target }}" = "both" ] || [ "${{ inputs.target }}" = "operational" ]; then
+          if [ "$TARGET" = "both" ] || [ "$TARGET" = "operational" ]; then
             python backend/automation/validate_analysis.py /tmp/old/company_operational.json frontend/public/data/company_operational.json
           fi
 
@@ -65,4 +68,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/processed frontend/public/data
-          git diff --cached --quiet || (git commit -m "chore: rewrite analysis with AI (${{ inputs.target }})" && git push)
+          git diff --cached --quiet || (git commit -m "chore: rewrite analysis with AI ($TARGET)" && git push)
