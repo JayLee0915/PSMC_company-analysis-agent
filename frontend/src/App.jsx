@@ -104,6 +104,21 @@ function formatPercent(value) {
 
 /* ---------- Audio Guide ---------- */
 
+const DOC_FILES = {
+  pestel: "pestel_analysis.json",
+  industry: "industry_analysis.json",
+  operation: "company_operational.json",
+  insights: "financial_insights.json",
+  jobs: "job_openings.json",
+  news: "company_news.json",
+};
+
+const SHORT_NAMES = {
+  "2377": { zh: "微星", en: "MSI" },
+  "2357": { zh: "華碩", en: "ASUS" },
+  "2376": { zh: "技嘉", en: "GIGABYTE" },
+};
+
 function pickVoice(lang, voices) {
   if (!voices || !voices.length) return null;
 
@@ -136,72 +151,423 @@ function pickVoice(lang, voices) {
   return voices.find((v) => /^zh/i.test(v.lang)) || voices[0];
 }
 
-function getPageNarration(activePage, lang, msi, dataPeriod) {
-  const revBillion =
-    msi && msi.monthly_revenue != null
-      ? (Number(msi.monthly_revenue) / 100000).toFixed(2)
-      : null;
-  const mom =
-    msi && msi.month_growth_percent != null
-      ? `${Number(msi.month_growth_percent).toFixed(2)}%`
-      : null;
-  const yoy =
-    msi && msi.year_growth_percent != null
-      ? `${Number(msi.year_growth_percent).toFixed(2)}%`
-      : null;
-
-  if (lang === "en") {
-    switch (activePage) {
-      case "overview":
-        return revBillion
-          ? `Summary for MSI, stock code 2377, compared with ASUS and Gigabyte. For ${dataPeriod}, MSI monthly revenue is ${revBillion} billion NT dollars, month-over-month change is ${mom}, and year-over-year change is ${yoy}.`
-          : "Summary for MSI, stock code 2377, compared with ASUS and Gigabyte across monthly revenue and data readiness.";
-      case "pestel":
-        return "PESTEL analysis covering Political, Economic, Social, Technological, Environmental, and Legal factors affecting MSI, including opportunities, threats, strategic responses, and data gaps.";
-      case "industry":
-        return "Industry and competitors analysis comparing MSI against Gigabyte and ASUS across hardware segments, revenue trends, and market positioning.";
-      case "operation":
-        return "Company operational analysis reviewing MSI's business model, operations, sustainability practices, and operational indicators.";
-      case "financial":
-        return "Company financial analysis reviewing annual performance from 2021 to 2025, profitability margins, ROA, ROE, turnover ratios, and peer comparisons.";
-      case "insights":
-        return "Business insights synthesizing cross-sectional findings, strategic opportunities, risks, and analytical limitations for MSI.";
-      case "jobs":
-        return "Jobs analysis examining hiring trends, role demand, and talent signals related to MSI.";
-      case "sources":
-        return "Sources page listing official filings, regulatory documents, market datasets, and data provenance.";
-      default:
-        return "Audio guide for the MSI company analysis dashboard.";
-    }
-  }
-
-  switch (activePage) {
-    case "overview":
-      return revBillion
-        ? `微星科技（代號 2377）總覽，與華碩及技嘉進行比較。${dataPeriod} 最新月營收為 ${revBillion} 億元，月增率 ${mom}，年增率 ${yoy}。`
-        : "微星科技（代號 2377）總覽，比較微星、華碩與技嘉的營收表現與資料狀態。";
-    case "pestel":
-      return "總體環境 PESTEL 分析，涵蓋政治、經濟、社會、科技、環境與法律六大面向的機會、威脅、因應策略與資料缺口。";
-    case "industry":
-      return "產業與競爭者分析，比較微星、技嘉與華碩在硬體業務、營收表現與競爭定位上的差異。";
-    case "operation":
-      return "營運分析，檢視微星的營運模式、永續作為與相關營運指標。";
-    case "financial":
-      return "財務分析，檢視 2021 至 2025 年年度財務表現、獲利率、ROA、ROE、週轉率與同業比較。";
-    case "insights":
-      return "商業洞察，彙整各項分析的關鍵發現、潛在風險與資料限制。";
-    case "jobs":
-      return "職缺分析，檢視人才招募趨勢與相關職位需求訊號。";
-    case "sources":
-      return "資料來源頁面，列出官方財報、法規公告、統計資料與資料出處。";
-    default:
-      return "微星企業分析平台語音導覽。";
-  }
+/* Split text into sentences (keeps decimals such as 2301.9 intact). */
+function splitSentences(text) {
+  return String(text || "")
+    .replace(/\b(U\.S|e\.g|i\.e|vs|Inc|Co|Ltd|No|St)\./g, "$1\u0001")
+    .replace(/([。！？；])/g, "$1\n")
+    .replace(/([.!?])\s+/g, "$1\n")
+    .split("\n")
+    .map((s) => s.replace(/\u0001/g, ".").trim())
+    .filter(Boolean);
 }
 
-function AudioGuide({ activePage, lang, msi, dataPeriod }) {
-  const [speaking, setSpeaking] = useState(false);
+/* Make source labels sound natural when read aloud. */
+function speakable(text, L) {
+  let s = String(text || "");
+  s = s.replace(/(事實|推論)（(Fact|Interpretation)）：?/g, (m, zh) => (zh === "推論" ? "推論：" : ""));
+  s = s.replace(/\bFact:\s*/g, "").replace(/\bInterpretation:\s*/g, "Interpretation: ");
+  s = s.replace(/\bUnavailable\b/g, L ? "unavailable" : "無資料");
+  return s;
+}
+
+/* Pack sentences into chunks, because browsers cut off long utterances. */
+function chunkText(text, maxLen) {
+  const chunks = [];
+  let current = "";
+  const pieces = splitSentences(text).flatMap((sentence) =>
+    sentence.length > maxLen
+      ? sentence
+          .replace(/([,;，；、])\s*/g, "$1\n")
+          .split("\n")
+          .map((x) => x.trim())
+          .filter(Boolean)
+      : [sentence]
+  );
+  for (const sentence of pieces) {
+    if (current && (current + " " + sentence).length > maxLen) {
+      chunks.push(current);
+      current = sentence;
+    } else {
+      current = current ? `${current} ${sentence}` : sentence;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+/* Shorten a long paragraph at a sentence boundary. */
+function brief(text, max = 360) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  let out = "";
+  for (const sentence of splitSentences(clean)) {
+    if (out && (out + " " + sentence).length > max) break;
+    out = out ? `${out} ${sentence}` : sentence;
+  }
+  return out || clean.slice(0, max);
+}
+
+function buildNarrations({ L, docs, annual, revenue, period }) {
+  const T = (zh, en) => (L ? en : zh);
+  const pk = (obj, base) =>
+    obj ? (L ? obj[`${base}_en`] ?? obj[`${base}_zh`] : obj[`${base}_zh`] ?? obj[`${base}_en`]) : undefined;
+  const cn = (code) => SHORT_NAMES[code]?.[L ? "en" : "zh"] || code;
+  const ensureEnd = (s) => (/[。.!?！？]$/.test(s) ? s : s + T("。", "."));
+  const joinList = (items) =>
+    (items || []).filter(Boolean).map((s) => ensureEnd(String(s).trim())).join(" ");
+
+  // Money: values are in NT$ thousands.
+  const money = (v) =>
+    v === null || v === undefined
+      ? T("無資料", "not available")
+      : T(`${(v / 100000).toFixed(1)} 億元`, `${(v / 1000000).toFixed(1)} billion NT dollars`);
+  const chg = (v, zhWord) =>
+    v === null || v === undefined
+      ? T("無資料", "n/a")
+      : T(
+          `${zhWord}${Number(v) < 0 ? "減" : "增"} ${Math.abs(Number(v)).toFixed(2)}%`,
+          `${Number(v) < 0 ? "down" : "up"} ${Math.abs(Number(v)).toFixed(2)}%`
+        );
+  const pct = (v) => (v === null || v === undefined ? T("無資料", "n/a") : `${Number(v).toFixed(2)}%`);
+  const num = (v) => (v === null || v === undefined ? T("無資料", "n/a") : Number(v).toFixed(2));
+  const val = (code, year, section, key) =>
+    getValue(
+      annual.find((r) => r.company_code === code && Number(r.year) === year),
+      section,
+      key
+    );
+  const hasAnnual = annual.length > 0;
+
+  /* ----- shared calculated facts about the annual data ----- */
+  const financialFacts = () => {
+    if (!hasAnnual) return "";
+    const parts = [];
+    const r21 = val("2377", 2021, "performance", "revenue");
+    const r25 = val("2377", 2025, "performance", "revenue");
+    const yearsRev = years
+      .map((y) => ({ y, v: val("2377", y, "performance", "revenue") }))
+      .filter((x) => x.v !== null);
+    const low = yearsRev.reduce((a, b) => (b.v < a.v ? b : a), yearsRev[0] || { v: Infinity });
+    parts.push(
+      T(
+        `微星 2021 年營收為 ${money(r21)}，2025 年為 ${money(r25)}。${yearsRev.length ? `期間營收低點出現在 ${low.y} 年，為 ${money(low.v)}。` : ""}`,
+        `MSI revenue was ${money(r21)} in 2021 and ${money(r25)} in 2025.${yearsRev.length ? ` The low point was ${low.y}, at ${money(low.v)}.` : ""}`
+      )
+    );
+    parts.push(
+      T(
+        `毛利率從 ${pct(val("2377", 2021, "performance", "gross_margin_percent"))} 變為 ${pct(val("2377", 2025, "performance", "gross_margin_percent"))}；營業利益率從 ${pct(val("2377", 2021, "performance", "operating_margin_percent"))} 變為 ${pct(val("2377", 2025, "performance", "operating_margin_percent"))}；淨利率從 ${pct(val("2377", 2021, "performance", "net_margin_percent"))} 變為 ${pct(val("2377", 2025, "performance", "net_margin_percent"))}。`,
+        `Gross margin moved from ${pct(val("2377", 2021, "performance", "gross_margin_percent"))} to ${pct(val("2377", 2025, "performance", "gross_margin_percent"))}, operating margin from ${pct(val("2377", 2021, "performance", "operating_margin_percent"))} to ${pct(val("2377", 2025, "performance", "operating_margin_percent"))}, and net margin from ${pct(val("2377", 2021, "performance", "net_margin_percent"))} to ${pct(val("2377", 2025, "performance", "net_margin_percent"))}.`
+      )
+    );
+    parts.push(
+      T(
+        `2025 年微星基本每股盈餘為 ${num(val("2377", 2025, "performance", "basic_eps"))} 元，資產報酬率 ROA 從 ${pct(val("2377", 2021, "ratios", "roa_percent"))} 變為 ${pct(val("2377", 2025, "ratios", "roa_percent"))}，股東權益報酬率 ROE 從 ${pct(val("2377", 2021, "ratios", "roe_percent"))} 變為 ${pct(val("2377", 2025, "ratios", "roe_percent"))}。`,
+        `MSI basic EPS in 2025 was ${num(val("2377", 2025, "performance", "basic_eps"))} NT dollars. Return on assets moved from ${pct(val("2377", 2021, "ratios", "roa_percent"))} to ${pct(val("2377", 2025, "ratios", "roa_percent"))}, and return on equity from ${pct(val("2377", 2021, "ratios", "roe_percent"))} to ${pct(val("2377", 2025, "ratios", "roe_percent"))}.`
+      )
+    );
+    return parts.join(" ");
+  };
+
+  const narrate = {};
+
+  /* ----- Overview ----- */
+  narrate.overview = () => {
+    const rec = (code) => revenue.find((r) => r.company_code === code);
+    const msi = rec("2377");
+    const lines = [
+      T(
+        "這是微星科技，股票代號 2377 的企業分析與商業情報平台，並與同業華碩及技嘉進行比較。",
+        "This is a company analysis and business intelligence platform for MSI, stock code 2377, compared with its peers ASUS and GIGABYTE."
+      ),
+      T(`目前顯示的月營收資料年月為 ${period}。`, `The monthly revenue data shown is for ${period}.`),
+    ];
+    if (msi) {
+      lines.push(
+        T(
+          `微星最新月營收為 ${money(msi.monthly_revenue)}，較上月${chg(msi.month_growth_percent, "")}，較去年同月${chg(msi.year_growth_percent, "")}，今年累計營收 ${money(msi.year_to_date_revenue)}。`,
+          `MSI's latest monthly revenue is ${money(msi.monthly_revenue)}, ${chg(msi.month_growth_percent)} from the previous month and ${chg(msi.year_growth_percent)} from a year earlier, with year-to-date revenue of ${money(msi.year_to_date_revenue)}.`
+        )
+      );
+    }
+    const peers = ["2357", "2376"].map(rec).filter(Boolean);
+    peers.forEach((p) =>
+      lines.push(
+        T(
+          `${cn(p.company_code)}最新月營收為 ${money(p.monthly_revenue)}，較去年同月${chg(p.year_growth_percent, "")}。`,
+          `${cn(p.company_code)} reported ${money(p.monthly_revenue)}, ${chg(p.year_growth_percent)} from a year earlier.`
+        )
+      )
+    );
+    const all = ["2377", "2357", "2376"].map(rec).filter(Boolean);
+    if (all.length > 1) {
+      const top = all.reduce((a, b) => (b.monthly_revenue > a.monthly_revenue ? b : a));
+      lines.push(
+        T(
+          `三家公司中，最新月營收最高的是${cn(top.company_code)}。`,
+          `Among the three companies, ${cn(top.company_code)} had the highest monthly revenue.`
+        )
+      );
+    }
+    lines.push(
+      T(
+        "營收趨勢圖可以看到三家公司的月營收走勢。這個網站依序涵蓋：總體環境分析、產業與競爭者、營運分析、財務分析、商業洞察、職缺分析與資料來源。",
+        "The revenue trend chart shows the monthly revenue path of all three companies. This site covers, in order: PESTEL, industry and competitors, operations, financials, business insights, jobs, and data sources."
+      )
+    );
+    return lines.join(" ");
+  };
+
+  /* ----- PESTEL ----- */
+  narrate.pestel = () => {
+    const d = docs.pestel;
+    if (!d) return T("總體環境分析資料尚未載入。", "The PESTEL data has not loaded yet.");
+    const lines = [
+      T(
+        `總體環境分析採用 PESTEL 架構，從政治、經濟、社會、科技、環境與法律六個面向，評估外部環境對微星的影響。${d.metadata?.input_evidence_count ? `本分析共使用 ${d.metadata.input_evidence_count} 筆輸入證據，` : ""}AI 只依據證據解釋，不自行補造事實。`,
+        `The PESTEL analysis looks at six outside forces on MSI: political, economic, social, technological, environmental, and legal.${d.metadata?.input_evidence_count ? ` It uses ${d.metadata.input_evidence_count} pieces of input evidence,` : ""} and the AI only interprets the evidence rather than inventing facts.`
+      ),
+    ];
+    const tally = { Opportunity: 0, Threat: 0, Unclear: 0 };
+    const perFactor = [];
+    (d.factors || []).forEach((f) => {
+      const own = { Opportunity: 0, Threat: 0 };
+      (f.items || []).forEach((i) => {
+        if (tally[i.impact] !== undefined) tally[i.impact] += 1;
+        if (own[i.impact] !== undefined) own[i.impact] += 1;
+      });
+      perFactor.push({ name: T(f.factor_zh, f.factor), ...own });
+      const summary = L ? f.executive_summary_en : f.executive_summary;
+      lines.push(
+        T(`${f.factor_zh}面向。`, `${f.factor} factor.`) +
+          " " +
+          brief(summary || f.executive_summary || f.executive_summary_en, 430)
+      );
+    });
+    const topThreat = perFactor.reduce((x, y) => (y.Threat > x.Threat ? y : x), perFactor[0] || { Threat: 0, name: "" });
+    const topOpp = perFactor.reduce((x, y) => (y.Opportunity > x.Opportunity ? y : x), perFactor[0] || { Opportunity: 0, name: "" });
+    lines.push(
+      T(
+        `整體來看，共有 ${tally.Opportunity} 項機會、${tally.Threat} 項威脅，另有 ${tally.Unclear} 項影響方向不明確。${topThreat.Threat ? `威脅最集中在${topThreat.name}面向，共 ${topThreat.Threat} 項；` : ""}${topOpp.Opportunity ? `機會最多的是${topOpp.name}面向，共 ${topOpp.Opportunity} 項。` : ""}`,
+        `Overall, there are ${tally.Opportunity} opportunities, ${tally.Threat} threats, and ${tally.Unclear} items with an unclear direction. ${topThreat.Threat ? `Threats are most concentrated in the ${topThreat.name} factor, with ${topThreat.Threat}. ` : ""}${topOpp.Opportunity ? `Opportunities are most numerous in the ${topOpp.name} factor, with ${topOpp.Opportunity}.` : ""}`
+      )
+    );
+    return lines.join(" ");
+  };
+
+  /* ----- Industry ----- */
+  narrate.industry = () => {
+    const a = docs.industry?.analysis;
+    if (!a) return T("產業分析資料尚未載入。", "The industry data has not loaded yet.");
+    const lines = [brief(pk(a, "executive_summary"), 520)];
+    const def = pk(a.industry_definition, "summary");
+    if (def) lines.push(T("產業定義：", "Industry definition: ") + brief(def, 260));
+    (a.market_size_and_growth?.metrics || []).forEach((m) =>
+      lines.push(`${pk(m, "metric_name")}${T("：", ": ")}${pk(m, "value")}${T("。", ".")}`)
+    );
+    const trends = a.key_industry_trends || [];
+    if (trends.length) {
+      const dir = { opportunity: T("機會", "an opportunity"), threat: T("威脅", "a threat"), mixed: T("利弊參半", "mixed") };
+      lines.push(T(`三項主要產業趨勢：`, `Key industry trends:`));
+      trends.forEach((t) =>
+        lines.push(
+          T(
+            `${pk(t, "trend_title")}，對微星而言屬於${dir[t.impact_direction] || t.impact_direction}。${brief(pk(t, "interpretation_for_msi"), 220)}`,
+            `${pk(t, "trend_title")}, which is ${dir[t.impact_direction] || t.impact_direction} for MSI. ${brief(pk(t, "interpretation_for_msi"), 220)}`
+          )
+        )
+      );
+    }
+    const forces = a.porters_five_forces?.forces || [];
+    if (forces.length) {
+      lines.push(
+        T("波特五力分析：", "Porter's five forces: ") +
+          forces.map((f) => `${pk(f, "force")} ${T("強度", "is")} ${L ? f.intensity : f.intensity_zh || f.intensity}`).join(T("；", "; ")) +
+          T("。", ".")
+      );
+      lines.push(brief(pk(a.porters_five_forces, "plain_language_summary"), 380));
+    }
+    if (hasAnnual) {
+      lines.push(
+        T(
+          `從 2025 年營收規模來看，微星為 ${money(val("2377", 2025, "performance", "revenue"))}，華碩為 ${money(val("2357", 2025, "performance", "revenue"))}，技嘉為 ${money(val("2376", 2025, "performance", "revenue"))}。`,
+          `By 2025 revenue, MSI had ${money(val("2377", 2025, "performance", "revenue"))}, ASUS ${money(val("2357", 2025, "performance", "revenue"))}, and GIGABYTE ${money(val("2376", 2025, "performance", "revenue"))}.`
+        )
+      );
+    }
+    return lines.join(" ");
+  };
+
+  /* ----- Operations ----- */
+  narrate.operation = () => {
+    const a = docs.operation?.analysis;
+    if (!a) return T("營運分析資料尚未載入。", "The operations data has not loaded yet.");
+    const lines = [brief(pk(a, "executive_summary"), 520)];
+    [
+      ["history_and_overview", "公司沿革與概況", "History and overview"],
+      ["products_and_services", "產品與服務", "Products and services"],
+      ["segment_and_geographic_breakdown", "業務與地區分布", "Segment and geographic breakdown"],
+      ["major_customers", "主要客戶", "Major customers"],
+      ["assets_rd_and_resources", "資產、研發與資源", "Assets, R and D, and resources"],
+      ["recent_developments_and_strategy", "近期發展與策略", "Recent developments and strategy"],
+    ].forEach(([key, zh, en]) => {
+      const text = pk(a[key], "summary");
+      if (text) lines.push(`${T(zh, en)}${T("：", ": ")}${brief(text, 320)}`);
+    });
+    return lines.join(" ");
+  };
+
+  /* ----- Financial ----- */
+  narrate.financial = () => {
+    if (!hasAnnual) return T("年度財務資料尚未載入。", "The annual financial data has not loaded yet.");
+    const lines = [
+      T(
+        "財務分析涵蓋 2021 到 2025 年，比較微星、華碩與技嘉的獲利與經營效率。這些指標由財報原始數據計算而來，不是 AI 預測值。",
+        "The financial analysis covers 2021 to 2025 and compares MSI, ASUS, and GIGABYTE on profitability and efficiency. The figures are calculated from the original financial statements, not predicted by AI."
+      ),
+      financialFacts(),
+    ];
+    const peerLine = (code) =>
+      T(
+        `${cn(code)} 2025 年營收 ${money(val(code, 2025, "performance", "revenue"))}，毛利率 ${pct(val(code, 2025, "performance", "gross_margin_percent"))}，淨利率 ${pct(val(code, 2025, "performance", "net_margin_percent"))}，ROE ${pct(val(code, 2025, "ratios", "roe_percent"))}。`,
+        `${cn(code)} in 2025: revenue ${money(val(code, 2025, "performance", "revenue"))}, gross margin ${pct(val(code, 2025, "performance", "gross_margin_percent"))}, net margin ${pct(val(code, 2025, "performance", "net_margin_percent"))}, and ROE ${pct(val(code, 2025, "ratios", "roe_percent"))}.`
+      );
+    lines.push(T("同業比較。", "Peer comparison."), peerLine("2357"), peerLine("2376"));
+    lines.push(
+      T(
+        `在營運效率方面，微星 2025 年存貨週轉率為 ${num(val("2377", 2025, "ratios", "inventory_turnover"))} 次，應收帳款週轉率 ${num(val("2377", 2025, "ratios", "receivables_turnover"))} 次，總資產週轉率 ${num(val("2377", 2025, "ratios", "total_asset_turnover"))} 次。`,
+        `On efficiency, MSI's 2025 inventory turnover was ${num(val("2377", 2025, "ratios", "inventory_turnover"))} times, receivables turnover ${num(val("2377", 2025, "ratios", "receivables_turnover"))} times, and total asset turnover ${num(val("2377", 2025, "ratios", "total_asset_turnover"))} times.`
+      ),
+      T(
+        "年度損益採用四季單季損益加總；ROA、ROE 與各項週轉率則使用年初與年末餘額的平均值計算。你可以用頁面下方的年度選單，切換查看不同年度的比較表。",
+        "Annual income is the sum of four quarters. ROA, ROE, and the turnover ratios use the average of opening and closing balances. You can use the year selector near the bottom to compare other years."
+      )
+    );
+    return lines.join(" ");
+  };
+
+  /* ----- Insights ----- */
+  narrate.insights = () => {
+    const s = docs.insights?.analysis?.synthesis;
+    const pestel = docs.pestel?.factors || [];
+    const opp = pestel.reduce((n, f) => n + (f.overall_assessment?.opportunities?.length || 0), 0);
+    const thr = pestel.reduce((n, f) => n + (f.overall_assessment?.threats?.length || 0), 0);
+    const news = docs.news?.items || [];
+    const lines = [
+      T(
+        "商業洞察整合財務數據、PESTEL 與新聞，歸納微星的優勢、劣勢、機會、威脅與風險。",
+        "Business insights combine the financial data, the PESTEL analysis, and company news into strengths, weaknesses, opportunities, threats, and risks for MSI."
+      ),
+    ];
+    if (L) {
+      lines.push(
+        "The written AI synthesis on this tab is available in Chinese only, so here is the summary from the calculated data.",
+        financialFacts()
+      );
+      if (opp || thr)
+        lines.push(
+          `From the PESTEL tab, ${opp} opportunities and ${thr} threats are carried into this page.`
+        );
+    } else if (s) {
+      lines.push(
+        "提醒：以下 AI 文字是依較早的資料產生，部分數字與單位，例如華碩營收，可能與財務分析頁的計算值不一致，請以財務分析頁為準。"
+      );
+      lines.push(brief(s.executive_summary, 600));
+      lines.push("優勢。" + joinList(s.msi_strengths));
+      lines.push("劣勢。" + joinList(s.msi_weaknesses));
+      if (opp || thr) lines.push(`機會與威脅取自總體環境分析頁，共有 ${opp} 項機會與 ${thr} 項威脅。`);
+      lines.push("主要風險。" + joinList(s.risks));
+      lines.push("與同業比較。" + joinList(s.peer_comparison));
+      lines.push("後續需要持續觀察的項目。" + joinList(s.watchlist));
+      lines.push("這份分析的限制。" + joinList(s.limitations));
+    }
+    if (news.length) {
+      const msiNews = news.filter((n) => n.company_code === "2377");
+      lines.push(
+        T(
+          `最近蒐集到 ${news.length} 則三家公司的新聞，其中 ${msiNews.length} 則與微星有關。${msiNews.length ? "微星相關新聞包括：" + msiNews.slice(0, 3).map((n) => n.title_zh).join("；") + "。" : ""}`,
+          `${news.length} recent news items were collected across the three companies, ${msiNews.length} of them about MSI. The headlines are in Chinese.`
+        )
+      );
+    }
+    return lines.join(" ");
+  };
+
+  /* ----- Jobs ----- */
+  narrate.jobs = () => {
+    const d = docs.jobs;
+    if (!d) return T("職缺資料尚未載入。", "The jobs data has not loaded yet.");
+    const openings = d.verified_sample_openings || [];
+    const byCompany = {};
+    openings.forEach((o) => {
+      byCompany[o.company_code] = (byCompany[o.company_code] || 0) + 1;
+    });
+    const diff = d.comparison_with_previous || {};
+    const roles = (d.metadata?.target_roles || []).join(T("、", ", "));
+    const lines = [
+      T(
+        `職缺分析追蹤微星、華碩與技嘉在${d.metadata?.region === "Taiwan" ? "台灣" : d.metadata?.region || ""}的招募訊號，鎖定 ${roles} 等職務類別。最近一次快照日期是 ${d.metadata?.snapshot_date || diff.current_snapshot_date || "—"}。`,
+        `The jobs analysis tracks hiring signals at MSI, ASUS, and GIGABYTE in ${d.metadata?.region || "the region"}, focusing on roles such as ${roles}. The latest snapshot is dated ${d.metadata?.snapshot_date || diff.current_snapshot_date || "unknown"}.`
+      ),
+      T(
+        `目前已驗證的職缺範例共 ${openings.length} 筆：` +
+          Object.entries(byCompany).map(([c, n]) => `${cn(c)} ${n} 筆`).join("、") +
+          "。",
+        `There are ${openings.length} verified sample openings: ` +
+          Object.entries(byCompany).map(([c, n]) => `${n} at ${cn(c)}`).join(", ") +
+          "."
+      ),
+    ];
+    openings.slice(0, 5).forEach((o) =>
+      lines.push(
+        `${cn(o.company_code)}${T("：", ": ")}${[pk(o, "job_title"), pk(o, "location")].filter(Boolean).join(T("，", ", "))}${T("。", ".")}`
+      )
+    );
+    if (diff.current_snapshot_date) {
+      lines.push(
+        T(
+          `和前一次快照 ${diff.previous_snapshot_date} 相比，新增 ${diff.new_count} 筆，持續開放 ${diff.still_open_count} 筆，已關閉 ${diff.closed_count} 筆。`,
+          `Compared with the previous snapshot on ${diff.previous_snapshot_date}, ${diff.new_count} are new, ${diff.still_open_count} are still open, and ${diff.closed_count} have closed.`
+        )
+      );
+    }
+    lines.push(
+      T(
+        "職缺只包含公開資訊，頁面也提供各公司官方徵才網站與職務搜尋連結，方便進一步查詢。",
+        "Only public information is included, and the page links to each company's official career site and role searches for further lookup."
+      )
+    );
+    return lines.join(" ");
+  };
+
+  /* ----- Sources ----- */
+  narrate.sources = () => {
+    const ind = docs.industry?.evidence_sources?.length || 0;
+    const ops = docs.operation?.evidence_sources?.length || 0;
+    const pes = docs.pestel?.metadata?.input_evidence_count || 0;
+    const news = docs.news?.items?.length || 0;
+    const jobs = docs.jobs?.verified_sample_openings?.length || 0;
+    return T(
+      `資料來源頁整理了平台所有資料的出處。目前包含產業分析 ${ind} 筆證據、營運分析 ${ops} 筆證據、總體環境分析 ${pes} 筆證據、${news} 則新聞，以及 ${jobs} 筆已驗證職缺。月營收來自臺灣證券交易所，財務指標由公開財報計算。每筆資料都會標示品質狀態，包括已驗證、計算值、估計值、查無資料與未驗證。AI 撰寫的內容會標示為解釋，與事實分開。本網頁僅供學習用途，不構成投資或求職建議。以上就是整個平台的完整導覽。`,
+      `The sources page lists where every piece of data comes from. It currently holds ${ind} evidence items for industry, ${ops} for operations, ${pes} for PESTEL, ${news} news items, and ${jobs} verified job openings. Monthly revenue comes from the Taiwan Stock Exchange, and financial metrics are calculated from public filings. Each item carries a quality label: verified, calculated, estimated, unavailable, or unverified. AI-written text is marked as interpretation and kept separate from fact. This site is for educational purposes only and is not investment or career advice. That completes the full tour of the platform.`
+    );
+  };
+
+  const cleaned = {};
+  Object.keys(narrate).forEach((key) => {
+    cleaned[key] = () => speakable(narrate[key](), L);
+  });
+  return cleaned;
+}
+
+function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onNavigate }) {
+  const [mode, setMode] = useState(null); // null | "page" | "tour"
+  const [nowPage, setNowPage] = useState(null);
   const [voices, setVoices] = useState([]);
+  const [docs, setDocs] = useState({});
+  const runRef = useRef(0);
+  const modeRef = useRef(null);
   const utteranceRef = useRef(null);
 
   const supported =
@@ -216,16 +582,47 @@ function AudioGuide({ activePage, lang, msi, dataPeriod }) {
     loadVoices();
     window.speechSynthesis.onvoiceschanged = loadVoices;
     return () => {
+      runRef.current += 1;
       window.speechSynthesis.onvoiceschanged = null;
       window.speechSynthesis.cancel();
     };
   }, [supported]);
 
+  // Load the datasets the narration reads from.
+  useEffect(() => {
+    let alive = true;
+    Promise.all(
+      Object.entries(DOC_FILES).map(([key, file]) =>
+        fetch(`${import.meta.env.BASE_URL}data/${file}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null)
+          .then((data) => [key, data])
+      )
+    ).then((entries) => {
+      if (alive) setDocs(Object.fromEntries(entries));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Manual page change stops a single-page reading (a tour changes pages itself).
+  useEffect(() => {
+    if (!supported || modeRef.current === "tour") return;
+    runRef.current += 1;
+    modeRef.current = null;
+    window.speechSynthesis.cancel();
+    setMode(null);
+  }, [activePage, supported]);
+
+  // Changing language always stops reading.
   useEffect(() => {
     if (!supported) return;
+    runRef.current += 1;
+    modeRef.current = null;
     window.speechSynthesis.cancel();
-    setSpeaking(false);
-  }, [activePage, lang, supported]);
+    setMode(null);
+  }, [lang, supported]);
 
   if (!supported) return null;
 
@@ -235,43 +632,123 @@ function AudioGuide({ activePage, lang, msi, dataPeriod }) {
       ? tr("語音：英式男聲", "Voice: British-Male")
       : tr("語音：台灣雅婷", "Voice: Taiwan-Yating");
 
-  const handleToggle = () => {
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
+  const stopAll = () => {
+    runRef.current += 1;
+    modeRef.current = null;
+    window.speechSynthesis.cancel();
+    setMode(null);
+    setNowPage(null);
+  };
+
+  const startQueue = (nextMode, segments) => {
+    window.speechSynthesis.cancel();
+    const run = ++runRef.current;
+    modeRef.current = nextMode;
+
+    const maxLen = lang === "en" ? 190 : 80;
+    const queue = segments.flatMap((segment) =>
+      chunkText(segment.text, maxLen).map((text) => ({ page: segment.page, text }))
+    );
+    if (queue.length === 0) {
+      modeRef.current = null;
       return;
     }
+    setMode(nextMode);
 
-    const text = getPageNarration(activePage, lang, msi, dataPeriod);
-    window.speechSynthesis.cancel();
-
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "en" ? "en-GB" : "zh-TW";
-    utter.voice = selectedVoice || null;
-    utter.rate = 1;
-    utter.pitch = lang === "en" ? 0.92 : 1.04;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-
-    utteranceRef.current = utter;
-    setSpeaking(true);
-    window.speechSynthesis.speak(utter);
+    let lastPage = null;
+    const speakAt = (index) => {
+      if (runRef.current !== run) return;
+      if (index >= queue.length) {
+        modeRef.current = null;
+        setMode(null);
+        setNowPage(null);
+        return;
+      }
+      const item = queue[index];
+      if (item.page !== lastPage) {
+        lastPage = item.page;
+        setNowPage(item.page);
+        if (nextMode === "tour" && onNavigate) onNavigate(item.page);
+      }
+      const utter = new SpeechSynthesisUtterance(item.text);
+      utter.lang = lang === "en" ? "en-GB" : "zh-TW";
+      utter.voice = selectedVoice || null;
+      utter.rate = 1;
+      utter.pitch = lang === "en" ? 0.92 : 1.04;
+      utter.onend = () => speakAt(index + 1);
+      utter.onerror = (event) => {
+        if (runRef.current !== run) return;
+        if (event.error === "interrupted" || event.error === "canceled") return;
+        stopAll();
+      };
+      utteranceRef.current = utter;
+      window.speechSynthesis.speak(utter);
+    };
+    speakAt(0);
   };
+
+  const narrations = () =>
+    buildNarrations({
+      L: lang === "en",
+      docs,
+      annual: annualData || [],
+      revenue: revenueData || [],
+      period: dataPeriod,
+    });
+
+  const playPage = () => {
+    const built = narrations();
+    const item = navigation.find((n) => n.id === activePage);
+    const label = item ? tr(item.label) : "";
+    const body = built[activePage] ? built[activePage]() : "";
+    startQueue("page", [{ page: activePage, text: `${label}。 ${body}` }]);
+  };
+
+  const playTour = () => {
+    const built = narrations();
+    const segments = navigation.map((item) => ({
+      page: item.id,
+      text: `${tr(item.label)}。 ${built[item.id]()}`,
+    }));
+    startQueue("tour", segments);
+  };
+
+  const nowLabel = nowPage
+    ? tr(navigation.find((n) => n.id === nowPage)?.label || "")
+    : "";
 
   return (
     <div className="audio-guide-bar" aria-label={tr("語音導覽", "Audio Guide")}>
       <button
         type="button"
-        className={`audio-guide-btn ${speaking ? "playing" : ""}`}
-        onClick={handleToggle}
+        className={`audio-guide-btn ${mode === "page" ? "playing" : ""}`}
+        onClick={mode === "page" ? stopAll : playPage}
       >
-        <span aria-hidden="true">{speaking ? "■" : "▶"}</span>
+        <span aria-hidden="true">{mode === "page" ? "■" : "▶"}</span>
         <span>
-          {speaking
+          {mode === "page"
             ? tr("停止導覽", "Stop Audio Guide")
-            : tr("語音導覽", "Audio Guide")}
+            : tr("語音導覽（本頁詳解）", "Audio Guide (this page)")}
         </span>
       </button>
+      <button
+        type="button"
+        className={`audio-guide-btn ${mode === "tour" ? "playing" : ""}`}
+        onClick={mode === "tour" ? stopAll : playTour}
+      >
+        <span aria-hidden="true">{mode === "tour" ? "■" : "▶▶"}</span>
+        <span>
+          {mode === "tour"
+            ? tr("停止完整導覽", "Stop Full Tour")
+            : tr("完整導覽（全部頁面）", "Full Tour (all pages)")}
+        </span>
+      </button>
+      {mode && nowLabel && (
+        <span className="audio-guide-status" aria-live="polite">
+          {tr("正在說明：", "Now explaining: ")}
+          {nowLabel}
+        </span>
+      )}
       <span
         className="audio-guide-voice"
         title={selectedVoice ? `${selectedVoice.name} (${selectedVoice.lang})` : voicePresetLabel}
@@ -939,8 +1416,14 @@ function App() {
               <AudioGuide
                 activePage={activePage}
                 lang={lang}
-                msi={msi}
+                revenueData={revenueData}
+                annualData={annualData}
                 dataPeriod={dataPeriod}
+                onNavigate={(id) => {
+                  setActivePage(id);
+                  window.history.replaceState(null, "", `#${id}`);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               />
             </div>
 
