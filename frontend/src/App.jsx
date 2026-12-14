@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./pages.css";
 import { tr, locale, usePrefs } from "./i18n.jsx";
+import { ReadMore } from "./pages/Shared.jsx";
 import "./theme-dark.css";
 import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
@@ -816,16 +817,16 @@ function getProjectContent(T) {
   return {
     paragraphs: [
       T(
-        "Company Analysis Agent 是一套 AI 輔助的企業研究工具，專門分析一家台灣上市公司：微星科技（MSI，股票代號 2377），並與兩家競爭者技嘉（2376）和華碩（2357）比較。三家公司皆為固定設定，訪客不需要輸入或選擇公司。",
-        "The Company Analysis Agent is an AI-assisted research tool that analyzes one Taiwan-listed company: MSI (Micro-Star International, stock code 2377). MSI is compared with two competitors, GIGABYTE (2376) and ASUS (2357). All three companies are fixed, so visitors do not need to enter or choose a company."
+        "Company Analysis Agent 是一套 AI 研究工具，專門分析微星科技（MSI，股票代號 2377）以及兩家競爭者技嘉（2376）與華碩（2357）。由於三家公司皆為固定設定，訪客不需要輸入或選擇公司。",
+        "The Company Analysis Agent is an AI research tool that analyzes MSI (Micro-Star International, stock code 2377) alongside two competitors: GIGABYTE (2376) and ASUS (2357). Because these three companies are fixed, visitors do not need to pick or type in a company name."
       ),
       T(
-        "系統優先使用開放資料及其他合法取得的來源，並標示每筆資料的來源類型，進行三個層次的分析：總體環境、產業與競爭者、公司本身。結果整理成商業洞察、圖表，以及微星與競爭者目前的新鮮人職缺。",
-        "The tool collects open data first, plus other legally accessible sources, and labels each item by source type. It then runs a three-level analysis (macro environment, industry and competitors, and the company itself) and presents the results as business insights, charts, and current entry-level job openings at MSI and its competitors."
+        "系統會蒐集開放資料及其他合法取得的來源，標示每筆資料的來源類型，並從總體環境、產業與競爭者、公司本身三個層次進行分析，最後以圖表、商業洞察與新鮮人職缺呈現。",
+        "The tool gathers open data and other legally accessible sources, labels where each piece of information comes from, and breaks down the analysis across three levels: the macro environment, the industry and competitors, and MSI itself. Visitors can explore the results through charts, business insights, and entry-level job openings."
       ),
       T(
-        "本網頁託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則由官方徵才網站與人力銀行人工整理，因為其職缺無法被自動讀取（遭封鎖或未公開提供），且人力銀行限制自動爬取；深入分析（總體環境、產業、營運、財務與商業洞察）由 AI 協助產生，不會自動更新。目的是節省人工研究時間，同時讓每個數字與論述都能追溯到來源。",
-        "The website is hosted on GitHub Pages. Monthly revenue, company news, and job openings are refreshed automatically every day at 9:00 a.m. (Taipei time). ASUS openings are fetched from its official campus recruitment page. MSI and GIGABYTE openings are curated manually from their official portals and job banks, because their listings are blocked or not exposed to automated access and the job banks restrict scraping. The in-depth analyses (PESTEL, industry, operations, financials, and insights) are generated with AI assistance and are not refreshed automatically. The goal is to save manual research time while keeping every number and claim traceable to a source."
+        "本網站託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則因官方頁面或人力銀行限制自動讀取，因此直接採用靜態資料。此外，AI 產生的產業分析與營運分析會於每週一上午 10:00（台北時間）或手動觸發時自動更新，結合最新營收、新聞與徵才資訊以及已驗證的證據資料；其餘項目（如 PESTEL、年度財報與靜態洞察）則維持既有資料。目標是節省研究時間，同時讓每個數字與論述都能追溯來源。",
+        "Hosted on GitHub Pages, the site updates monthly revenue, company news, and job openings automatically every day at 9:00 a.m. (Taipei time). ASUS job openings are pulled directly from its official campus recruitment page, while MSI and GIGABYTE listings are kept static because automated fetching is blocked or restricted on their portals and job boards. In addition, the AI-generated Industry Analysis and Company Operational Analysis refresh automatically every Monday at 10:00 a.m. (Taipei time)—or whenever triggered manually—blending recent revenue, news, and hiring updates with verified evidence, while other sections like PESTEL, annual financials, and static insights remain unchanged unless updated manually. The goal is to save research time while keeping every claim and number traceable to a source."
       ),
     ],
     facts: [
@@ -897,8 +898,10 @@ function ProjectIntro() {
         <div className="project-intro-text">
           <p className="eyebrow">{tr("關於本專案", "ABOUT THIS PROJECT")}</p>
           <h3 id="project-intro-title">{tr("專案簡介", "Project summary")}</h3>
-          {paragraphs.map((text) => (
-            <p key={text.slice(0, 24)}>{text}</p>
+          {paragraphs.map((text, idx) => (
+            <p key={text.slice(0, 24)}>
+              {idx === 2 ? <ReadMore text={text} maxChars={260} /> : text}
+            </p>
           ))}
         </div>
       </div>
