@@ -305,6 +305,12 @@ export function JobsPage() {
                               <SourceType value={j.source_type} /> <Quality value={j.data_quality} />
                               <br />
                               {j.source_name}
+                              <br />
+                              <em>
+                                {j.data_origin === "live"
+                                  ? tr("自動抓取", "Auto-fetched")
+                                  : tr("人工整理", "Manually curated")}
+                              </em>
                             </td>
                             <td>{j.date_found}</td>
                           </tr>
