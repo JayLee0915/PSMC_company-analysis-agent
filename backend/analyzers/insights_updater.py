@@ -122,18 +122,48 @@ LIVE & CROSS-SECTION CONTEXT:
 """
 
 
+import re
+
+
+def _extract_json_object(text: str) -> dict:
+    raw = (text or "").strip()
+    if not raw:
+        raise ValueError("Empty response from LLM.")
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw, flags=re.DOTALL)
+        if fenced:
+            return json.loads(fenced.group(1))
+        start = raw.find("{")
+        end = raw.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(raw[start : end + 1])
+        raise
+
+
 def call_llm(prompt: str) -> tuple[dict, str]:
     if GROQ_API_KEY and Groq is not None:
         client = Groq(api_key=GROQ_API_KEY)
-        resp = client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0.2,
-            max_completion_tokens=4096,
-            response_format={"type": "json_object"},
-        )
-        content = resp.choices[0].message.content
-        return json.loads(content), f"groq:{GROQ_MODEL}"
+        try:
+            resp = client.chat.completions.create(
+                model=GROQ_MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.2,
+                max_completion_tokens=8192,
+                response_format={"type": "json_object"},
+            )
+            content = resp.choices[0].message.content or ""
+            return _extract_json_object(content), f"groq:{GROQ_MODEL}"
+        except Exception:
+            resp = client.chat.completions.create(
+                model=GROQ_MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.2,
+                max_completion_tokens=8192,
+            )
+            content = resp.choices[0].message.content or ""
+            return _extract_json_object(content), f"groq:{GROQ_MODEL}"
 
     if GEMINI_API_KEY and genai is not None:
         client = genai.Client(api_key=GEMINI_API_KEY)
@@ -142,7 +172,9 @@ def call_llm(prompt: str) -> tuple[dict, str]:
             contents=prompt,
             config={"response_mime_type": "application/json"},
         )
-        return json.loads(resp.text), f"gemini:{GEMINI_MODEL}"
+        return _extract_json_object(resp.text or ""), f"gemini:{GEMINI_MODEL}"
+
+    raise RuntimeError("Missing GROQ_API_KEY or GEMINI_API_KEY in environment.")
 
     raise RuntimeError("Missing GROQ_API_KEY or GEMINI_API_KEY in environment.")
 
