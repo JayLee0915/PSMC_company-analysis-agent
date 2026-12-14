@@ -10,10 +10,11 @@ on:
         description: "Which analysis to rewrite with AI"
         type: choice
         options:
+          - insights-only
           - both
           - industry
           - operational
-        default: both
+        default: insights-only
 
 permissions:
   contents: write
@@ -26,7 +27,6 @@ jobs:
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      # gemini-2.5-flash is no longer offered to new API keys (returns 404), so use a current model.
       GEMINI_MODEL: gemini-3.8-flash
       TARGET: ${{ github.event.inputs.target || 'both' }}
     steps:
@@ -35,6 +35,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install python-dotenv groq google-genai
 
       - name: Keep a copy of the current files
         run: |
@@ -55,6 +58,7 @@ jobs:
         run: python backend/analyzers/operational_analyzer.py
 
       - name: Wait before updating bilingual Insights
+        if: ${{ env.TARGET != 'insights-only' }}
         run: sleep 30
 
       - name: Update bilingual Insights (AI)
