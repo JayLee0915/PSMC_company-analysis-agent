@@ -6,6 +6,8 @@ Run from project root:
 Inputs:
     data/processed/industry_evidence_seed.json
     data/processed/cbc_usd_twd_annual_summary.json (optional macro FX context)
+    data/processed/monthly_revenue.json (live TWSE monthly revenue)
+    data/processed/company_news.json (live daily company news)
 
 Output:
     data/processed/industry_analysis.json
@@ -18,7 +20,6 @@ The model may interpret evidence, but must not invent facts, numbers, or sources
 
 import json
 import os
-import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -27,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_FILE = ROOT / "data" / "processed" / "industry_evidence_seed.json"
 FX_FILE = ROOT / "data" / "processed" / "cbc_usd_twd_annual_summary.json"
+REVENUE_FILE = ROOT / "data" / "processed" / "monthly_revenue.json"
+NEWS_FILE = ROOT / "data" / "processed" / "company_news.json"
 OUTPUT_FILE = ROOT / "data" / "processed" / "industry_analysis.json"
 FRONTEND_OUTPUT_FILE = ROOT / "frontend" / "public" / "data" / "industry_analysis.json"
 
@@ -50,6 +53,27 @@ def load_env():
             os.environ[key] = value
 
 
+def load_live_industry_context() -> dict:
+    """Load latest TWSE monthly revenue and recent company news for weekly live updates."""
+    context = {}
+    if REVENUE_FILE.exists():
+        try:
+            context["latest_monthly_revenue"] = json.loads(REVENUE_FILE.read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"[WARN] Could not read {REVENUE_FILE}: {e}", file=sys.stderr)
+
+    if NEWS_FILE.exists():
+        try:
+            news_data = json.loads(NEWS_FILE.read_text(encoding="utf-8"))
+            articles = news_data.get("articles", news_data) if isinstance(news_data, dict) else news_data
+            if isinstance(articles, list):
+                context["recent_company_news"] = articles[:15]
+        except Exception as e:
+            print(f"[WARN] Could not read {NEWS_FILE}: {e}", file=sys.stderr)
+
+    return context
+
+
 def call_groq(prompt: str, api_key: str) -> str:
     """Primary AI service: Groq API (PRD Section 11)."""
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -62,7 +86,7 @@ def call_groq(prompt: str, api_key: str) -> str:
                 "role": "system",
                 "content": (
                     "You are a strict financial and industry research analyst for Taiwan-listed companies. "
-                    "Analyze ONLY the provided verified evidence. Never invent numbers, market sizes, or URLs. "
+                    "Analyze ONLY the provided verified evidence and live weekly data. Never invent numbers, market sizes, or URLs. "
                     "If data is marked Unavailable, preserve 'Unavailable' explicitly. "
                     "Always separate facts from interpretations and return valid JSON in both English and Traditional Chinese."
                 ),
@@ -126,18 +150,22 @@ def generate_with_fallback(prompt: str) -> tuple[str, str]:
     raise RuntimeError("Missing GROQ_API_KEY (and GEMINI_API_KEY backup) in environment or .env")
 
 
-def build_prompt(seed: dict, fx_summary: dict | None) -> str:
+def build_prompt(seed: dict, fx_summary: dict | None, live_context: dict) -> str:
     return f"""
 You are generating the Industry Analysis section (PRD F2.2) for **MSI (微星科技, TWSE: 2377)**, whose fixed comparable peers are **ASUS (華碩, 2357)** and **GIGABYTE (技嘉, 2376)**.
 
 STRICT RULES (PRD Section 8, 9, 11):
-1. Use ONLY the facts and sources inside the INPUT EVIDENCE JSON below. Do NOT invent any numbers, percentages, or URLs.
-2. Provide EVERY text field in BOTH English (`_en`) and Traditional Chinese (`_zh`) with identical numbers and consistent terminology (e.g., gross margin = 毛利率, motherboard = 主機板, graphics card = 顯示卡).
-3. Clearly separate **fact** (directly from evidence) and **interpretation** (analytical reasoning for MSI).
-4. Keep every `source_type` ("Open data", "Company disclosure", "Media / third party") and `data_quality` ("Verified", "Estimated", "Unavailable") label intact.
+1. Use ONLY the facts and sources inside the INPUT EVIDENCE JSON and LIVE WEEKLY DATA below. Do NOT invent any numbers, percentages, or URLs.
+2. Incorporate recent developments from LIVE WEEKLY DATA (latest TWSE monthly revenue and recent news for MSI, ASUS, and GIGABYTE) into the summary and trends where relevant.
+3. Provide EVERY text field in BOTH English (`_en`) and Traditional Chinese (`_zh`) with identical numbers and consistent terminology (e.g., gross margin = 毛利率, motherboard = 主機板, graphics card = 顯示卡).
+4. Clearly separate **fact** (directly from evidence/live data) and **interpretation** (analytical reasoning for MSI).
+5. Keep every `source_type` ("Open data", "Company disclosure", "Media / third party") and `data_quality` ("Verified", "Estimated", "Unavailable") label intact.
 
 INPUT EVIDENCE JSON:
 {json.dumps(seed["evidence"], ensure_ascii=False, indent=2)}
+
+LIVE WEEKLY DATA (TWSE Monthly Revenue & Recent News):
+{json.dumps(live_context, ensure_ascii=False, indent=2)}
 
 OPTIONAL FX MACRO CONTEXT:
 {json.dumps(fx_summary, ensure_ascii=False) if fx_summary else "Not loaded"}
@@ -257,11 +285,12 @@ def main():
 
     seed = json.loads(EVIDENCE_FILE.read_text(encoding="utf-8"))
     fx_summary = json.loads(FX_FILE.read_text(encoding="utf-8")) if FX_FILE.exists() else None
+    live_context = load_live_industry_context()
 
     import analysis_guard
 
     current = analysis_guard.load_current(FRONTEND_OUTPUT_FILE, OUTPUT_FILE)
-    prompt = build_prompt(seed, fx_summary) + analysis_guard.template_instructions(current)
+    prompt = build_prompt(seed, fx_summary, live_context) + analysis_guard.template_instructions(current)
     analysis_body, used_model = analysis_guard.generate_checked(prompt, generate_with_fallback, current)
 
     now_iso = datetime.now(timezone.utc).isoformat()
