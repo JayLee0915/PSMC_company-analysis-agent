@@ -7,6 +7,7 @@ import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.j
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
 import RevenueChart from "./RevenueChart.jsx";
+import AudioGuide from "./AudioGuide.jsx";
 
 const navigation = [
   { id: "overview", label: "總覽", icon: "▦" },
