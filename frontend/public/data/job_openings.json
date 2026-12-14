@@ -16,10 +16,11 @@
       "Engineer",
       "Staff"
     ],
-    "last_checked": "2026-12-13T02:36:54.367883+00:00",
-    "snapshot_date": "2026-12-13",
+    "last_checked": "2026-12-14T02:49:49.659171+00:00",
+    "snapshot_date": "2026-12-14",
     "retention_days": 30,
     "available_snapshots": [
+      "2026-12-14",
       "2026-12-13"
     ],
     "languages": [
@@ -46,7 +47,7 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-      "date_found": "2026-12-13",
+      "date_found": "2026-12-14",
       "status": "open"
     },
     {
@@ -65,7 +66,7 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-      "date_found": "2026-12-13",
+      "date_found": "2026-12-14",
       "status": "open"
     },
     {
@@ -84,7 +85,7 @@
       "source_type": "Media / third party",
       "data_quality": "Verified",
       "source_url": "https://www.1111.com.tw/corp/2003577/",
-      "date_found": "2026-12-13",
+      "date_found": "2026-12-14",
       "status": "open"
     },
     {
@@ -103,7 +104,7 @@
       "source_type": "Company disclosure",
       "data_quality": "Verified",
       "source_url": "https://hrrecruit.msi.com/",
-      "date_found": "2026-12-13",
+      "date_found": "2026-12-14",
       "status": "open"
     },
     {
@@ -122,7 +123,7 @@
       "source_type": "Media / third party",
       "data_quality": "Verified",
       "source_url": "https://www.1111.com.tw/corp/2160005/",
-      "date_found": "2026-12-13",
+      "date_found": "2026-12-14",
       "status": "open"
     }
   ],
@@ -372,12 +373,13 @@
     }
   ],
   "comparison_with_previous": {
-    "previous_snapshot_date": "Unavailable",
-    "current_snapshot_date": "2026-12-13",
-    "new_count": 5,
-    "still_open_count": 0,
+    "previous_snapshot_date": "2026-12-13",
+    "current_snapshot_date": "2026-12-14",
+    "new_count": 0,
+    "still_open_count": 5,
     "closed_count": 0,
-    "new_items": [
+    "new_items": [],
+    "still_open_items": [
       {
         "id": "JOB-GIGABYTE-01",
         "company_code": "2376",
@@ -389,8 +391,8 @@
         "location_en": "Xindian Dist., New Taipei City, Taiwan",
         "location_zh": "台灣新北市新店區",
         "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-        "change_status": "new",
-        "snapshot_date": "2026-12-13"
+        "change_status": "still_open",
+        "snapshot_date": "2026-12-14"
       },
       {
         "id": "JOB-GIGABYTE-02",
@@ -403,8 +405,8 @@
         "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
         "location_zh": "台灣桃園市平鎮區",
         "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
-        "change_status": "new",
-        "snapshot_date": "2026-12-13"
+        "change_status": "still_open",
+        "snapshot_date": "2026-12-14"
       },
       {
         "id": "JOB-GIGABYTE-03",
@@ -417,8 +419,8 @@
         "location_en": "Pingzhen Dist., Taoyuan City, Taiwan",
         "location_zh": "台灣桃園市平鎮區",
         "source_url": "https://www.1111.com.tw/corp/2003577/",
-        "change_status": "new",
-        "snapshot_date": "2026-12-13"
+        "change_status": "still_open",
+        "snapshot_date": "2026-12-14"
       },
       {
         "id": "JOB-MSI-01",
@@ -431,8 +433,8 @@
         "location_en": "New Taipei City / Taiwan",
         "location_zh": "台灣新北市中和區／全台",
         "source_url": "https://hrrecruit.msi.com/",
-        "change_status": "new",
-        "snapshot_date": "2026-12-13"
+        "change_status": "still_open",
+        "snapshot_date": "2026-12-14"
       },
       {
         "id": "JOB-ASUS-01",
@@ -445,13 +447,12 @@
         "location_en": "Wugu Dist., New Taipei City, Taiwan",
         "location_zh": "台灣新北市五股區",
         "source_url": "https://www.1111.com.tw/corp/2160005/",
-        "change_status": "new",
-        "snapshot_date": "2026-12-13"
+        "change_status": "still_open",
+        "snapshot_date": "2026-12-14"
       }
     ],
-    "still_open_items": [],
     "closed_items": [],
-    "note_en": "Initial baseline snapshot created. Subsequent scheduled runs compare against the previous snapshot to classify new, still open, and closed openings.",
-    "note_zh": "已建立基準快照。後續排程執行時將自動比對前次快照，標記「新增」、「仍開放」與「已關閉」職缺。"
+    "note_en": "Compared against snapshot from 2026-12-13.",
+    "note_zh": "已與 2026-12-13 快照完成比對。"
   }
 }
