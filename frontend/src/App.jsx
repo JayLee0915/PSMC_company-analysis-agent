@@ -6,6 +6,7 @@ import "./theme-dark.css";
 import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
+import { TeamPage, TEAM, INSTRUCTOR } from "./pages/TeamPage.jsx";
 import RevenueChart from "./RevenueChart.jsx";
 
 const navigation = [
@@ -17,6 +18,7 @@ const navigation = [
   { id: "insights", label: "商業洞察", icon: "✧" },
   { id: "jobs", label: "職缺分析", icon: "♙" },
   { id: "sources", label: "資料來源", icon: "▧" },
+  { id: "team", label: "團隊成員", icon: "☺" },
 ];
 
 const companies = [
@@ -575,6 +577,17 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
       `The sources page lists where every piece of data comes from. It currently holds ${ind} evidence items for industry, ${ops} for operations, ${pes} for PESTEL, ${news} news items, and ${jobs} verified job openings. Monthly revenue comes from the Taiwan Stock Exchange, and financial metrics are calculated from public filings. Each item carries a quality label: verified, calculated, estimated, unavailable, or unverified. AI-written text is marked as interpretation and kept separate from fact. This site is for educational purposes only and is not investment or career advice. That completes the full tour of the platform.`
     );
   };
+
+  /* ----- Team ----- */
+  narrate.team = () =>
+    T(
+      `團隊成員頁列出指導老師${INSTRUCTOR.zh}教授，以及五位小組成員。` +
+        TEAM.map((m) => `${m.zh}，${m.en}${m.roleZh ? "，負責" + m.roleZh : ""}`).join("。") +
+        "。",
+      `The team page lists the instructor, ${INSTRUCTOR.en}, and the five group members. ` +
+        TEAM.map((m) => `${m.en}${m.roleEn ? ": " + m.roleEn : ""}`).join(". ") +
+        "."
+    );
 
   const cleaned = {};
   Object.keys(narrate).forEach((key) => {
@@ -1799,6 +1812,8 @@ function App() {
             <InsightsPage annual={annualData} lang={lang} />
           ) : activePage === "jobs" ? (
             <JobsPage />
+          ) : activePage === "team" ? (
+            <TeamPage />
           ) : (
             <SourcesPage />
           )}
