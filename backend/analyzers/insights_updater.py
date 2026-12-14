@@ -129,6 +129,7 @@ def call_llm(prompt: str) -> tuple[dict, str]:
             model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2,
+            max_completion_tokens=4096,
             response_format={"type": "json_object"},
         )
         content = resp.choices[0].message.content
