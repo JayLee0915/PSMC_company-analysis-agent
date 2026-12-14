@@ -205,15 +205,22 @@ export function InsightsPage({ annual }) {
     <LoadGate state={ins}>
       {(d) => {
         const s = d.analysis?.synthesis || {};
+       const isEn = getLang() === "en";
         const ot = (pes.data?.factors || []).reduce(
           (acc, f) => {
-            acc.o.push(...(f.overall_assessment?.opportunities || []));
-            acc.t.push(...(f.overall_assessment?.threats || []));
+            const oa = f.overall_assessment || {};
+            const opp = isEn && Array.isArray(oa.opportunities_en) && oa.opportunities_en.length
+              ? oa.opportunities_en
+              : (oa.opportunities || []);
+            const thr = isEn && Array.isArray(oa.threats_en) && oa.threats_en.length
+              ? oa.threats_en
+              : (oa.threats || []);
+            acc.o.push(...opp);
+            acc.t.push(...thr);
             return acc;
           },
           { o: [], t: [] }
         );
-
         const msiRev = Array.isArray(rev.data)
           ? rev.data.find((r) => String(r.company_code) === "2377")
           : null;
