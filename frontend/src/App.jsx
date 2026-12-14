@@ -123,23 +123,26 @@ function pickVoice(lang, voices) {
   if (!voices || !voices.length) return null;
 
   if (lang === "en") {
+    // Preset: British-Male (e.g. "Google UK English Male", Microsoft George / Ryan, Apple Daniel)
     const enGbVoices = voices.filter((v) => /en[-_]GB/i.test(v.lang));
-    const maleHints = /(male|daniel|george|arthur|oliver|ryan|thomas|james|british)/i;
-    const femaleHints = /(female|sonia|libby|hazel|kate|serena|martha|amy|emma)/i;
+    const maleHints = /(\bmale\b|daniel|george|arthur|oliver|ryan|thomas|james|alfie|noah|rishi)/i;
+    const femaleHints = /(female|sonia|libby|hazel|kate|serena|martha|amy|emma|susan|maisie|mia|stephanie)/i;
 
     const britMale =
-      enGbVoices.find((v) => maleHints.test(v.name)) ||
+      enGbVoices.find((v) => /uk english male/i.test(v.name)) ||
+      enGbVoices.find((v) => maleHints.test(v.name) && !femaleHints.test(v.name)) ||
       enGbVoices.find((v) => !femaleHints.test(v.name));
     if (britMale) return britMale;
     if (enGbVoices[0]) return enGbVoices[0];
 
     return (
-      voices.find((v) => maleHints.test(v.name) && /^en/i.test(v.lang)) ||
+      voices.find((v) => maleHints.test(v.name) && !femaleHints.test(v.name) && /^en/i.test(v.lang)) ||
       voices.find((v) => /^en/i.test(v.lang)) ||
       voices[0]
     );
   }
 
+  // Preset: Taiwan-Yating (Microsoft Yating on Edge/Windows). Falls back to other zh-TW voices.
   const zhTwVoices = voices.filter((v) => /zh[-_](TW|Hant)/i.test(v.lang));
   const yating =
     zhTwVoices.find((v) => /yating/i.test(v.name)) ||
@@ -723,15 +726,6 @@ function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onN
     startQueue("page", [{ page: activePage, text: `${label}。 ${body}` }]);
   };
 
-  const playTour = () => {
-    const built = narrations();
-    const segments = navigation.map((item) => ({
-      page: item.id,
-      text: `${tr(item.label)}。 ${built[item.id]()}`,
-    }));
-    startQueue("tour", segments);
-  };
-
   const nowLabel = nowPage
     ? tr(navigation.find((n) => n.id === nowPage)?.label || "")
     : "";
@@ -747,19 +741,7 @@ function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onN
         <span>
           {mode === "page"
             ? tr("停止導覽", "Stop Audio Guide")
-            : tr("語音導覽（本頁詳解）", "Audio Guide (this page)")}
-        </span>
-      </button>
-      <button
-        type="button"
-        className={`audio-guide-btn ${mode === "tour" ? "playing" : ""}`}
-        onClick={mode === "tour" ? stopAll : playTour}
-      >
-        <span aria-hidden="true">{mode === "tour" ? "■" : "▶▶"}</span>
-        <span>
-          {mode === "tour"
-            ? tr("停止完整導覽", "Stop Full Tour")
-            : tr("完整導覽（全部頁面）", "Full Tour (all pages)")}
+            : tr("語音導覽", "Audio Guide")}
         </span>
       </button>
       {mode && nowLabel && (
@@ -786,6 +768,9 @@ function AudioGuide({ activePage, lang, revenueData, annualData, dataPeriod, onN
 const LOGO_CANDIDATES = {
   "2377": [
     "msi-logo.png",
+    "Msi%20Logo.png",
+    "Msi%20logo.png",
+    "MSI%20Logo.png",
     "msi-logo.svg",
     "msi-logo.jpg",
     "msi-logo.jpeg",
