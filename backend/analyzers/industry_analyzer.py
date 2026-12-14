@@ -80,7 +80,7 @@ def call_groq(prompt: str, api_key: str) -> str:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=240) as resp:
         body = json.loads(resp.read().decode("utf-8"))
         return body["choices"][0]["message"]["content"]
 
@@ -101,7 +101,7 @@ def call_gemini(prompt: str, api_key: str) -> str:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=240) as resp:
         body = json.loads(resp.read().decode("utf-8"))
         return body["candidates"][0]["content"]["parts"][0]["text"]
 

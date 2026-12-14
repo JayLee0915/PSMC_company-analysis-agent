@@ -73,10 +73,18 @@ def missing(old, new, path="analysis"):
     return problems
 
 
-def generate_checked(prompt, generate, current_analysis, attempts=3, wait=25):
+def generate_checked(prompt, generate, current_analysis, attempts=4, wait=65):
     last_problems = []
     for attempt in range(1, attempts + 1):
-        raw, used_model = generate(prompt)
+        try:
+            raw, used_model = generate(prompt)
+        except Exception as error:  # noqa: BLE001  (rate limit, timeout, network)
+            last_problems = [f"AI service error: {error}"]
+            print(f"[WARN] Attempt {attempt}/{attempts}: {last_problems[0]}")
+            if attempt < attempts:
+                print(f"[INFO] Waiting {wait}s before trying again...")
+                time.sleep(wait)
+            continue
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
         try:
             body = json.loads(cleaned)
