@@ -54,6 +54,12 @@ jobs:
         if: ${{ env.TARGET == 'both' || env.TARGET == 'operational' }}
         run: python backend/analyzers/operational_analyzer.py
 
+      - name: Wait before updating bilingual Insights
+        run: sleep 30
+
+      - name: Update bilingual Insights (AI)
+        run: python backend/analyzers/insights_updater.py
+
       - name: Check the new files before saving
         run: |
           if [ "$TARGET" = "both" ] || [ "$TARGET" = "industry" ]; then
