@@ -258,11 +258,11 @@ def main():
     seed = json.loads(EVIDENCE_FILE.read_text(encoding="utf-8"))
     fx_summary = json.loads(FX_FILE.read_text(encoding="utf-8")) if FX_FILE.exists() else None
 
-    prompt = build_prompt(seed, fx_summary)
-    raw_response, used_model = generate_with_fallback(prompt)
+    import analysis_guard
 
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_response.strip())
-    analysis_body = json.loads(cleaned)
+    current = analysis_guard.load_current(FRONTEND_OUTPUT_FILE, OUTPUT_FILE)
+    prompt = build_prompt(seed, fx_summary) + analysis_guard.template_instructions(current)
+    analysis_body, used_model = analysis_guard.generate_checked(prompt, generate_with_fallback, current)
 
     now_iso = datetime.now(timezone.utc).isoformat()
     final_output = {

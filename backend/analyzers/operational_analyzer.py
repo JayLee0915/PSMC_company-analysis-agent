@@ -132,9 +132,11 @@ def main():
         raise FileNotFoundError(f"Missing input evidence file: {EVIDENCE_FILE}")
 
     seed = json.loads(EVIDENCE_FILE.read_text(encoding="utf-8"))
-    raw_response, used_model = generate_with_fallback(build_prompt(seed))
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_response.strip())
-    analysis_body = json.loads(cleaned)
+    import analysis_guard
+
+    current = analysis_guard.load_current(FRONTEND_OUTPUT_FILE, OUTPUT_FILE)
+    prompt = build_prompt(seed) + analysis_guard.template_instructions(current)
+    analysis_body, used_model = analysis_guard.generate_checked(prompt, generate_with_fallback, current)
 
     now_iso = datetime.now(timezone.utc).isoformat()
     final_output = {
