@@ -6,9 +6,9 @@ on:
     branches:
       - master
   workflow_dispatch:
-  # Re-deploy after the daily data update (commits made by a bot do not trigger "push").
+  # Re-deploy after the daily data update or an AI analysis run (commits made by a bot do not trigger "push").
   workflow_run:
-    workflows: ["Update data"]
+    workflows: ["Update data", "Run AI analysis"]
     types: [completed]
 
 permissions:

@@ -1,0 +1,62 @@
+name: Run AI analysis
+
+# Manual only. Actions tab -> "Run AI analysis" -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Which analysis to rewrite with AI"
+        type: choice
+        options:
+          - both
+          - industry
+          - operational
+        default: both
+
+permissions:
+  contents: write
+
+concurrency: ai-analysis
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Keep a copy of the current files
+        run: |
+          mkdir -p /tmp/old
+          cp frontend/public/data/industry_analysis.json /tmp/old/industry_analysis.json
+          cp frontend/public/data/company_operational.json /tmp/old/company_operational.json
+
+      - name: Industry analysis (AI)
+        if: ${{ inputs.target == 'both' || inputs.target == 'industry' }}
+        run: python backend/analyzers/industry_analyzer.py
+
+      - name: Operational analysis (AI)
+        if: ${{ inputs.target == 'both' || inputs.target == 'operational' }}
+        run: python backend/analyzers/operational_analyzer.py
+
+      - name: Check the new files before saving
+        run: |
+          if [ "${{ inputs.target }}" = "both" ] || [ "${{ inputs.target }}" = "industry" ]; then
+            python backend/automation/validate_analysis.py /tmp/old/industry_analysis.json frontend/public/data/industry_analysis.json
+          fi
+          if [ "${{ inputs.target }}" = "both" ] || [ "${{ inputs.target }}" = "operational" ]; then
+            python backend/automation/validate_analysis.py /tmp/old/company_operational.json frontend/public/data/company_operational.json
+          fi
+
+      - name: Commit the new analysis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed frontend/public/data
+          git diff --cached --quiet || (git commit -m "chore: rewrite analysis with AI (${{ inputs.target }})" && git push)
