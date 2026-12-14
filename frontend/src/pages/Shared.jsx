@@ -32,6 +32,34 @@ export function LoadGate({ state, children }) {
   return children(state.data);
 }
 
+// Collapses long text blocks behind a "More / Less" toggle button without altering content.
+export function ReadMore({ text, maxChars = 260, className = "" }) {
+  const [expanded, setExpanded] = useState(false);
+  const str = typeof text === "string" ? text : "";
+  if (!str) return null;
+  if (str.length <= maxChars) {
+    return <span className={className}>{str}</span>;
+  }
+
+  const cutAt = expanded
+    ? str
+    : `${str.slice(0, maxChars).replace(/\s+\S*$/, "")}…`;
+
+  return (
+    <span className={`read-more-wrap ${className}`}>
+      <span>{cutAt} </span>
+      <button
+        type="button"
+        className="more-toggle-btn"
+        onClick={() => setExpanded((prev) => !prev)}
+        aria-expanded={expanded}
+      >
+        {expanded ? tr("收合", "Less") : tr("更多", "More")}
+      </button>
+    </span>
+  );
+}
+
 const QUALITY = {
   verified: { zh: "已驗證", en: "Verified", mark: "✔" },
   calculated: { zh: "計算值", en: "Calculated", mark: "ƒ" },
