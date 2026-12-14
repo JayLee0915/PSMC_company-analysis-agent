@@ -12,8 +12,11 @@ Outputs:
 import json
 import re
 import urllib.parse
+import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_OUTPUT = ROOT / "data" / "processed" / "job_openings.json"
@@ -261,7 +264,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
     prev_date, prev_data = load_previous_snapshot(snapshot_dir, today_str)
     prev_dates_by_id = {
         str(j.get("id", "")).strip(): j.get("date_found")
-        for j in (prev_data.get("verified_sample_openings") or [])
+        for j in ((prev_data or {}).get("verified_sample_openings") or [])
         if prev_data and j.get("id") and j.get("date_found")
     }
 
@@ -398,6 +401,54 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
         },
     ]
 
+    # ---- Live fetch (official career pages). Falls back to the manual list above on any failure. ----
+    live_status = {}
+    try:
+        import job_live_fetch as live
+
+        try:
+            asus_jobs = live.fetch_asus()
+            if asus_jobs:
+                asus_comp = next(c for c in COMPANIES if c["company_code"] == "2357")
+                raw_openings = [r for r in raw_openings if r["company_code"] != "2357"]
+                for idx, j in enumerate(asus_jobs, start=1):
+                    raw_openings.append({
+                        "id": f"JOB-ASUS-LIVE-{idx:02d}",
+                        "company_code": "2357",
+                        "company_en": asus_comp["company_en"],
+                        "company_zh": asus_comp["company_zh"],
+                        "role_category": j["role_category"],
+                        "job_title_en": j["title_zh"],
+                        "job_title_zh": j["title_zh"],
+                        "location_en": "Taiwan",
+                        "location_zh": "台灣",
+                        "experience_requirement_en": f"Campus recruit / entry-level ({j['category_zh']})",
+                        "experience_requirement_zh": f"校園徵才／新鮮人（{j['category_zh']}）",
+                        "source_name": "ASUS Official Campus Recruitment Page",
+                        "source_type": "Company disclosure",
+                        "data_quality": "Verified",
+                        "source_url": j["source_url"],
+                        "data_origin": "live",
+                        "status": "open",
+                    })
+                live_status["2357"] = f"live: {len(asus_jobs)} openings"
+            else:
+                live_status["2357"] = "live fetch found 0 openings; kept manual list"
+        except Exception as error:  # noqa: BLE001
+            live_status["2357"] = f"live fetch failed ({error}); kept manual list"
+
+        # MSI and GIGABYTE: no parser yet. Print a diagnostic so one can be written from the log.
+        live.diagnose("MSI", "https://hrrecruit.msi.com/")
+        live.diagnose("GIGABYTE", "https://www.gigabyte.com/tw/Career")
+        live_status.setdefault("2377", "manual list (no live parser yet)")
+        live_status.setdefault("2376", "manual list (no live parser yet)")
+    except Exception as error:  # noqa: BLE001
+        live_status["error"] = str(error)
+    print(f"[live] {live_status}")
+
+    for item in raw_openings:
+        item.setdefault("data_origin", "manual")
+
     openings = []
     for item in raw_openings:
         job_id = item["id"]
@@ -425,6 +476,7 @@ def build_payload(now_dt: datetime, snapshot_dir: Path = SNAPSHOT_DIR) -> dict:
             "snapshot_date": today_str,
             "retention_days": 30,
             "available_snapshots": available_snapshots,
+            "live_fetch_status": live_status,
             "languages": ["en", "zh-TW"],
             "compliance_note_en": (
                 "Per PRD F4 and Section 9, official company career pages are prioritized first, "
