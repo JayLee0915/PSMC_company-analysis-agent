@@ -879,7 +879,6 @@ function getProjectContent(T) {
     ],
   };
 }
-}
 
 function ProjectIntro() {
   const { paragraphs, facts, covers, users } = getProjectContent(tr);
