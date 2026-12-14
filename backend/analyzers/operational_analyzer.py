@@ -5,6 +5,9 @@ Run from project root:
 
 Inputs:
     data/processed/operational_evidence_seed.json
+    data/processed/job_openings.json (live hiring context)
+    data/processed/company_news.json (live company news)
+    data/processed/monthly_revenue.json (live TWSE monthly revenue)
 
 Output:
     data/processed/company_operational.json
@@ -13,7 +16,6 @@ Output:
 
 import json
 import os
-import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -21,6 +23,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_FILE = ROOT / "data" / "processed" / "operational_evidence_seed.json"
+JOBS_FILE = ROOT / "data" / "processed" / "job_openings.json"
+NEWS_FILE = ROOT / "data" / "processed" / "company_news.json"
+REVENUE_FILE = ROOT / "data" / "processed" / "monthly_revenue.json"
 OUTPUT_FILE = ROOT / "data" / "processed" / "company_operational.json"
 FRONTEND_OUTPUT_FILE = ROOT / "frontend" / "public" / "data" / "company_operational.json"
 
@@ -43,6 +48,42 @@ def load_env():
             os.environ[key] = value
 
 
+def load_live_operational_context() -> dict:
+    """Load latest hiring trends, company news, and monthly revenue for MSI (2377)."""
+    context = {}
+    if REVENUE_FILE.exists():
+        try:
+            rev = json.loads(REVENUE_FILE.read_text(encoding="utf-8"))
+            if isinstance(rev, list):
+                context["msi_latest_revenue"] = [r for r in rev if r.get("company_code") == "2377"]
+        except Exception as e:
+            print(f"[WARN] Could not read {REVENUE_FILE}: {e}", file=sys.stderr)
+
+    if JOBS_FILE.exists():
+        try:
+            jobs_data = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
+            if isinstance(jobs_data, dict):
+                context["hiring_summary"] = {
+                    k: v
+                    for k, v in jobs_data.items()
+                    if k in ("updated_at", "summary", "role_distribution", "companies")
+                }
+        except Exception as e:
+            print(f"[WARN] Could not read {JOBS_FILE}: {e}", file=sys.stderr)
+
+    if NEWS_FILE.exists():
+        try:
+            news_data = json.loads(NEWS_FILE.read_text(encoding="utf-8"))
+            articles = news_data.get("articles", news_data) if isinstance(news_data, dict) else news_data
+            if isinstance(articles, list):
+                msi_news = [a for a in articles if a.get("company_code") == "2377" or "MSI" in str(a)]
+                context["msi_recent_news"] = msi_news[:10]
+        except Exception as e:
+            print(f"[WARN] Could not read {NEWS_FILE}: {e}", file=sys.stderr)
+
+    return context
+
+
 def call_groq(prompt: str, api_key: str) -> str:
     url = "https://api.groq.com/openai/v1/chat/completions"
     payload = {
@@ -54,7 +95,7 @@ def call_groq(prompt: str, api_key: str) -> str:
                 "role": "system",
                 "content": (
                     "You are a strict corporate and operational research analyst for MSI (TWSE: 2377). "
-                    "Analyze ONLY the provided evidence. Never invent facts, numbers, or URLs. "
+                    "Analyze ONLY the provided evidence and live weekly operational context. Never invent facts, numbers, or URLs. "
                     "Preserve 'Unavailable' when granular data is missing. "
                     "Separate facts from interpretations and return valid JSON in both English and Traditional Chinese."
                 ),
@@ -116,13 +157,17 @@ def generate_with_fallback(prompt: str) -> tuple[str, str]:
     raise RuntimeError("Missing GROQ_API_KEY (and GEMINI_API_KEY backup) in environment or .env")
 
 
-def build_prompt(seed: dict) -> str:
+def build_prompt(seed: dict, live_context: dict) -> str:
     return f"""
 Generate the Company Analysis - Operational section (PRD F2.3) for MSI (微星科技, TWSE: 2377) in both English (_en) and Traditional Chinese (_zh).
-Use ONLY the evidence below. Do NOT invent numbers or URLs. Keep 'Unavailable' explicit where noted.
+Use ONLY the verified evidence and live weekly operational context below. Incorporate recent hiring trends, MSI news, and latest monthly revenue where relevant.
+Do NOT invent numbers or URLs. Keep 'Unavailable' explicit where noted.
 
-EVIDENCE:
+VERIFIED EVIDENCE:
 {json.dumps(seed["evidence"], ensure_ascii=False, indent=2)}
+
+LIVE WEEKLY OPERATIONAL CONTEXT (Hiring Trends, MSI News & Monthly Revenue):
+{json.dumps(live_context, ensure_ascii=False, indent=2)}
 """
 
 
@@ -132,10 +177,11 @@ def main():
         raise FileNotFoundError(f"Missing input evidence file: {EVIDENCE_FILE}")
 
     seed = json.loads(EVIDENCE_FILE.read_text(encoding="utf-8"))
+    live_context = load_live_operational_context()
     import analysis_guard
 
     current = analysis_guard.load_current(FRONTEND_OUTPUT_FILE, OUTPUT_FILE)
-    prompt = build_prompt(seed) + analysis_guard.template_instructions(current)
+    prompt = build_prompt(seed, live_context) + analysis_guard.template_instructions(current)
     analysis_body, used_model = analysis_guard.generate_checked(prompt, generate_with_fallback, current)
 
     now_iso = datetime.now(timezone.utc).isoformat()
