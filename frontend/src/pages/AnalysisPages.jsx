@@ -1,7 +1,7 @@
 import { tr, pick, getLang } from "../i18n.jsx";
 import {
   useJson, LoadGate, Quality, Statement, Impact, SourceType, SourceLink,
-  PageIntro, Block, ZhOnlyNote, formatDate,
+  PageIntro, Block, ReadMore, formatDate,
 } from "./Shared.jsx";
 
 const val = (rec, section, key) => {
@@ -70,100 +70,59 @@ function PestelItem({ item, lang }) {
           <span className="pg-badge">{tr("可能性", "Likelihood")}: {item.likelihood}</span>
         </span>
       </header>
-      {facts?.map((f, i) => (
-        <p key={i}><Statement type="fact" /> {f}</p>
-      ))}
+      {Array.isArray(facts) && facts.length > 0 && (
+        <>
+          <h6>{tr("事實依據", "Facts")}</h6>
+          <ul>{facts.map((f, idx) => <li key={idx}>{f}</li>)}</ul>
+        </>
+      )}
       {implication && (
-        <p><Statement type="interpretation" /> {implication}</p>
+        <>
+          <h6>{tr("對微星的影響", "Impact on MSI")}</h6>
+          <p><ReadMore text={implication} maxChars={260} /></p>
+        </>
       )}
       {response && (
-        <p><span className="pg-label">{tr("可能的因應", "Possible response")}</span> {response}</p>
+        <>
+          <h6>{tr("策略應對", "Strategic response")}</h6>
+          <p><ReadMore text={response} maxChars={260} /></p>
+        </>
       )}
       {uncertainty && (
-        <p className="pg-caveat"><span className="pg-label">{tr("不確定性", "Uncertainty")}</span> {uncertainty}</p>
+        <>
+          <h6>{tr("不確定性", "Uncertainties")}</h6>
+          <p><ReadMore text={uncertainty} maxChars={260} /></p>
+        </>
       )}
-      <ul className="pg-sources">
-        {item.evidence_refs?.map((r) => (
-          <li key={r.evidence_id}>
-            <SourceLink name={r.source_name} url={r.source_url} />
-            <span> · {formatDate(r.source_date)}</span>
-          </li>
-        ))}
-      </ul>
     </article>
   );
 }
 
 export function PestelPage({ lang }) {
   const state = useJson("pestel_analysis.json");
-  const isEn = lang === "en";
   return (
     <LoadGate state={state}>
       {(d) => {
-        const m = d.metadata || {};
-        const hasEnAll =
-          Array.isArray(d.factors) &&
-          d.factors.length > 0 &&
-          d.factors.every(
-            (f) =>
-              Boolean(f.executive_summary_en) &&
-              Array.isArray(f.items) &&
-              f.items.every((it) => Boolean(it.title_en) && Array.isArray(it.source_facts_en) && it.source_facts_en.length > 0)
-          );
-
+        const factors = d.factors || [];
         return (
           <>
-            <PageIntro updated={m.reviewed_at || m.generated_at}>
+            <PageIntro updated={d.metadata?.generated_at}>
               {tr(
-                "六大面向的總體環境因素，每項皆附說明、影響方向與來源。",
-                "Six outside factors that shape MSI's business. Each one shows what it means, whether it helps or hurts, and where the information comes from."
+                "檢視影響微星科技（2377）與同業的總體環境因素，區分事實與推論。",
+                "Macro-environmental factors affecting MSI (2377) and peers, separating facts from interpretations."
               )}
             </PageIntro>
-            {!hasEnAll && <ZhOnlyNote lang={lang} />}
-            <p className="pg-note">
-              {tr("AI 撰寫：", "AI-written: ")}{m.model} · {tr("產生於", "generated")} {formatDate(m.generated_at)} ·{" "}
-              {tr("內容為推論，來源事實另行標示。", "Text is interpretation; source facts are labeled separately.")}
-            </p>
-            <Block title={tr("PESTEL 總覽", "PESTEL at a glance")}
-                   sub={tr("▲機會 ▼威脅 ◇不明確（項目數）", "▲ opportunities, ▼ threats, ◇ unclear (number of items)")}>
-              <PestelSummary factors={d.factors} />
-            </Block>
-            {d.factors.map((f) => {
-              const summary =
-                isEn && f.executive_summary_en ? f.executive_summary_en : f.executive_summary;
-              const indicators =
-                isEn && Array.isArray(f.overall_assessment?.key_monitoring_indicators_en) &&
-                f.overall_assessment.key_monitoring_indicators_en.length > 0
-                  ? f.overall_assessment.key_monitoring_indicators_en
-                  : f.overall_assessment?.key_monitoring_indicators;
-              const gaps =
-                isEn && Array.isArray(f.data_gaps_en) && f.data_gaps_en.length > 0
-                  ? f.data_gaps_en
-                  : f.data_gaps;
-
-              return (
-                <details className="pg-fold" id={`pestel-${f.factor}`} key={f.factor}>
-                  <summary>
-                    <span>{tr(f.factor_zh, FACTOR_EN[f.factor] || f.factor)}</span>
-                    <span className="pg-fold-meta">{f.items.length} {tr("項", "items")}</span>
-                  </summary>
-                  <p>{summary}</p>
-                  {f.items.map((it) => <PestelItem item={it} lang={lang} key={it.title} />)}
-                  {indicators?.length > 0 && (
-                    <>
-                      <h5>{tr("持續追蹤的指標", "What to keep watching")}</h5>
-                      <ul>{indicators.map((x) => <li key={x}>{x}</li>)}</ul>
-                    </>
-                  )}
-                  {gaps?.length > 0 && (
-                    <>
-                      <h5><Quality value="unavailable" /> {tr("資料缺口", "Data gaps")}</h5>
-                      <ul>{gaps.map((x) => <li key={x}>{x}</li>)}</ul>
-                    </>
-                  )}
-                </details>
-              );
-            })}
+            <PestelSummary factors={factors} />
+            {factors.map((f) => (
+              <details className="pg-fold" id={`pestel-${f.factor}`} key={f.factor} open>
+                <summary>{tr(f.factor_zh, FACTOR_EN[f.factor] || f.factor)}</summary>
+                <div className="pg-fold-body">
+                  {(f.items || []).map((item, idx) => (
+                    <PestelItem item={item} lang={lang} key={item.id || idx} />
+                  ))}
+                </div>
+              </details>
+            ))}
           </>
         );
       }}
@@ -171,80 +130,69 @@ export function PestelPage({ lang }) {
   );
 }
 
-/* ───────────── Industry & competitors ───────────── */
+/* ───────────── Industry & Competitors ───────────── */
 
 const COMPETITORS = [
   {
-    code: "2377", zh: "微星科技 MSI", en: "MSI", role: "target",
-    why_zh: "目標公司：主機板、顯示卡、電競筆電與 AIoT／伺服器。",
-    why_en: "Target company: motherboards, graphics cards, gaming laptops, AIoT and servers.",
+    code: "2357",
+    en: "ASUS",
+    zh: "華碩",
+    why_en: "Direct competitor in gaming laptops, motherboards, graphics cards, and PC hardware.",
+    why_zh: "在電競筆電、主機板、顯示卡與 PC 硬體領域直接競爭。",
+    limit_en: "Broader consumer and commercial PC/device footprint.",
+    limit_zh: "消費性與商用 PC／裝置布局較廣。",
   },
   {
-    code: "2376", zh: "技嘉 GIGABYTE", en: "GIGABYTE", role: "peer",
-    why_zh: "主機板、顯示卡與電競筆電最接近的對手。",
-    why_en: "Closest match in motherboards, graphics cards and gaming laptops.",
-    limit_zh: "伺服器業務較大，應比較相關業務區塊而非整間公司。",
-    limit_en: "Has a larger server business, so compare the overlapping segments, not the whole company.",
-  },
-  {
-    code: "2357", zh: "華碩 ASUS", en: "ASUS", role: "peer",
-    why_zh: "主機板、顯示卡與電競筆電的主要對手。",
-    why_en: "Major rival in motherboards, graphics cards and gaming laptops.",
-    limit_zh: "規模較大且業務更多元，應比較相關業務區塊。",
-    limit_en: "Larger and more diversified, so compare relevant segments, not the whole company.",
+    code: "2376",
+    en: "GIGABYTE",
+    zh: "技嘉",
+    why_en: "Direct competitor in motherboards, graphics cards, gaming systems, and server hardware.",
+    why_zh: "在主機板、顯示卡、電競系統與伺服器硬體領域直接競爭。",
+    limit_en: "Different revenue mix across motherboards, GPUs, and servers.",
+    limit_zh: "主機板、顯示卡與伺服器之營收結構略有差異。",
   },
 ];
 
-function Bars({ rows, unit, digits = 1 }) {
-  const max = Math.max(...rows.map((r) => r.value ?? 0), 0.0001);
-  return (
-    <ul className="bars">
-      {rows.map((r) => (
-        <li key={r.code}>
-          <span className="bars-name">{r.name}</span>
-          <span className="bars-track">
-            {r.value === null ? (
-              <em>{tr("查無資料", "Not found")}</em>
-            ) : (
-              <span className={`bars-fill bf-${r.code}`} style={{ width: `${Math.max(2, (Math.max(r.value, 0) / max) * 100)}%` }} />
-            )}
-          </span>
-          <span className="bars-value">
-            {r.value === null ? "—" : `${r.value.toLocaleString(getLang() === "zh" ? "zh-TW" : "en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits })}${unit}`}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function CompetitorComparison({ annual }) {
-  if (!annual?.length) return null;
-  const year = latestYear(annual);
-  const rows = (section, key, scale = 1) =>
-    COMPETITORS.map((c) => {
-      const rec = annual.find((r) => r.company_code === c.code && r.year === year);
-      const v = val(rec, section, key);
-      return { code: c.code, name: tr(c.zh, c.en), value: v === null ? null : v / scale };
-    });
-  const panels = [
-    [tr("營收", "Revenue"), rows("performance", "revenue", 100000), tr(" 億", " ×100M"), 1],
-    [tr("毛利率", "Gross margin"), rows("performance", "gross_margin_percent"), "%", 2],
-    [tr("營業利益率", "Operating margin"), rows("performance", "operating_margin_percent"), "%", 2],
-    [tr("淨利率", "Net margin"), rows("performance", "net_margin_percent"), "%", 2],
-    ["ROE", rows("ratios", "roe_percent"), "%", 2],
-  ];
+  if (!Array.isArray(annual) || annual.length === 0) return null;
+  const yr = latestYear(annual);
+  const rows = [2377, 2357, 2376].map((code) => {
+    const rec = annual.find((r) => r.company_code === String(code) && Number(r.year) === yr) || {};
+    return {
+      code,
+      name: code === 2377 ? tr("微星 MSI", "MSI") : code === 2357 ? tr("華碩 ASUS", "ASUS") : tr("技嘉 GIGABYTE", "GIGABYTE"),
+      rev: val(rec, "performance", "revenue"),
+      gm: val(rec, "performance", "gross_margin_percent"),
+      opm: val(rec, "performance", "operating_margin_percent"),
+    };
+  });
+
   return (
-    <Block title={tr(`${year} 年三家公司比較`, `${year} side by side`)}
-           sub={tr("合併報表、IFRS、新台幣；數值由程式從財報計算。", "Consolidated, IFRS, NT$. Numbers are calculated by code from the financial statements.")}>
-      <Quality value="calculated" />
-      <div className="pg-two">
-        {panels.map(([title, data, unit, digits]) => (
-          <div className="pg-card" key={title}>
-            <h5>{title}</h5>
-            <Bars rows={data} unit={unit} digits={digits} />
-          </div>
-        ))}
+    <Block
+      title={tr(`同業財務快照（${yr} 年）`, `Peer snapshot (${yr})`)}
+      sub={tr("與年度財務分析使用相同底層資料。", "Uses the same underlying annual dataset as the financial tab.")}
+    >
+      <div className="pg-scroll">
+        <table className="pg-table">
+          <thead>
+            <tr>
+              <th>{tr("公司", "Company")}</th>
+              <th>{tr("營收（億元）", "Revenue (NT$ 100M)")}</th>
+              <th>{tr("毛利率", "Gross margin")}</th>
+              <th>{tr("營業利益率", "Operating margin")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.code}>
+                <td><strong>{r.name}</strong> <span className="pg-code">{r.code}</span></td>
+                <td>{r.rev === null ? "—" : (r.rev / 100000).toFixed(2)}</td>
+                <td>{r.gm === null ? "—" : `${r.gm.toFixed(2)}%`}</td>
+                <td>{r.opm === null ? "—" : `${r.opm.toFixed(2)}%`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </Block>
   );
@@ -259,20 +207,25 @@ export function IndustryPage({ annual, lang }) {
         const def = a.industry_definition || {};
         return (
           <>
-            <PageIntro updated={d.metadata?.last_checked}>{pick(a, "executive_summary")}</PageIntro>
+            <PageIntro updated={d.metadata?.last_checked}>
+              <ReadMore text={pick(a, "executive_summary")} maxChars={280} />
+            </PageIntro>
             <p className="pg-note">
               {tr("文字最後改寫：", "Text last rewritten: ")}{formatDate(d.metadata?.last_rewritten)} · {tr("來源證據", "evidence items")}: {d.metadata?.input_evidence_count}
             </p>
 
             <Block title={tr("產業定義", "What industry is this?")}>
-              <p><Statement type={statementOf(pick(def, "summary"))} /> {stripLead(pick(def, "summary"))}</p>
+              <p>
+                <Statement type={statementOf(pick(def, "summary"))} />{" "}
+                <ReadMore text={stripLead(pick(def, "summary"))} maxChars={240} />
+              </p>
               <ul className="pg-chips">
                 {(lang === "en" ? def.core_segments_en : def.core_segments_zh)?.map((s) => <li key={s}>{s}</li>)}
               </ul>
             </Block>
 
             <Block title={tr("市場規模與成長", "Market size and growth")}>
-              <p>{pick(a.market_size_and_growth, "summary")}</p>
+              <p><ReadMore text={pick(a.market_size_and_growth, "summary")} maxChars={250} /></p>
               <div className="pg-scroll">
                 <table className="pg-table">
                   <thead><tr>
@@ -301,8 +254,8 @@ export function IndustryPage({ annual, lang }) {
                     <h5>{pick(t, "trend_title")}</h5>
                     <span className="pg-badges"><Impact value={t.impact_direction} /><Quality value={t.data_quality} /></span>
                   </header>
-                  <p><Statement type="fact" /> {pick(t, "fact")}</p>
-                  <p><Statement type="interpretation" /> {pick(t, "interpretation_for_msi")}</p>
+                  <p><Statement type="fact" /> <ReadMore text={pick(t, "fact")} maxChars={220} /></p>
+                  <p><Statement type="interpretation" /> <ReadMore text={pick(t, "interpretation_for_msi")} maxChars={220} /></p>
                   <p className="pg-src"><SourceType value={t.source_type} /> <SourceLink name={t.source_name} url={t.source_url} /></p>
                 </article>
               ))}
@@ -358,57 +311,57 @@ export function IndustryPage({ annual, lang }) {
               </p>
             </Block>
             <Block title={tr("共同業務案例：B850 主機板", "Shared Segment: B850 Motherboards")}>
-  <div style={{ overflowX: "auto" }}>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">{tr("比較項目", "Metric")}</th>
-          <th scope="col">MSI</th>
-          <th scope="col">GIGABYTE</th>
-          <th scope="col">ASUS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">{tr("型號與官方規格", "Model and official specs")}</th>
-          <td><a href="https://tw.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification">MAG B850 TOMAHAWK MAX WIFI</a></td>
-          <td><a href="https://www.gigabyte.com/tw/Motherboard/B850-AORUS-ELITE-WIFI7-rev-1x/sp">B850 AORUS ELITE WIFI7 (Rev. 1.x)</a></td>
-          <td><a href="https://www.asus.com/tw/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/">TUF GAMING B850-PLUS WIFI</a></td>
-        </tr>
-        <tr>
-          <th scope="row">{tr("M.2 SSD 插槽數", "M.2 SSD slots")}</th>
-          <td>4</td>
-          <td>3</td>
-          <td>3</td>
-        </tr>
-        <tr>
-          <th scope="row">{tr("有線網路規格", "Ethernet link speed")}</th>
-          <td>5 Gbps</td>
-          <td>2.5 Gbps</td>
-          <td>2.5 Gbps</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p className="pg-note">
-    {tr(
-      "三款皆為 AMD B850、ATX。MSI 在本組多一個 M.2 SSD 插槽，並提供 5 GbE，適合有多顆 SSD 或高速區網需求的買家。M.2 可用頻寬受 CPU 與插槽配置影響，請見官方規格。",
-      "All three use AMD B850 and ATX. MSI offers one additional M.2 SSD slot and 5 GbE in this comparison, useful for buyers who need multiple SSDs or a faster local network. M.2 bandwidth depends on CPU and slot configuration."
-    )}
-  </p>
-  <p className="pg-note">
-    {tr("來源：三家台灣官網，查詢日期 2026-12-13。", "Source: Taiwan manufacturer websites, accessed 2026-12-13.")}
-  </p>
-</Block>
+              <div style={{ overflowX: "auto" }}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{tr("比較項目", "Metric")}</th>
+                      <th scope="col">MSI</th>
+                      <th scope="col">GIGABYTE</th>
+                      <th scope="col">ASUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">{tr("型號與官方規格", "Model and official specs")}</th>
+                      <td><a href="https://tw.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification">MAG B850 TOMAHAWK MAX WIFI</a></td>
+                      <td><a href="https://www.gigabyte.com/tw/Motherboard/B850-AORUS-ELITE-WIFI7-rev-1x/sp">B850 AORUS ELITE WIFI7 (Rev. 1.x)</a></td>
+                      <td><a href="https://www.asus.com/tw/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/">TUF GAMING B850-PLUS WIFI</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">{tr("M.2 SSD 插槽數", "M.2 SSD slots")}</th>
+                      <td>4</td>
+                      <td>3</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">{tr("有線網路規格", "Ethernet link speed")}</th>
+                      <td>5 Gbps</td>
+                      <td>2.5 Gbps</td>
+                      <td>2.5 Gbps</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="pg-note">
+                {tr(
+                  "三款皆為 AMD B850、ATX。MSI 在本組多一個 M.2 SSD 插槽，並提供 5 GbE，適合有多顆 SSD 或高速區網需求的買家。M.2 可用頻寬受 CPU 與插槽配置影響，請見官方規格。",
+                  "All three use AMD B850 and ATX. MSI offers one additional M.2 SSD slot and 5 GbE in this comparison, useful for buyers who need multiple SSDs or a faster local network. M.2 bandwidth depends on CPU and slot configuration."
+                )}
+              </p>
+              <p className="pg-note">
+                {tr("來源：三家台灣官網，查詢日期 2026-12-13。", "Source: Taiwan manufacturer websites, accessed 2026-12-13.")}
+              </p>
+            </Block>
             <CompetitorComparison annual={annual} />
 
             <Block title={tr("競爭壓力（白話）", "Competitive pressure in plain words")}>
-              <p><Statement type="interpretation" /> {pick(a.porters_five_forces, "plain_language_summary")}</p>
+              <p><Statement type="interpretation" /> <ReadMore text={pick(a.porters_five_forces, "plain_language_summary")} maxChars={240} /></p>
               <div className="pg-two">
                 {a.porters_five_forces.forces?.map((f) => (
                   <div className="pg-card" key={f.force_en}>
                     <h5>{pick(f, "force")} <span className="pg-badge">{lang === "en" ? f.intensity : f.intensity_zh}</span></h5>
-                    <p>{pick(f, "rationale")}</p>
+                    <p><ReadMore text={pick(f, "rationale")} maxChars={200} /></p>
                   </div>
                 ))}
               </div>
@@ -439,7 +392,9 @@ export function OperationPage() {
         const ev = Object.fromEntries((d.evidence_sources || []).map((e) => [e.id, e]));
         return (
           <>
-            <PageIntro updated={d.metadata?.last_checked}>{pick(d.analysis, "executive_summary")}</PageIntro>
+            <PageIntro updated={d.metadata?.last_checked}>
+              <ReadMore text={pick(d.analysis, "executive_summary")} maxChars={280} />
+            </PageIntro>
             <p className="pg-note">
               {tr("文字最後改寫：", "Text last rewritten: ")}{formatDate(d.metadata?.last_rewritten)}
             </p>
@@ -454,7 +409,7 @@ export function OperationPage() {
                     <Statement type={statementOf(text)} />
                     <Quality value={s.data_quality} />
                   </div>
-                  <p>{stripLead(text)}</p>
+                  <p><ReadMore text={stripLead(text)} maxChars={260} /></p>
                   {missing && (
                     <p className="pg-caveat">
                       {tr("公開資料中查無此項，因此不提供數字。", "Not found in the public sources checked, so no figure is shown.")}
