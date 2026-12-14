@@ -782,6 +782,13 @@ function App() {
               <p className="eyebrow">COMPANY ANALYSIS PLATFORM</p>
               <h2>{tr(currentPage.label)}</h2>
               <p className="page-description">{tr("微星科技（MSI）企業分析與商業情報平台")}</p>
+              <AudioGuide
+  activePage={activePage}
+  lang={lang}
+  msi={msi}
+  dataPeriod={dataPeriod}
+/>
+              
             </div>
 
             {(activePage === "overview" || activePage === "financial") && (
