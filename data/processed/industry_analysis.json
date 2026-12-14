@@ -8,8 +8,8 @@
       "GIGABYTE / 技嘉 (2376)"
     ],
     "period": "2021–2025 (with 2026 market outlook)",
-    "last_checked": "2026-12-14T13:11:50.137950+00:00",
-    "last_rewritten": "2026-12-14T13:11:50.137950+00:00",
+    "last_checked": "2026-12-14T13:39:25.032497+00:00",
+    "last_rewritten": "2026-12-14T13:39:25.032497+00:00",
     "model": "gemini:gemini-3.8-flash",
     "input_evidence_count": 6,
     "languages": [
@@ -133,13 +133,13 @@
     }
   ],
   "analysis": {
-    "executive_summary_en": "MSI operates within the global computer and peripheral equipment industry, specializing in gaming hardware, discrete motherboards, graphics cards, and enterprise AI server solutions. The broader market experienced an export normalization in 2023 followed by an AI- and HPC-driven rebound in 2024, alongside global traditional PC shipment growth of 8.1% to 284.7 million units in 2025. Facing concentrated upstream chip suppliers (NVIDIA, AMD, Intel) and intense direct rivalry from peers ASUS and GIGABYTE, MSI's strategic positioning hinges on high-growth segments such as gaming OLED monitors and AI servers while managing memory cost inflation anticipated in 2026.",
-    "executive_summary_zh": "微星科技營運於全球電腦及週邊設備產業，核心深耕電競硬體、獨立主機板、顯示卡以及企業級 AI 伺服器解決方案。整體產業在歷經 2023 年出口去庫存後，於 2024 年在 AI 與高效能運算需求帶動下迎來復甦，2025 年全球傳統 PC 出貨量亦年增 8.1% 至 2.847 億台。面對高度集中之上游晶片供應商（NVIDIA、AMD、Intel）以及來自同業華碩與技嘉的激烈競爭，微星的策略關鍵在於布局高速成長的電競 OLED 顯示器與 AI 伺服器，同時因應 2026 年預期出現之記憶體零組件成本上漲壓力。",
+    "executive_summary_en": "MSI operates within the TWSE 'Computer and Peripheral Equipment' sector, facing direct rivalry with ASUS and GIGABYTE across gaming laptops, motherboards, and graphics cards. While 2025 global traditional PC shipments rebounded 8.1% YoY to 284.7 million units, 2026 faces slower shipment unit growth alongside higher ASPs driven by DRAM and NAND memory cost increases. In monthly revenue through November 2026, peers ASUS and GIGABYTE experienced explosive YoY growth of 43.6% and 104.9% powered by AI server demand, whereas MSI contracted 6.8% YoY (-5.6% YTD) due to a higher concentration in consumer and gaming hardware. High upstream silicon dependency (NVIDIA, AMD, Intel) and intense brand rivalry necessitate MSI's strategic expansion into higher-margin OLED gaming monitors and enterprise AI servers.",
+    "executive_summary_zh": "微星科技隸屬於證交所「電腦及週邊設備業」，在電競筆電、主機板與顯示卡領域與華碩及技嘉展開直接競爭。儘管 2025 年全球傳統 PC 出貨量年增 8.1% 至 2.847 億台，但 2026 年受 DRAM 與 NAND 記憶體成本上漲影響，預期呈現出貨趨緩但平均售價（ASP）提升的格局。截至 2026 年 11 月之月營收顯示，同業華碩與技嘉受惠於 AI 伺服器需求爆發，分別繳出單月年增 43.6% 與 104.9% 的亮眼表現，而微星因高度集中於消費與電競硬體，單月營收年減 6.8%（累計年減 5.6%）。面對上游晶片廠（NVIDIA、AMD、Intel）高度議價力與品牌寡占競爭，微星正積極拓展高毛利 OLED 電競顯示器及企業級 AI 伺服器以強化抗風險能力。",
     "industry_definition": {
       "sector_name_en": "Computer and Peripheral Equipment (Gaming PC, Motherboards, GPUs & AI Hardware)",
       "sector_name_zh": "電腦及週邊設備業（電競 PC、主機板、顯示卡與 AI 硬體）",
-      "summary_en": "Listed under TWSE code 2377, MSI specializes in personal computing and enterprise hardware. Its core competitive arena encompasses motherboards, discrete graphics cards (GPUs), gaming laptops, desktops, gaming monitors, and AIoT/server solutions, sharing direct market overlaps with peer competitors ASUS (2357) and GIGABYTE (2376).",
-      "summary_zh": "微星科技於臺灣證券交易所掛牌（股票代號 2377），專注於個人運算與企業硬體領域。其核心競爭範疇涵蓋主機板、獨立顯示卡（GPU）、電競筆電、桌機、電競顯示器以及 AIoT 與伺服器解決方案，與直接同業華碩（2357）及技嘉（2376）具有高度市場重疊。",
+      "summary_en": "MSI is listed on the Taiwan Stock Exchange under the Computer and Peripheral Equipment sector. Its primary business portfolio includes motherboards, discrete graphics cards (GPUs), gaming laptops, gaming desktops, gaming monitors, and enterprise AIoT/server solutions, sharing core overlapping markets with peers ASUS and GIGABYTE.",
+      "summary_zh": "微星科技掛牌於臺灣證券交易所「電腦及週邊設備業」。核心業務涵蓋主機板、獨立顯示卡（GPU）、電競筆電、電競桌上型電腦、電競顯示器，以及企業級 AIoT 與伺服器解決方案，與主要同業華碩及技嘉在核心市場高度重疊。",
       "core_segments_en": [
         "Motherboards",
         "Discrete Graphics Cards (GPUs)",
@@ -165,54 +165,40 @@
       ]
     },
     "market_size_and_growth": {
-      "summary_en": "Macro export indicators showed Taiwan's ICT product export orders contraction of 12.6% YoY in 2023 to US$166.02 billion before broader export recovery to US$589.54 billion (+5.1% YoY) in 2024 driven by AI/HPC. Global traditional PC volume reached 284.7 million units in 2025 (+8.1% YoY), with IDC projecting slower unit growth alongside higher ASPs for 2026 due to DRAM/NAND cost inflation. Standalone dollar market sizes for DIY motherboards and discrete GPUs are unavailable in public domain without paywalls.",
-      "summary_zh": "宏觀出口指標顯示，台灣資通信產品外銷訂單於 2023 年年減 12.6% 至 1,660.2 億美元，隨後受 AI 與高效能運算帶動，2024 年台灣整體外銷訂單回升至 5,895.4 億美元（年增 5.1%）。2025 年全球傳統 PC 出貨量達 2.847 億台（年增 8.1%），IDC 預估 2026 年受 DRAM 與 NAND 漲價影響將呈現出貨量趨緩但平均售價（ASP）提高的趨勢。獨立 DIY 主機板與獨立顯示卡之精確美元市場規模因受限於付費報告，在公開領域列為無法取得（Unavailable）。",
+      "summary_en": "Taiwan's ICT export orders rebounded 5.1% in 2024 to US$589.54 billion after an inventory-driven 12.6% drop in 2023, while global traditional PC shipments reached 284.7 million units in 2025 (+8.1% YoY). Looking into 2026, memory cost inflation is expected to elevate ASPs despite moderate shipment volumes; however, isolated dollar market size figures for discrete gaming GPUs and motherboards remain behind commercial paywalls.",
+      "summary_zh": "台灣資通信產品外銷訂單在歷經 2023 年庫存去化導致的 12.6% 衰退後，於 2024 年受惠 AI 與 HPC 帶動回升 5.1% 至 5,895.4 億美元；2025 年全球傳統 PC 出貨量則達 2.847 億台（年增 8.1%）。展望 2026 年，記憶體零組件漲價預期推升 ASP 但壓抑出貨量成長；而獨立電競顯示卡與主機板之精確美元市場規模受限於商業報告付費門檻，列為無法取得。",
       "metrics": [
         {
-          "metric_name_en": "Taiwan Information and Communication Products Export Orders",
+          "metric_name_en": "Taiwan Information & Communication Products Export Orders",
           "metric_name_zh": "台灣資通信產品外銷訂單金額",
-          "value_en": "US$166.02 billion (-12.6% YoY)",
-          "value_zh": "1,660.2 億美元（年減 12.6%）",
-          "period": "2023",
+          "value_en": "US$166.02 billion in 2023 (-12.6% YoY); Total Taiwan export orders US$589.54 billion in 2024 (+5.1% YoY)",
+          "value_zh": "2023 年 1,660.2 億美元（年減 12.6%）；2024 年台灣整體外銷訂單 5,895.4 億美元（年增 5.1%）",
+          "period": "2023–2024",
           "statement_type": "fact",
           "data_quality": "Verified",
           "source_type": "Open data",
           "source_name": "Ministry of Economic Affairs (MOEA) Taiwan — Department of Statistics",
           "source_url": "https://www.moea.gov.tw/MNS/dos/home/Home.aspx",
-          "note_en": "Covers laptops, motherboards, and computer peripherals amid post-pandemic inventory normalization.",
-          "note_zh": "涵蓋筆電、主機板及電腦周邊，反映疫後庫存去化壓力。"
-        },
-        {
-          "metric_name_en": "Taiwan Total Export Orders",
-          "metric_name_zh": "台灣整體外銷訂單金額",
-          "value_en": "US$589.54 billion (+5.1% YoY)",
-          "value_zh": "5,895.4 億美元（年增 5.1%）",
-          "period": "2024",
-          "statement_type": "fact",
-          "data_quality": "Verified",
-          "source_type": "Open data",
-          "source_name": "Ministry of Economic Affairs (MOEA) Taiwan — Department of Statistics",
-          "source_url": "https://www.moea.gov.tw/MNS/dos/home/Home.aspx",
-          "note_en": "Rebounded driven by AI and high-performance computing (HPC) demand expansion.",
-          "note_zh": "受惠於 AI 與高效能運算（HPC）需求擴張而回升。"
+          "note_en": "Reflects overall export demand recovery across laptops, motherboards, and computer peripherals.",
+          "note_zh": "反映涵蓋筆電、主機板與電腦周邊之整體出口訂單復甦趨勢。"
         },
         {
           "metric_name_en": "Global Traditional PC Shipments",
           "metric_name_zh": "全球傳統 PC 出貨量",
-          "value_en": "284.7 million units (+8.1% YoY)",
-          "value_zh": "2.847 億台（年增 8.1%）",
+          "value_en": "284.7 million units (+8.1% YoY in 2025; Q4 2025 reached 76.4 million units, +9.6% YoY)",
+          "value_zh": "2.847 億台（2025 全年年增 8.1%；2025 年第四季為 7,640 萬台，年增 9.6%）",
           "period": "2025",
           "statement_type": "fact",
           "data_quality": "Estimated",
           "source_type": "Media / third party",
           "source_name": "IDC Worldwide Quarterly Personal Computing Device Tracker (Public Press Release)",
           "source_url": "https://my.idc.com/getdoc.jsp?containerId=prUS53855725",
-          "note_en": "Covers desktops, notebooks, and workstations. Q4 2025 alone grew 9.6% YoY to 76.4 million units.",
-          "note_zh": "涵蓋桌機、筆電與工作站。2025 年第四季出貨量為 7,640 萬台，年增 9.6%。"
+          "note_en": "Covers desktops, notebooks, and workstations; 2026 outlook indicates slower shipment growth with higher ASPs due to memory cost increases.",
+          "note_zh": "涵蓋桌機、筆電與工作站；IDC 預期 2026 年受記憶體成本上漲影響，將呈現出貨量趨緩、ASP 提升格局。"
         },
         {
-          "metric_name_en": "Global Discrete Gaming GPU & Motherboard Market Dollar Size",
-          "metric_name_zh": "全球獨立電競顯示卡與主機板美元市場規模",
+          "metric_name_en": "Discrete Gaming Motherboard and AIB GPU Dollar Market Size",
+          "metric_name_zh": "獨立電競主機板與 AIB 顯示卡美元市場規模",
           "value_en": "Unavailable",
           "value_zh": "Unavailable（無法取得）",
           "period": "2025–2026",
@@ -221,19 +207,19 @@
           "source_type": "Media / third party",
           "source_name": "PRD Section 8 & Section 15 Compliance Check (Public Sources Checked)",
           "source_url": "https://www.trendforce.com/presscenter",
-          "note_en": "Proprietary research paywalls restrict granular dollar TAM for standalone DIY components; public proxy data used instead.",
-          "note_zh": "獨立 DIY 零組件之精確美元市場規模受限於商業付費報告，改以公開代理指標呈現。"
+          "note_en": "Specific global market dollar figures are proprietary behind paywalls; public PC shipments and OLED monitor growth serve as transparent proxies.",
+          "note_zh": "獨立板卡市場之美元總額受限於商業付費牆；系統遵循 PRD 規範不轉載或臆測付費數據，以公開 PC 與顯示器指標替代。"
         }
       ]
     },
     "key_industry_trends": [
       {
-        "trend_title_en": "Surging Gaming OLED Monitor Shipments Alongside Memory Cost Pressures",
-        "trend_title_zh": "電競 OLED 顯示器出貨暴增與記憶體零組件漲價壓力",
-        "fact_en": "TrendForce public research states that global OLED monitor shipments surged 86% YoY in 2025 driven by high-refresh-rate gaming demand, while DRAM and NAND Flash entered a supply-tightening and price-increase cycle from H2 2025 into 2026.",
-        "fact_zh": "TrendForce 公開研究指出，受高更新率電競需求帶動，2025 年全球 OLED 顯示器出貨量年增高達 86%，同時 DRAM 與 NAND Flash 自 2025 年下半年至 2026 年進入供貨吃緊與漲價循環。",
-        "interpretation_for_msi_en": "Presents an opportunity for MSI to expand its premium gaming monitor portfolio, but rising DRAM and NAND costs in 2026 pose gross margin pressure across its laptop and pre-built desktop lines.",
-        "interpretation_for_msi_zh": "為微星擴張高階電競顯示器產品線帶來龐大機會，但 2026 年 DRAM 與 NAND 成本上漲將對筆電與套裝桌機產品線的毛利率構成挑戰。",
+        "trend_title_en": "Surge in Gaming OLED Displays Amid Memory Cost Inflation",
+        "trend_title_zh": "高階電競 OLED 顯示器出貨爆發與記憶體零組件漲價壓力",
+        "fact_en": "According to TrendForce, global OLED monitor shipments surged 86% YoY in 2025 driven by high-refresh-rate gaming demand, while DRAM and NAND Flash entered a supply-tightening and price-increase cycle from H2 2025 into 2026.",
+        "fact_zh": "依據 TrendForce 研究，受高更新率電競需求帶動，2025 年全球 OLED 顯示器出貨量年增 86%，同時 DRAM 與 NAND Flash 自 2025 下半年至 2026 年進入供貨吃緊與漲價循環。",
+        "interpretation_for_msi_en": "MSI can capitalize on strong gaming display replacement momentum with high-margin OLED gaming monitors, but faces margin pressure across its gaming laptop and desktop lines if rising DRAM/NAND costs cannot be passed fully to retail consumers.",
+        "interpretation_for_msi_zh": "微星可藉由拓展高毛利 OLED 電競顯示器掌握升級紅利，但若無法將 DRAM 與 NAND 零組件漲價成本完全轉嫁給終端消費者，旗下電競筆電與桌機產品線將面臨毛利率壓縮風險。",
         "impact_direction": "mixed",
         "data_quality": "Estimated",
         "source_type": "Media / third party",
@@ -241,22 +227,22 @@
         "source_url": "https://www.trendforce.com.tw/presscenter/news/20250813-12668.html"
       },
       {
-        "trend_title_en": "Rapid Cloud AI Server Growth vs. Gradual Consumer AI PC Adoption",
-        "trend_title_zh": "雲端 AI 伺服器高速成長與消費端 AI PC 漸進滲透",
-        "fact_en": "Cloud AI server demand continues to expand at over 20% YoY, whereas consumer Edge AI / AI PC adoption progresses gradually as consumers await killer applications alongside Windows 10 end-of-support upgrade cycles.",
-        "fact_zh": "雲端 AI 伺服器需求維持逾 20% 年成長，而消費端 Edge AI／AI PC 普及則受限於缺乏殺手級 AI 應用，主要依賴 Windows 10 停止支援帶動之換機循環而呈漸進式推進。",
-        "interpretation_for_msi_en": "Explains MSI's aggressive push into enterprise AI server solutions while relying on core gaming loyalty and OS replacement cycles to maintain consumer PC momentum until killer AI apps emerge.",
-        "interpretation_for_msi_zh": "促使微星積極切入企業級 AI 伺服器市場尋求新動能，同時在消費端依賴核心電競品牌忠誠度與作業系統換機潮維持出貨動能，靜待殺手級 AI 應用成形。",
-        "impact_direction": "opportunity",
+        "trend_title_en": "Cloud AI Server Boom vs. Gradual Consumer AI PC Adoption",
+        "trend_title_zh": "雲端 AI 伺服器高速爆發與消費級 AI PC 漸進普及的分歧走勢",
+        "fact_en": "TrendForce highlights that cloud AI server demand continues expanding over 20% YoY, whereas consumer Edge AI / AI PC adoption remains gradual as users await killer applications alongside the Windows 10 replacement cycle. TWSE revenue for November 2026 confirms this divergence: GIGABYTE (+104.9% YoY) and ASUS (+43.6% YoY) surged due to strong AI server demand, while MSI (-6.8% YoY) lagged due to consumer PC exposure.",
+        "fact_zh": "TrendForce 指出雲端 AI 伺服器需求持續維持逾 20% 年成長，相較之下消費端 AI PC 滲透則呈漸進推進，主要受惠 Win10 換機潮並等待殺手級應用。2026 年 11 月證交所營收數據印證此分歧：技嘉（年增 104.9%）與華碩（年增 43.6%）受 AI 訂單暢旺帶動大幅成長，而微星（年減 6.8%）因消費型硬體占比高而相對承壓。",
+        "interpretation_for_msi_en": "MSI's delayed revenue acceleration relative to GIGABYTE and ASUS highlights an urgent imperative to accelerate enterprise AI server and AIoT shipments to avoid over-reliance on the slower consumer PC upgrade cycle.",
+        "interpretation_for_msi_zh": "微星營收表現落後於技嘉與華碩，凸顯其必須加快企業級 AI 伺服器與 AIoT 產品之出貨進度，以減輕對換機節奏相對緩慢之消費型 PC 的過度依賴。",
+        "impact_direction": "threat",
         "data_quality": "Estimated",
         "source_type": "Media / third party",
-        "source_name": "TrendForce Press Center (OLED Monitor & AI Industry Releases)",
+        "source_name": "TrendForce Press Center & TWSE OpenAPI",
         "source_url": "https://www.trendforce.com.tw/presscenter/news/20250813-12668.html"
       }
     ],
     "porters_five_forces": {
-      "plain_language_summary_en": "MSI operates in an industry characterized by high supplier power due to concentrated upstream chip vendors (NVIDIA, AMD, Intel) and intense direct rivalry among a concentrated cohort of Taiwan peers (ASUS, MSI, GIGABYTE). Buyers possess moderate-to-high leverage given transparent specs and component price sensitivities, while substitutes (consoles, handhelds) and new entrants present moderate and low-to-moderate threats respectively due to high thermal engineering and brand ecosystem barriers.",
-      "plain_language_summary_zh": "微星所處產業之供應商議價力極高（核心晶片高度集中於 NVIDIA、AMD、Intel），且與台灣同業（華碩、微星、技嘉）面臨激烈的寡占競爭。購買者因規格透明度高且對零組件價格敏感而具中高議價力；替代品（家用主機、掌機）威脅居中，而潛在進入者則因散熱研發門檻與品牌生態系壁壘而威脅度偏低至中。",
+      "plain_language_summary_en": "MSI operates in an industry defined by intense branded rivalry and very high supplier concentration. Upstream chip vendors (NVIDIA, AMD, Intel) dictate product cycles and component pricing, while peer competition against ASUS and GIGABYTE in gaming and AI servers remains fierce. Consumer price sensitivity and substitute devices keep buyer power and substitute threats at moderate-to-high levels.",
+      "plain_language_summary_zh": "微星所處產業具有高度品牌競爭與極高供應商集中度的特徵。上游核心晶片廠（NVIDIA、AMD、Intel）主導產品週期與配貨定價，而同業間在電競與 AI 伺服器領域與華碩、技嘉競爭激烈。消費端對價格敏感以及替代性遊戲裝置的存在，使買方議價力與替代品威脅維持在中至高度水準。",
       "forces": [
         {
           "force_en": "Competitive Rivalry",
@@ -264,8 +250,8 @@
           "intensity": "High",
           "intensity_zh": "高",
           "statement_type": "interpretation",
-          "rationale_en": "Downstream rivalry in gaming motherboards, GPUs, and gaming laptops is intensely concentrated among Taiwan leaders ASUS, MSI, and GIGABYTE, competing directly on thermal design, brand ecosystem loyalty, and new-generation GPU launch allocation cycles.",
-          "rationale_zh": "電競主機板、顯示卡與電競筆電之品牌競爭高度集中於台灣三雄華碩、微星與技嘉之間，三者在散熱工程、品牌生態系黏著度及新世代 GPU 首發供貨週期上展開直接且激烈的競爭。",
+          "rationale_en": "Branded rivalry in motherboards, GPUs, and gaming PCs is concentrated among ASUS, MSI, and GIGABYTE, competing directly on cooling design, brand ecosystems, and GPU launch timing. November 2026 revenue trends show ASUS (+43.6% YoY) and GIGABYTE (+104.9% YoY) capturing massive AI server market share while MSI contracted 6.8% YoY.",
+          "rationale_zh": "電競板卡與筆電品牌競爭集中於華碩、微星與技嘉，三方在散熱設計、生態系與新品首發供貨展開直接交鋒。2026 年 11 月營收顯示華碩（年增 43.6%）與技嘉（年增 104.9%）大舉搶佔 AI 伺服器紅利，微星單月年減 6.8%，競爭壓力顯著。",
           "evidence_ids": [
             "IND-01",
             "IND-06"
@@ -277,8 +263,8 @@
           "intensity": "High",
           "intensity_zh": "高",
           "statement_type": "interpretation",
-          "rationale_en": "Upstream core silicon architecture is an oligopoly dominated by NVIDIA, AMD, and Intel, granting them decisive pricing power and component allocation leverage, further amplified by 2026 DRAM/NAND memory price hikes.",
-          "rationale_zh": "上游核心運算晶片高度集中於 NVIDIA、AMD 與 Intel 三大龍頭，擁有絕對的定價與晶片配貨主導權，加上 2026 年預期之 DRAM 與 NAND 漲價循環，使零組件供應商具備極高議價能力。",
+          "rationale_en": "Core silicon is tightly controlled by upstream oligopolies (NVIDIA, AMD, Intel), giving them substantial leverage over chip pricing and allocation schedules. Additionally, tightening DRAM and NAND flash supply entering 2026 introduces further component cost pressure on MSI.",
+          "rationale_zh": "核心晶片高度寡占於 NVIDIA、AMD 與 Intel，晶片廠對定價與配貨週期擁有極高主導權。此外，2026 年記憶體（DRAM 與 NAND）供貨吃緊與價格調漲，進一步強化了上游零組件供應商的議價優勢。",
           "evidence_ids": [
             "IND-03",
             "IND-06"
@@ -290,8 +276,8 @@
           "intensity": "Moderate to High",
           "intensity_zh": "中高",
           "statement_type": "interpretation",
-          "rationale_en": "Consumer gaming buyers and DIY enthusiasts benefit from transparent cross-brand benchmark comparisons between ASUS, MSI, and GIGABYTE; rising memory prices in 2026 and slower shipment volumes may increase buyer price sensitivity.",
-          "rationale_zh": "消費端電競玩家與 DIY 用戶享有極為透明的跨品牌評測數據（華碩、微星、技嘉），且面對 2026 年記憶體零組件漲價推升終端 ASP，消費者在缺乏殺手級應用時對價格更為敏感，拉高購買者議價力。",
+          "rationale_en": "While PC gamers demonstrate brand loyalty toward premium thermal solutions and OLED displays, retail consumers face rising ASPs and have ample competing brand alternatives (ASUS, GIGABYTE), which limits MSI's ability to arbitrarily increase prices.",
+          "rationale_zh": "雖然高階玩家對散熱品質與 OLED 顯示技術具備一定品牌忠誠度，但面對 ASP 普遍調漲，終端消費者在華碩、技嘉等競品間切換成本低，限制了微星單方面轉嫁成本的定價彈性。",
           "evidence_ids": [
             "IND-03",
             "IND-05"
@@ -303,8 +289,8 @@
           "intensity": "Moderate",
           "intensity_zh": "中",
           "statement_type": "interpretation",
-          "rationale_en": "Dedicated gaming consoles and increasingly capable handheld gaming PCs serve as functional substitutes for traditional gaming desktops/laptops, though high-refresh OLED gaming and top-tier GPU performance maintain dedicated PC relevance.",
-          "rationale_zh": "家用遊戲主機與新興電競掌機對傳統電競桌機及筆電形成一定程度的功能替代，但高更新率 OLED 電競顯示與頂級獨立顯示卡的極致效能體驗仍維持專屬 PC 的核心必要性。",
+          "rationale_en": "Handheld gaming PCs and home gaming consoles offer alternative consumer gaming entertainment at fixed pricing, though high-performance DIY motherboards and discrete GPUs remain irreplaceable for high-end computing and AAA gaming.",
+          "rationale_zh": "掌上型電競裝置與家用遊戲主機提供具備定價優勢的娛樂替代方案，但高階 DIY 主機板與獨立顯示卡在頂級 3A 遊戲及高效能運算體驗上依然具備不可替代性。",
           "evidence_ids": [
             "IND-05",
             "IND-06"
@@ -316,8 +302,8 @@
           "intensity": "Low to Moderate",
           "intensity_zh": "低至中",
           "statement_type": "interpretation",
-          "rationale_en": "Entering the discrete GPU, motherboard, and high-performance gaming PC space requires deep technical know-how in thermal engineering, long-term supply allocation agreements with upstream chipmakers (NVIDIA/AMD/Intel), and global channel branding.",
-          "rationale_zh": "跨入獨立顯示卡、主機板與高階電競 PC 領域具備極高門檻，需要深厚的散熱工程設計能力、與上游晶片原廠（NVIDIA/AMD/Intel）長期配貨關係，以及成熟的全球通路與品牌號召力。",
+          "rationale_en": "Significant entry barriers exist, including strategic relationships with upstream chipmakers, global distribution and channel networks, motherboard BIOS engineering expertise, and high R&D capital requirements.",
+          "rationale_zh": "本產業具備顯著進入門檻，包含與上游晶片廠的長期合作夥伴關係、全球綿密的通路網絡、深厚的主機板 BIOS 與散熱研發能力，以及龐大的資本支出門檻。",
           "evidence_ids": [
             "IND-01",
             "IND-06"

@@ -4,9 +4,9 @@
     "section": "F2.3 Company Analysis — Operational",
     "target_company": "MSI / 微星科技 (2377)",
     "period": "2021–2025 (with 2026 strategic & operational outlook)",
-    "last_checked": "2026-12-14T13:13:03.402343+00:00",
-    "last_rewritten": "2026-12-14T13:13:03.402343+00:00",
-    "model": "groq:openai/gpt-oss-120b",
+    "last_checked": "2026-12-14T13:48:10.439015+00:00",
+    "last_rewritten": "2026-12-14T13:48:10.439015+00:00",
+    "model": "gemini:gemini-3.8-flash",
     "input_evidence_count": 6,
     "languages": [
       "en",
@@ -129,27 +129,27 @@
     }
   ],
   "analysis": {
-    "executive_summary_en": "MSI, a veteran ICT hardware maker with more than 30 years of experience, generated over NT$230 billion in revenue in 2025 and sells its products in more than 120 countries. Its portfolio spans gaming laptops, graphics cards, motherboards, desktops, monitors, peripherals, handheld gaming devices, servers, industrial computers, automotive electronics and charging solutions. Recent strategic moves emphasize AI‑enhanced PCs and servers (including immersion‑cooling), AIoT, automotive and charging offerings, and the expansion of the Claw handheld series. R&D concentrates on gaming, AI integration, cloud, automotive and eco‑design, while manufacturing is diversified across Taiwan, mainland China and overseas. Detailed segment‑by‑segment or regional revenue shares and specific major‑customer disclosures are not provided in the available sources.",
-    "executive_summary_zh": "微星擁有超過 30 年的 ICT 硬體經驗，2025 年營收突破 2,300 億新台幣，產品行銷逾 120 個國家。產品線涵蓋電競筆電、顯示卡、主機板、桌上型電腦、顯示器、周邊、掌上遊戲裝置、伺服器、工業電腦、車用電子與充電樁解決方案。近期策略聚焦 AI PC 與 AI 伺服器（含浸沒式冷卻）、AIoT、車用與充電方案，以及 Claw 掌機系列的擴張。研發重點為電競、AI 軟硬體整合、雲端、車用與綠色設計，製造布局分布於台灣、中國大陸及海外。細部產品或區域營收占比以及主要客戶資訊在現有資料中未揭露。",
+    "executive_summary_en": "Micro-Star International Co., Ltd. (MSI, TWSE: 2377) leverages over three decades of ICT engineering heritage to maintain a global presence across 120+ countries, generating annual revenue above NT$230 billion in 2025. While historical core revenue has centered on gaming motherboards, graphics cards, laptops (Stealth, Raider, Titan), and monitors, MSI is actively expanding into AI PCs, AI servers with immersion cooling, Claw handheld gaming devices, and automotive/charging solutions. Monthly revenue for 2026-11 reached NT$18.76 billion (-6.76% YoY, -3.60% MoM), bringing year-to-date revenue to NT$201.34 billion (-5.62% YoY). Operational talent pipelines are actively supported across Taiwan via the official recruitment portal and targeted listings for Product Managers, Project Managers, Engineers, Specialists, and administrative staff.",
+    "executive_summary_zh": "微星科技（MSI，股票代號 2377）深耕資通信（ICT）產業逾 30 年，產品行銷全球超過 120 個國家，2025 年年度營收突破 2,300 億新台幣。微星以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan）及顯示器等核心電競硬體為基礎，積極推進 AI PC、具備浸沒式冷卻技術之 AI 伺服器、Claw 掌機與車用／充電樁解決方案。2026 年 11 月最新單月營收達 187.59 億元（年減 6.76%，月減 3.60%），前 11 個月累計營收達 2,013.35 億元（年減 5.62%）。在組織營運上，微星持續透過官方人才招募網與各大徵才管道，積極延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員，厚植營運與研發能量。",
     "history_and_overview": {
-      "summary_en": "Founded as a designer and manufacturer of mainboards and add‑on cards, MSI has operated in the ICT industry for over three decades, markets products in over 120 countries, and achieved annual revenue above NT$230 billion in 2025.",
-      "summary_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，並於 2025 年使年度營收突破 2,300 億新台幣。",
+      "summary_en": "Founded as a designer and manufacturer of motherboards and add-on cards, MSI has operated in the ICT industry for over 30 years and is listed on the Taiwan Stock Exchange (TWSE: 2377). The company markets branded products across more than 120 countries globally and delivered annual revenue exceeding NT$230 billion in 2025.",
+      "summary_zh": "微星科技由早期主機板與介面卡設計製造起家，深耕資通信產業超過 30 年，並於台灣證券交易所掛牌上市（TWSE: 2377）。其自有品牌產品行銷全球逾 120 個國家，2025 年全年營收突破 2,300 億新台幣。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-01"
       ]
     },
     "products_and_services": {
-      "summary_en": "MSI's product lineup includes gaming, creator and business laptops (Stealth, Raider, Titan), graphics cards, motherboards, desktops, monitors (including OLED gaming monitors), peripherals, the Claw handheld series, servers, industrial computers, automotive electronics and charging‑station hardware/software solutions.",
-      "summary_zh": "微星產品線涵蓋筆記型電腦（含電競、創作者與商務系列，如 Stealth、Raider、Titan 等）、顯示卡、主機板、桌上型電腦、顯示器（含 OLED 電競顯示器）、電競周邊、掌上型遊戲裝置（Claw 系列）、伺服器、工業電腦、車用電子及充電樁軟硬體解決方案。",
+      "summary_en": "MSI's hardware and solutions portfolio spans gaming, creator, and business laptops (notably the Stealth, Raider, and Titan series), graphics cards, motherboards, desktop PCs, gaming and OLED monitors, gaming peripherals, and the Claw gaming handheld series. The company also supplies commercial and enterprise hardware including servers, industrial PCs, automotive electronics, and electric vehicle charging station hardware and software systems.",
+      "summary_zh": "微星產品與服務組合涵蓋電競、創作者及商務筆記型電腦（如 Stealth、Raider、Titan 系列）、顯示卡、主機板、桌上型電腦、電競與 OLED 顯示器、周邊配件以及 Claw 掌上型遊戲機；同時跨足伺服器、工業電腦、車用電子與電動車充電樁軟硬體整合系統等商用與企業端解決方案。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-02"
       ]
     },
     "segment_and_geographic_breakdown": {
-      "summary_en": "Granular line‑by‑line product revenue shares and regional revenue percentages are not disclosed in the current summary; only consolidated revenue (over NT$230 billion in 2025) and global market presence are mentioned.",
-      "summary_zh": "微星雖揭露整體營收趨勢（2025 年突破 2,300 億元）與行銷逾 120 國，但各細分產品與各地區之精確營收占比尚未納入本檔，需直接核對經會計師查核之年報財務附註。",
+      "summary_en": "Unavailable in public seed summary. Although MSI achieved consolidated annual revenue above NT$230 billion in 2025 and sells products across 120+ countries, granular percentage breakdowns by product segment and geographic region are not populated in summary disclosures and require verification against audited financial statement notes.",
+      "summary_zh": "Unavailable（摘要資料暫缺細分數據）。微星 2025 年合併營收突破 2,300 億新台幣且銷售遍及全球 120 餘國，但各細分產品線與地理區域的具體營收貢獻比例尚未於公開摘要中完整量化，需以經會計師查核之財務報告附註為準。",
       "status": "Unavailable",
       "data_quality": "Unavailable",
       "evidence_ids": [
@@ -157,8 +157,8 @@
       ]
     },
     "major_customers": {
-      "summary_en": "Specific end‑customer and distributor names are not publicly disclosed; MSI sells primarily through global retail, e‑commerce, distributor and enterprise B2B channels across more than 120 countries.",
-      "summary_zh": "除非單一客戶占合併營收達 10% 以上而須於查核財報附註揭露，否則個別終端客戶與經銷商名稱通常不予公開；微星主要透過遍及逾 120 國之全球零售、電商、代理商及企業 B2B 通路銷售。",
+      "summary_en": "Unavailable. Specific end-customer and retailer identities are not disclosed in corporate filings unless an individual customer contributes 10% or more of consolidated revenue. MSI distributes primarily through worldwide retail, e-commerce, third-party distribution, and enterprise B2B partner channels across 120+ countries.",
+      "summary_zh": "Unavailable（具體客戶名稱未揭露）。除非單一客戶營收貢獻達合併營收之 10% 以上而依法揭露於財報附註，否則個別終端客戶與經銷通路名稱不予公開；微星主要透過遍布 120 多個國家之全球零售通路、電商平台、代理商及企業 B2B 通路進行銷售。",
       "status": "Unavailable",
       "data_quality": "Unavailable",
       "evidence_ids": [
@@ -166,16 +166,16 @@
       ]
     },
     "assets_rd_and_resources": {
-      "summary_en": "MSI focuses R&D on gaming hardware, AI hardware‑software integration, cloud computing, servers, automotive electronics, AIoT and eco‑design. Manufacturing is diversified and localized across Taiwan, mainland China and overseas facilities. The company holds SBTi validation and EPEAT Climate+ Champion recognition. Exact patent counts, equipment book values and plant‑by‑plant headcount are currently unavailable.",
-      "summary_zh": "微星研發聚焦電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色設計，營運上推動台灣、中國大陸及海外據點之多元化與區域化製造布局，並取得 SBTi 驗證及 EPEAT Climate+ Champion 榮譽。至於最新專利總數、機器設備帳面價值及各廠區精確員工人數，因尚未自年報／永續報告書量化附表逐項摘錄，暫標示為 Unavailable。",
+      "summary_en": "MSI targets R&D investments toward gaming hardware, AI hardware-software integration, cloud computing, servers, automotive electronics, AIoT, and eco-friendly design, supported by diversified and regionalized manufacturing footprints across Taiwan, mainland China, and overseas sites. MSI maintains SBTi validation and EPEAT Climate+ Champion sustainability status. Operational hiring actively sources entry-level and experienced talent across Taiwan for PM, PjM, Engineer, Specialist, and Staff roles via https://hrrecruit.msi.com/. Detailed plant-by-plant headcount, equipment book values, and cumulative patent counts remain marked Unavailable pending extraction from annual ESG and financial tables.",
+      "summary_zh": "微星研發重心聚焦於電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色永續設計，並於台灣、中國大陸及海外廠區落實多元與區域化製造布局；永續管理上已通過 SBTi 驗證並獲 EPEAT Climate+ Champion 肯定。人才資源方面，微星透過官方招募網（https://hrrecruit.msi.com/）與各大人力平台持續招募產品經理（PM）、專案管理師（PjM）、軟硬體工程師、專業專員及行政職員。至於各廠區詳細員工人數、機器設備帳面價值與專利總件數，則暫列為 Unavailable，待查核年報與永續報告書細表。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-05"
       ]
     },
     "recent_developments_and_strategy": {
-      "summary_en": "MSI is expanding AI PCs and AI servers (including immersion cooling), scaling AIoT, automotive and charging solutions, and broadening its gaming hardware portfolio such as the Claw handheld series.",
-      "summary_zh": "微星近期策略布局包括擴展 AI PC 與 AI 伺服器（含浸沒式冷卻技術）、深化 AIoT 與車用／充電方案，以及拓展 Claw 掌上型遊戲裝置等電競產品。",
+      "summary_en": "MSI's strategic roadmap prioritizes the rapid rollout of AI PCs, AI servers with immersion cooling capabilities, edge AIoT applications, automotive/EV charging solutions, and the expansion of the Claw handheld ecosystem. Operationally, monthly revenue for 2026-11 stood at NT$18.76 billion (-6.76% YoY, -3.60% MoM), bringing 2026 cumulative year-to-date revenue to NT$201.34 billion (-5.62% YoY), reflecting cyclical industry normalization as newly introduced AI server, automotive, and handheld initiatives scale up.",
+      "summary_zh": "微星近期策略重心在於加速擴展 AI PC、導入具備浸沒式冷卻技術之 AI 伺服器、深化 AIoT 與車用／充電樁方案，並拓展 Claw 電競掌機產品生態系。營運實績方面，2026 年 11 月單月合併營收為 187.59 億元（年減 6.76%，月減 3.60%），2026 年前 11 個月累計營收達 2,013.35 億元（年減 5.62%），反映產業景氣調節下，微星持續推動 AI 伺服器、車用與掌機等新興動能之商業化進展。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-06"
