@@ -228,41 +228,17 @@ export function InsightsPage({ annual, lang }) {
 
 /* ───────────── Jobs ───────────── */
 
-function DiffGroup({ label, items, emptyText }) {
-  return (
-    <div className="pg-card">
-      <h5>{label} ({items.length})</h5>
-      {items.length === 0 ? (
-        <p className="pg-note">{emptyText}</p>
-      ) : (
-        <ul>
-          {items.map((item, idx) => (
-            <li key={`${item.id || "job"}-${item.change_status || "diff"}-${idx}`}>
-              <strong>{pick(item, "company")}</strong> · {pick(item, "job_title")}{" "}
-              <span>({pick(item, "location") || "—"})</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
 export function JobsPage() {
   const state = useJson("job_openings.json");
   return (
     <LoadGate state={state}>
       {(d) => {
         const m = d.metadata || {};
-        const prev = d.comparison_with_previous || {};
         const snapshots = Array.isArray(m.available_snapshots)
           ? m.available_snapshots
           : m.snapshot_date
           ? [m.snapshot_date]
           : [];
-        const newItems = Array.isArray(prev.new_items) ? prev.new_items : [];
-        const stillOpenItems = Array.isArray(prev.still_open_items) ? prev.still_open_items : [];
-        const closedItems = Array.isArray(prev.closed_items) ? prev.closed_items : [];
 
         const byCompany = (d.companies || []).map((c) => ({
           c,
@@ -286,40 +262,6 @@ export function JobsPage() {
               </p>
             )}
             {m.compliance_note && <p className="pg-note">{pick(m, "compliance_note")}</p>}
-
-            <Block title={tr("與前次比較", "Compared with previous check")}>
-              <ul className="pg-stats">
-                <li><strong>{prev.new_count ?? "—"}</strong> {tr("新增", "new")}</li>
-                <li><strong>{prev.still_open_count ?? "—"}</strong> {tr("仍開放", "still open")}</li>
-                <li><strong>{prev.closed_count ?? "—"}</strong> {tr("已關閉", "closed")}</li>
-              </ul>
-              {prev.previous_snapshot_date && (
-                <p className="pg-note">
-                  {tr("前次快照日期", "Previous snapshot")}: {prev.previous_snapshot_date}
-                </p>
-              )}
-              {prev.note && <p className="pg-note">{pick(prev, "note")}</p>}
-
-              <div className="pg-two">
-                <DiffGroup
-                  label={tr("新增職缺", "New openings")}
-                  items={newItems}
-                  emptyText={tr("無新增項目", "No new openings")}
-                />
-                <DiffGroup
-                  label={tr("仍開放職缺", "Still open")}
-                  items={stillOpenItems}
-                  emptyText={tr("無持續開放項目", "No still-open openings")}
-                />
-              </div>
-              <div style={{ marginTop: 14 }}>
-                <DiffGroup
-                  label={tr("已關閉職缺", "Closed openings")}
-                  items={closedItems}
-                  emptyText={tr("無已關閉項目", "No closed openings")}
-                />
-              </div>
-            </Block>
 
             {byCompany.map(({ c, jobs }) => (
               <Block
