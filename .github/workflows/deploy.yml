@@ -6,6 +6,10 @@ on:
     branches:
       - master
   workflow_dispatch:
+  # Re-deploy after the daily data update (commits made by a bot do not trigger "push").
+  workflow_run:
+    workflows: ["Update data"]
+    types: [completed]
 
 permissions:
   contents: read
