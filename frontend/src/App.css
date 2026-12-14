@@ -852,4 +852,33 @@ select {
   .section-heading {
     align-items: flex-start;
   }
+}.audio-guide-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.audio-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--pg-line, #dfe4ec);
+  background: var(--pg-surface, #ffffff);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.audio-guide-btn.playing {
+  border-color: #5479ad;
+}
+
+.audio-guide-voice {
+  font-size: 11px;
+  color: #6e7888;
 }
