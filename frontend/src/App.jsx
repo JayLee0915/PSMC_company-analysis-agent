@@ -817,16 +817,16 @@ function getProjectContent(T) {
   return {
     paragraphs: [
       T(
-        "Company Analysis Agent 是一套 AI 研究工具，專門分析微星科技（MSI，股票代號 2377）以及兩家競爭者技嘉（2376）與華碩（2357）。由於三家公司皆為固定設定，訪客不需要輸入或選擇公司。",
-        "The Company Analysis Agent is an AI research tool that analyzes MSI (Micro-Star International, stock code 2377) alongside two competitors: GIGABYTE (2376) and ASUS (2357). Because these three companies are fixed, visitors do not need to pick or type in a company name."
+        "Company Analysis Agent 是一套 AI 研究工具，專門分析微星科技（MSI，股票代號 2377）以及兩家競爭者技嘉（2376）與華碩（2357）。由於三家公司皆為固定設定，訪客不需要輸入或選擇公司。AI 撰寫的分析內容皆為事先產生並定期更新，訪客瀏覽時不會即時呼叫 AI。",
+        "The Company Analysis Agent is an AI research tool that analyzes MSI (Micro-Star International, stock code 2377) alongside two competitors: GIGABYTE (2376) and ASUS (2357). Because these three companies are fixed, visitors do not need to pick or type in a company name. The AI-written analysis is generated in advance and refreshed on a schedule; no AI runs when a visitor opens a page."
       ),
       T(
-        "系統會蒐集開放資料及其他合法取得的來源，標示每筆資料的來源類型，並從總體環境、產業與競爭者、公司本身三個層次進行分析，最後以圖表、即時與定期更新的商業洞察（Insights）以及新鮮人職缺呈現。",
-        "The tool gathers open data and other legally accessible sources, labels where each piece of information comes from, and breaks down the analysis across three levels: the macro environment, the industry and competitors, and MSI itself. Visitors can explore the results through charts, live and regularly refreshed business insights (Insights), and entry-level job openings."
+        "系統會蒐集開放資料及其他合法取得的來源，標示每筆資料的來源類型，並從總體環境、產業與競爭者、公司本身三個層次進行分析，最後以圖表、商業洞察（Insights）以及新鮮人職缺呈現。",
+        "The tool gathers open data and other legally accessible sources, labels where each piece of information comes from, and breaks down the analysis across three levels: the macro environment, the industry and competitors, and MSI itself. Results are presented through charts, business insights (Insights), and entry-level job openings."
       ),
       T(
-        "本網站託管於 GitHub Pages。月營收、公司新聞與職缺每天上午 9:00（台北時間）自動更新，其中華碩職缺取自官方校園徵才頁面；微星與技嘉職缺則因官方頁面或人力銀行限制自動讀取，因此直接採用靜態資料。此外，AI 產生的產業分析、營運分析與商業洞察（Insights）皆支援中英雙語並整合最新動態與即時／定期更新資料，讓每個數字與論述都能追溯來源。",
-        "Hosted on GitHub Pages, the site updates monthly revenue, company news, and job openings automatically every day at 9:00 a.m. (Taipei time). ASUS job openings are pulled directly from its official campus recruitment page, while MSI and GIGABYTE listings are kept static because automated fetching is blocked or restricted on their portals and job boards. In addition, the AI-generated Industry Analysis, Company Operational Analysis, and Business Insights (Insights) support both Chinese and English while incorporating live/regularly refreshed updates so every claim and number stays traceable to a source."
+        "本網站為託管於 GitHub Pages 的靜態網站：資料檔由 GitHub Actions 排程更新後重新部署，瀏覽時不會即時運算。月營收（TWSE）、公司新聞與華碩職缺每天上午 9:00（台北時間）自動更新（月營收數字每月才會出現新資料）。AI 產生的產業分析、營運分析與商業洞察（Insights）支援中英雙語，每週一上午 10:00（台北時間）依固定證據及最新月營收與新聞重新撰寫。2021–2025 年財務數據由公開財報計算而來，總體環境（PESTEL）則依固定證據整理，這兩項為手動更新。華碩職缺取自官方校園徵才頁面（若讀取失敗則改用人工整理清單）；微星與技嘉的官方徵才頁面及人力銀行會封鎖自動讀取，因此職缺採用人工整理的靜態清單。",
+        "This is a static site hosted on GitHub Pages: scheduled GitHub Actions refresh the data files and redeploy the site, so nothing is computed while you browse. Monthly revenue (TWSE), company news, and ASUS job openings update automatically every day at 9:00 a.m. (Taipei time); new revenue figures appear only once a month. The AI-generated Industry Analysis, Company Operational Analysis, and Business Insights (Insights) are bilingual and are rewritten every Monday at 10:00 a.m. (Taipei time) from fixed evidence plus the latest revenue and news. The 2021–2025 financials are calculated from public filings and the PESTEL analysis is built from a fixed evidence set; both are updated manually. ASUS openings come from its official campus recruitment page (with a manual list as fallback if the fetch fails); MSI and GIGABYTE block automated access on their career pages and job boards, so their openings are manually curated static lists."
       ),
     ],
     facts: [
@@ -844,14 +844,14 @@ function getProjectContent(T) {
       },
       {
         label: T("資料更新", "Updates"),
-        value: T("每日 09:00 自動更新（台北時間）· Insights 即時／定期同步", "Daily at 9:00 a.m. (Taipei time) · Insights live/periodic sync"),
+        value: T("每日：月營收、新聞、華碩職缺 · 每週：AI 分析與 Insights · 手動：財務數據、PESTEL", "Daily: revenue, news, ASUS jobs · Weekly: AI analysis & Insights · Manual: financials, PESTEL"),
       },
     ],
     covers: [
       T("總體環境（PESTEL）", "Macro environment (PESTEL)"),
       T("產業與競爭者", "Industry and competitors"),
       T("公司營運與財務", "Company operations and finance"),
-      T("即時／定期更新的商業洞察與圖表", "Live/regularly updated business insights and charts"),
+      T("每週更新的商業洞察與圖表", "Weekly-refreshed business insights and charts"),
       T("新鮮人職缺", "Entry-level job openings"),
     ],
     users: [
