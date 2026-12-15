@@ -181,7 +181,7 @@ export const TEAM = [
     ],
     roleZh: "參與並完成小組 PRD、營運分析、產業分析、職缺分析與團隊成員頁；網頁功能（雙語、語音導覽、主題切換、頁尾）。",
     roleEn:
-      "Participated in and finalized the Group PRD; built the Company (Operational), Industry & Competitors, Jobs, and Team Member pages; built the web features (bilingual support, audio guide, theme, and footer).",
+      "Participated in and finalized the Group PRD; built the Company (Operational), Industry, Jobs, and Team Member pages; and built the web features (bilingual support, audio guide, theme, and footer).",
     dept: { zh: "國企", en: "International Business" },
     year: { zh: "三年級", en: "Junior (3rd year)" },
     ai: {
