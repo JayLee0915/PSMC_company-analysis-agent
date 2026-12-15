@@ -1591,6 +1591,7 @@ function App() {
           <p>{tr("本網頁僅供學習用途，不構成投資或求職建議。", "For educational purposes only. This is not investment or career advice.")}</p>
         </div>
       </aside>
+      <div className={`nav-backdrop ${navOpen ? "show" : ""}`} onClick={() => setNavOpen(false)} aria-hidden="true"></div>
 
       <main className="main-content">
         <header className="topbar">
