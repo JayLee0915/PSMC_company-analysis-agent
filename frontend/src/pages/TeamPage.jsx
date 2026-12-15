@@ -87,7 +87,7 @@ export const TEAM = [
     roleZh: "參與小組 PRD；完成競爭者分析（技嘉與華碩）與初步測試，著重重疊的業務領域。",
     roleEn:
       "Participated in the group PRD; completed the competitor analysis (GIGABYTE and ASUS) and initial tests, with a stronger focus on overlapping business segments.",
-    dept: { zh: "SPSW", en: "SPSW" },
+    dept: { zh: "社工系", en: "SPSW" },
     year: { zh: "二年級", en: "2nd year (Sophomore)" },
     ai: {
       tools: [
