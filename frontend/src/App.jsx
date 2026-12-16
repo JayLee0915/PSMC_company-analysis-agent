@@ -181,6 +181,8 @@ function speakable(text, L) {
   s = s.replace(/(事實|推論)（(Fact|Interpretation)）：?/g, (m, zh) => (zh === "推論" ? "推論：" : ""));
   s = s.replace(/\bFact:\s*/g, "").replace(/\bInterpretation:\s*/g, "Interpretation: ");
   s = s.replace(/\bUnavailable\b/g, L ? "unavailable" : "無資料");
+  // Chinese voices read "AI" as one syllable ("ai"); say the full word instead.
+  if (!L) s = s.replace(/\bAI\b/g, "人工智慧");
   return s;
 }
 
