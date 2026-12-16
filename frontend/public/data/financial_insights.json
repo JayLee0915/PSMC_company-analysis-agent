@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-14T15:46:02.390549+00:00",
-  "model": "groq:openai/gpt-oss-120b",
+  "model": "groq:openai/gpt-oss-120b (summary and figures corrected with Claude, 2026-12-16)",
   "period": "2021-2025",
   "companies": [
     "2377",
@@ -10,7 +10,7 @@
   "analysis": {
     "msi_analysis": {
       "company": "MSI",
-      "overall_trend": "營收在2021年為2018.1億新台幣，2022年下降至1804.1億後，2023至2025年持續回升，2025年達2301.9億，呈現先跌後升的總體趨勢。毛利、營業利益與淨利則自2021年最高點持續下降，2025年分別為2521.3億、638.8億、574.8億，呈現明顯的獲利衰退。",
+      "overall_trend": "營收在2021年為2018.1億新台幣，2022年下降至1804.1億後，2023至2025年持續回升，2025年達2,302.0億，呈現先跌後升的總體趨勢。毛利、營業利益與淨利則自2021年最高點持續下降，2025年分別為252.1億、63.9億、57.5億，呈現明顯的獲利衰退。",
       "profitability": "毛利率由2021年的18.95%逐年下降至2025年的10.95%，營業利益率從9.90%跌至2.78%，淨利率從8.38%跌至2.50%，顯示成本與費用壓力持續加大。ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，公司資產報酬與股東權益報酬均大幅衰退。",
       "efficiency": "存貨週轉率在2021年為5.00次，至2025年降至4.84次，略有下降，顯示存貨管理效率稍減。應收帳款週轉率則由7.91次提升至9.19次，表明收款速度改善。總資產週轉率從2.24次跌至1.92次後回升至2.12次，資產使用效率在2023年以後逐步恢復。",
       "important_findings": [
@@ -50,13 +50,13 @@
       ]
     },
     "synthesis": {
-      "executive_summary": "MSI在2021‑2025年呈現營收先跌後升的趨勢，2025年營收回升至2301.9億新台幣，但毛利率、營業利益率與淨利率持續下滑，獲利指標已跌至歷史低點。相較之下，ASUS在2024‑2025年營收大幅回彈至738.9億新台幣，毛利率與營業利益率在2025年穩定於約15%與5%之間，ROA與ROE亦恢復至較高水平。缺乏GIGABYTE的財務資料，使得無法完整比較三家公司。2026年11月營收較上月下降3.6%，全年迄今下降5.6%。同時，MSI推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
+      "executive_summary": "微星營收於2022年下滑後回升，2025年達2,302.0億元；但毛利率、營業利益率與淨利率在2021至2025年間持續下滑，2025年為五年最低。同年華碩營收7,389.0億元、技嘉3,369.4億元，兩者的營業利益率與ROE均高於微星。2026年11月微星營收較上月減少3.6%，今年累計較去年同期減少5.6%。近期微星推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
       "peer_comparison": [
-        "MSI營收在2025年為2301.9億新台幣，較ASUS的738.9億新台幣規模大約3倍，但MSI的毛利率僅10.95%且持續下降；ASUS的毛利率在2025年約15%至17%之間，較MSI為佳。",
-        "MSI的營業利益率2025年為2.78%，遠低於ASUS 2025年約5%‑6%的營業利益率，顯示MSI的營運效率較弱。",
-        "MSI的ROE從2021年的40.96%跌至2025年的10.70%，ASUS則從2022年的低點回升至2025年的16.21%，ASUS的股東回報表現較佳。",
-        "在資產運用方面，MSI的總資產週轉率在2025年回升至2.12次，ASUS則從1.19次提升至1.24次，MSI的資產使用效率較高，但兩者的存貨週轉率皆呈下降或僅小幅提升，需留意庫存管理。",
-        "缺乏GIGABYTE的營收、利潤、效率與風險指標，無法完成完整的同業比較。"
+        "2025年營收：微星 2,302.0億元、華碩 7,389.0億元、技嘉 3,369.4億元；華碩約為微星的 3.2 倍，技嘉約為 1.5 倍。",
+        "2025年毛利率：微星 10.95%、華碩 15.11%、技嘉 10.44%。",
+        "2025年營業利益率：微星 2.78%、華碩 5.37%、技嘉 4.98%。",
+        "2025年ROE：微星 10.70%、華碩 16.21%、技嘉 22.85%。",
+        "2025年總資產週轉率：微星 2.12次、華碩 1.24次、技嘉 2.52次。"
       ],
       "msi_strengths": [
         "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
@@ -82,25 +82,25 @@
         "資本支出與現金流量（若取得相關資料）"
       ],
       "limitations": [
-        "僅有MSI與ASUS的財務摘要，缺乏GIGABYTE的營收、獲利、效率與風險指標，無法完成完整的三方比較。",
+        "同業比較採用公司整體合併數字；華碩與技嘉的產品組合與微星不同，不能直接視為同一業務的比較。",
         "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
         "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
       ],
-      "executive_summary_zh": "MSI在2021‑2025年呈現營收先跌後升的趨勢，2025年營收回升至2301.9億新台幣，但毛利率、營業利益率與淨利率持續下滑，獲利指標已跌至歷史低點。相較之下，ASUS在2024‑2025年營收大幅回彈至738.9億新台幣，毛利率與營業利益率在2025年穩定於約15%與5%之間，ROA與ROE亦恢復至較高水平。缺乏GIGABYTE的財務資料，使得無法完整比較三家公司。2026年11月營收較上月下降3.6%，全年迄今下降5.6%。同時，MSI推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
-      "executive_summary_en": "MSI showed a revenue trend of decline followed by recovery from 2021 to 2025, with 2025 revenue rebounding to NT$230.19 billion, but gross margin, operating margin and net margin continued to fall, pushing profitability metrics to historic lows. In contrast, ASUS saw a strong revenue rebound in 2024‑2025 to NT$73.89 billion, with gross margin and operating margin stabilizing around 15% and 5% in 2025, and ROA and ROE returning to higher levels. Lack of GIGABYTE financial data prevents a complete three‑company comparison. In November 2026, MSI’s monthly revenue fell 3.6% month‑over‑month and 5.6% year‑to‑date, while the company announced a new Avengers‑themed graphics card and partnerships with Zhonghua Chuangzhi and Zhenhong International to advance Edge AI and AI creation applications.",
+      "executive_summary_zh": "微星營收於2022年下滑後回升，2025年達2,302.0億元；但毛利率、營業利益率與淨利率在2021至2025年間持續下滑，2025年為五年最低。同年華碩營收7,389.0億元、技嘉3,369.4億元，兩者的營業利益率與ROE均高於微星。2026年11月微星營收較上月減少3.6%，今年累計較去年同期減少5.6%。近期微星推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
+      "executive_summary_en": "MSI's revenue dipped in 2022 and then recovered to NT$230.2 billion in 2025, but gross, operating and net margins fell every year from 2021 to 2025 and ended at a five-year low. In 2025 ASUS reported NT$738.9 billion and GIGABYTE NT$336.9 billion, and both had a higher operating margin and ROE than MSI. In November 2026, MSI's revenue fell 3.6% from the previous month, and year-to-date revenue was 5.6% below the same period a year earlier. MSI also announced an Avengers: Doomsday themed graphics card and partnerships with Zhonghua Chuangzhi and Zhenhong International on Edge AI and AI creation applications.",
       "peer_comparison_zh": [
-        "MSI營收在2025年為2301.9億新台幣，較ASUS的738.9億新台幣規模大約3倍，但MSI的毛利率僅10.95%且持續下降；ASUS的毛利率在2025年約15%至17%之間，較MSI為佳。",
-        "MSI的營業利益率2025年為2.78%，遠低於ASUS 2025年約5%‑6%的營業利益率，顯示MSI的營運效率較弱。",
-        "MSI的ROE從2021年的40.96%跌至2025年的10.70%，ASUS則從2022年的低點回升至2025年的16.21%，ASUS的股東回報表現較佳。",
-        "在資產運用方面，MSI的總資產週轉率在2025年回升至2.12次，ASUS則從1.19次提升至1.24次，MSI的資產使用效率較高，但兩者的存貨週轉率皆呈下降或僅小幅提升，需留意庫存管理。",
-        "缺乏GIGABYTE的營收、利潤、效率與風險指標，無法完成完整的同業比較。"
+        "2025年營收：微星 2,302.0億元、華碩 7,389.0億元、技嘉 3,369.4億元；華碩約為微星的 3.2 倍，技嘉約為 1.5 倍。",
+        "2025年毛利率：微星 10.95%、華碩 15.11%、技嘉 10.44%。",
+        "2025年營業利益率：微星 2.78%、華碩 5.37%、技嘉 4.98%。",
+        "2025年ROE：微星 10.70%、華碩 16.21%、技嘉 22.85%。",
+        "2025年總資產週轉率：微星 2.12次、華碩 1.24次、技嘉 2.52次。"
       ],
       "peer_comparison_en": [
-        "MSI’s 2025 revenue of NT$230.19 billion is about three times ASUS’s NT$73.89 billion, but MSI’s gross margin is only 10.95% and continues to decline; ASUS’s gross margin in 2025 is around 15%‑17%, which is better than MSI’s.",
-        "MSI’s operating margin in 2025 is 2.78%, far below ASUS’s roughly 5%‑6% operating margin in 2025, indicating weaker operational efficiency for MSI.",
-        "MSI’s ROE fell from 40.96% in 2021 to 10.70% in 2025, whereas ASUS recovered from a low point in 2022 to 16.21% in 2025, showing better shareholder return for ASUS.",
-        "In terms of asset utilization, MSI’s total asset turnover rose to 2.12 times in 2025, while ASUS improved from 1.19 to 1.24 times; MSI’s asset usage efficiency is higher, but both companies’ inventory turnover either declined or only slightly improved, warranting attention to inventory management.",
-        "The lack of GIGABYTE’s revenue, profit, efficiency and risk metrics prevents a complete peer comparison."
+        "Revenue in 2025: MSI NT$230.2 billion, ASUS NT$738.9 billion, GIGABYTE NT$336.9 billion. ASUS is about 3.2 times MSI's size and GIGABYTE about 1.5 times.",
+        "Gross margin in 2025: MSI 10.95%, ASUS 15.11%, GIGABYTE 10.44%.",
+        "Operating margin in 2025: MSI 2.78%, ASUS 5.37%, GIGABYTE 4.98%.",
+        "ROE in 2025: MSI 10.70%, ASUS 16.21%, GIGABYTE 22.85%.",
+        "Total asset turnover in 2025: MSI 2.12 times, ASUS 1.24 times, GIGABYTE 2.52 times."
       ],
       "msi_strengths_zh": [
         "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
@@ -149,12 +149,12 @@
         "Capital expenditures and cash flow (if data becomes available)"
       ],
       "limitations_zh": [
-        "僅有MSI與ASUS的財務摘要，缺乏GIGABYTE的營收、獲利、效率與風險指標，無法完成完整的三方比較。",
+        "同業比較採用公司整體合併數字；華碩與技嘉的產品組合與微星不同，不能直接視為同一業務的比較。",
         "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
         "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
       ],
       "limitations_en": [
-        "Only MSI and ASUS financial summaries are available; lack of GIGABYTE revenue, profit, efficiency and risk indicators prevents a full three‑company comparison.",
+        "Peer figures are whole-company consolidated results; ASUS and GIGABYTE have different product mixes, so this is not a like-for-like segment comparison.",
         "Analysis does not include cash flow, capital expenditures, debt structure or liquidity metrics, potentially overlooking aspects of financial soundness.",
         "Absence of industry, macro‑economic and market segment data limits assessment of external factors on company performance."
       ]
