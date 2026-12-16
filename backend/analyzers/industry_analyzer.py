@@ -65,7 +65,8 @@ def load_live_industry_context() -> dict:
     if NEWS_FILE.exists():
         try:
             news_data = json.loads(NEWS_FILE.read_text(encoding="utf-8"))
-            articles = news_data.get("articles", news_data) if isinstance(news_data, dict) else news_data
+            # company_news.json stores the headlines under "items" (not "articles").
+            articles = news_data.get("items", []) if isinstance(news_data, dict) else news_data
             if isinstance(articles, list):
                 context["recent_company_news"] = articles[:15]
         except Exception as e:
