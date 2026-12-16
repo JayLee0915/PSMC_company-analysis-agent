@@ -2505,3 +2505,50 @@
 .gl-link:hover {
   border-color: var(--pg-link);
 }
+
+/* ----- Team: team journey + member video ----- */
+.tm-team-journey p {
+  margin: 0 0 12px;
+  line-height: 1.75;
+}
+.tm-team-journey p:last-child { margin-bottom: 0; }
+.tm-video {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tm-video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--tm-accent);
+}
+.tm-video-short .tm-video-frame {
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+}
+.tm-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tm-video-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--tm-accent);
+  color: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.tm-video-link:hover {
+  background: var(--tm-accent);
+  color: #fff;
+}
