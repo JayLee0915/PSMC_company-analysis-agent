@@ -48,6 +48,39 @@ def load_env():
             os.environ[key] = value
 
 
+def summarize_hiring(jobs_data: dict) -> dict:
+    """Compact hiring context built from the real structure of job_openings.json."""
+    meta = jobs_data.get("metadata") or {}
+    openings = jobs_data.get("verified_sample_openings") or []
+    names = {}
+    by_company, by_role, by_origin = {}, {}, {}
+    for job in openings:
+        code = str(job.get("company_code"))
+        names.setdefault(code, job.get("company_en") or code)
+        by_company[code] = by_company.get(code, 0) + 1
+        by_role.setdefault(code, {})
+        role = job.get("role_category") or "Other"
+        by_role[code][role] = by_role[code].get(role, 0) + 1
+        origin = job.get("data_origin") or "manual"
+        by_origin.setdefault(code, {})
+        by_origin[code][origin] = by_origin[code].get(origin, 0) + 1
+    change = jobs_data.get("comparison_with_previous") or {}
+    return {
+        "snapshot_date": meta.get("snapshot_date"),
+        "experience_level": meta.get("experience_level"),
+        "region": meta.get("region"),
+        # Tells the model which companies' lists are live-scraped and which are curated by hand.
+        "live_fetch_status": meta.get("live_fetch_status"),
+        "entry_level_openings_by_company": {names[c]: n for c, n in by_company.items()},
+        "role_mix_by_company": {names[c]: roles for c, roles in by_role.items()},
+        "data_origin_by_company": {names[c]: o for c, o in by_origin.items()},
+        "change_vs_previous_snapshot": {
+            k: change.get(k)
+            for k in ("previous_snapshot_date", "current_snapshot_date", "new_count", "still_open_count", "closed_count")
+        },
+    }
+
+
 def load_live_operational_context() -> dict:
     """Load latest hiring trends, company news, and monthly revenue for MSI (2377)."""
     context = {}
@@ -63,18 +96,15 @@ def load_live_operational_context() -> dict:
         try:
             jobs_data = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
             if isinstance(jobs_data, dict):
-                context["hiring_summary"] = {
-                    k: v
-                    for k, v in jobs_data.items()
-                    if k in ("updated_at", "summary", "role_distribution", "companies")
-                }
+                context["hiring_summary"] = summarize_hiring(jobs_data)
         except Exception as e:
             print(f"[WARN] Could not read {JOBS_FILE}: {e}", file=sys.stderr)
 
     if NEWS_FILE.exists():
         try:
             news_data = json.loads(NEWS_FILE.read_text(encoding="utf-8"))
-            articles = news_data.get("articles", news_data) if isinstance(news_data, dict) else news_data
+            # company_news.json stores the headlines under "items" (not "articles").
+            articles = news_data.get("items", []) if isinstance(news_data, dict) else news_data
             if isinstance(articles, list):
                 msi_news = [a for a in articles if a.get("company_code") == "2377" or "MSI" in str(a)]
                 context["msi_recent_news"] = msi_news[:10]
