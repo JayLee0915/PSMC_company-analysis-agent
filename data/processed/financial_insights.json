@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T15:46:02.390549+00:00",
-  "model": "groq:openai/gpt-oss-120b (summary and figures corrected with Claude, 2026-12-16)",
+  "generated_at": "2026-12-16T02:44:10.748677+00:00",
+  "model": "groq:openai/gpt-oss-120b",
   "period": "2021-2025",
   "companies": [
     "2377",
@@ -50,7 +50,7 @@
       ]
     },
     "synthesis": {
-      "executive_summary": "微星營收於2022年下滑後回升，2025年達2,302.0億元；但毛利率、營業利益率與淨利率在2021至2025年間持續下滑，2025年為五年最低。同年華碩營收7,389.0億元、技嘉3,369.4億元，兩者的營業利益率與ROE均高於微星。2026年11月微星營收較上月減少3.6%，今年累計較去年同期減少5.6%。近期微星推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
+      "executive_summary": "微星科技（MSI，股票代號 2377）深耕資通信硬體領域逾 30 年，營運據點與通路遍及全球超過 120 個國家。日常營運以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan 系列）及顯示器為核心，並持續推進 AI PC、浸沒式冷卻伺服器、Claw 掌機與車用／充電樁方案。組織與資源運作上，微星兼顧研發與區域化製造布局，並透過官方招募網與人力管道延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員。",
       "peer_comparison": [
         "2025年營收：微星 2,302.0億元、華碩 7,389.0億元、技嘉 3,369.4億元；華碩約為微星的 3.2 倍，技嘉約為 1.5 倍。",
         "2025年毛利率：微星 10.95%、華碩 15.11%、技嘉 10.44%。",
@@ -59,35 +59,44 @@
         "2025年總資產週轉率：微星 2.12次、華碩 1.24次、技嘉 2.52次。"
       ],
       "msi_strengths": [
-        "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
-        "應收帳款週轉率由7.91次提升至9.19次，收款效率改善。",
-        "總資產週轉率在2023年後逐步回升至2.12次，資產使用效率有回彈跡象。"
+        "2021 年毛利率 18.95% 與營業利益率 9.9% 為歷史最高，顯示核心產品具高獲利能力。",
+        "資產報酬率 (ROA) 2021 年達 18.82%，股東權益報酬率 (ROE) 2021 年高達 40.96%，顯示資本運用效率優異。",
+        "存貨週轉率 2021 年為 5.0，2025 年仍維持在 4.84，供應鏈管理穩健。",
+        "總資產週轉率 2021 年 2.24，2025 年仍保持在 2.12，營運資產利用率高。",
+        "全球通路超過 120 個國家，市場覆蓋廣泛。",
+        "近期與中華創智、朕宏國際等合作推動 Edge AI、AI Agent 與 AI 創作應用，展現技術延伸與新市場開拓。",
+        "持續推出高階電競鍵盤（如 STRIKE 700 WIRELESS 8K HE）與 AI PC、浸沒式冷卻伺服器等新產品線。"
       ],
       "msi_weaknesses": [
-        "毛利率從2021年的18.95%下降至2025年的10.95%，毛利率壓縮嚴重。",
-        "營業利益率與淨利率分別跌至2.78%與2.50%，獲利能力持續衰退。",
-        "ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，資本回報大幅下降。",
-        "存貨週轉率從5.00次微降至4.84次，顯示庫存管理效率略有減弱。"
+        "毛利率從 2021 年的 18.95% 下降至 2025 年的 10.95%，顯示成本壓力或價格競爭加劇。",
+        "營業利益率與淨利率同樣呈下降趨勢，2025 年分別僅為 2.78% 與 2.5%。",
+        "ROA 從 2021 年的 18.82% 降至 2025 年的 5.28%，資產回報顯著減弱。",
+        "2025 年營收僅為 2,302.0億元，較 2021 年的 2,018.1億元增幅有限，且 2026 年 11 月月營收較去年同期下降 6.76%。",
+        "受美國對高階晶片的出口管制及台灣戰略高科技商品出口許可制度影響，可能面臨出口審核與市場限制。",
+        "匯率波動（新台幣對美元升貶）對成本與海外收入的影響尚未量化，增加財務不確定性。"
       ],
       "risks": [
-        "毛利率與營業利益率持續下滑，若成本無法有效控制，未來獲利可能進一步侵蝕。",
-        "ROA、ROE大幅下降，若資本回報無法回升，可能削弱投資者信心與股價表現。",
-        "存貨週轉率下降可能導致資金佔用增加，市場需求波動時存貨跌價風險上升。"
+        "政治風險：台灣高科技商品出口許可制度與美國對中國的先進晶片出口管制可能增加合規成本與市場准入障礙。",
+        "經濟風險：新台幣匯率波動影響美元計價的零組件成本與海外收入折算，對毛利率產生不確定影響。",
+        "技術風險：AI、資料中心與高效能運算市場競爭激烈，若新產品（AI PC、浸沒式冷卻伺服器）未能快速獲得市場接受，可能拖累營收。",
+        "環境與法規風險：歐盟 RoHS、WEEE、REACH 以及台灣碳費門檻的合規需求增加測試與回收成本，且目前缺乏連續的排放下降數據。",
+        "市場需求風險：全球遊戲硬體支出波動與消費者偏好變化可能影響筆記型電腦與顯示器的銷售。"
       ],
       "watchlist": [
-        "毛利率與營業利益率的變化趨勢",
-        "ROA與ROE的恢復情形",
-        "存貨週轉率與庫存天數",
-        "應收帳款週轉率持續改善程度",
-        "資本支出與現金流量（若取得相關資料）"
+        "AI PC 與 AI 伺服器產品的市場接受度與營收貢獻。",
+        "浸沒式冷卻伺服器與車用/充電樁解決方案的商業化進度。",
+        "與中華創智、朕宏國際等合作的 Edge AI 與 AI Agent 應用落地情形。",
+        "競爭對手 ASUS、GIGABYTE 在高階顯示卡與筆記型電腦領域的策略變化。",
+        "新產品如 STRIKE 700 WIRELESS 8K HE 鍵盤的銷售表現與品牌效應。"
       ],
       "limitations": [
-        "同業比較採用公司整體合併數字；華碩與技嘉的產品組合與微星不同，不能直接視為同一業務的比較。",
-        "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
-        "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
+        "缺乏各產品線（如主機板、顯示卡、筆電）之細部營收與毛利分解，無法量化單一事業部的貢獻。",
+        "未提供現金流、資本支出或負債結構的年度數據，限制對財務健康度的完整評估。",
+        "環境與 ESG 數據僅有部分年份的排放與再生能源比例，無法驗證持續下降趨勢。",
+        "僅有 2026 年 11 月單月營收與成長率，缺乏完整的季度或全年更新數據。"
       ],
-      "executive_summary_zh": "微星營收於2022年下滑後回升，2025年達2,302.0億元；但毛利率、營業利益率與淨利率在2021至2025年間持續下滑，2025年為五年最低。同年華碩營收7,389.0億元、技嘉3,369.4億元，兩者的營業利益率與ROE均高於微星。2026年11月微星營收較上月減少3.6%，今年累計較去年同期減少5.6%。近期微星推出以《復仇者聯盟：末日之戰》為主題的顯示卡，並與中華創智及朕宏國際合作推動Edge AI與AI創作應用。",
-      "executive_summary_en": "MSI's revenue dipped in 2022 and then recovered to NT$230.2 billion in 2025, but gross, operating and net margins fell every year from 2021 to 2025 and ended at a five-year low. In 2025 ASUS reported NT$738.9 billion and GIGABYTE NT$336.9 billion, and both had a higher operating margin and ROE than MSI. In November 2026, MSI's revenue fell 3.6% from the previous month, and year-to-date revenue was 5.6% below the same period a year earlier. MSI also announced an Avengers: Doomsday themed graphics card and partnerships with Zhonghua Chuangzhi and Zhenhong International on Edge AI and AI creation applications.",
+      "executive_summary_zh": "微星科技（MSI，股票代號 2377）深耕資通信硬體領域逾 30 年，營運據點與通路遍及全球超過 120 個國家。日常營運以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan 系列）及顯示器為核心，並持續推進 AI PC、浸沒式冷卻伺服器、Claw 掌機與車用／充電樁方案。組織與資源運作上，微星兼顧研發與區域化製造布局，並透過官方招募網與人力管道延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員。",
+      "executive_summary_en": "Micro-Star International Co., Ltd. (MSI, TWSE: 2377) brings over three decades of ICT hardware engineering experience across more than 120 countries. Its day-to-day operations center on gaming motherboards, graphics cards, laptops (Stealth, Raider, Titan), and monitors, alongside expanding execution in AI PCs, servers with immersion cooling, Claw handheld gaming devices, and automotive/EV charging solutions. On the organizational side, MSI supports R&D and regionalized manufacturing while hiring across Taiwan via its official career portal and job boards for Product Managers, Project Managers, Engineers, Specialists, and staff.",
       "peer_comparison_zh": [
         "2025年營收：微星 2,302.0億元、華碩 7,389.0億元、技嘉 3,369.4億元；華碩約為微星的 3.2 倍，技嘉約為 1.5 倍。",
         "2025年毛利率：微星 10.95%、華碩 15.11%、技嘉 10.44%。",
@@ -103,62 +112,80 @@
         "Total asset turnover in 2025: MSI 2.12 times, ASUS 1.24 times, GIGABYTE 2.52 times."
       ],
       "msi_strengths_zh": [
-        "2023‑2025年營收回升，2025年達2301.9億新台幣，顯示市場需求恢復。",
-        "應收帳款週轉率由7.91次提升至9.19次，收款效率改善。",
-        "總資產週轉率在2023年後逐步回升至2.12次，資產使用效率有回彈跡象。"
+        "2021 年毛利率 18.95% 與營業利益率 9.9% 為歷史最高，顯示核心產品具高獲利能力。",
+        "資產報酬率 (ROA) 2021 年達 18.82%，股東權益報酬率 (ROE) 2021 年高達 40.96%，顯示資本運用效率優異。",
+        "存貨週轉率 2021 年為 5.0，2025 年仍維持在 4.84，供應鏈管理穩健。",
+        "總資產週轉率 2021 年 2.24，2025 年仍保持在 2.12，營運資產利用率高。",
+        "全球通路超過 120 個國家，市場覆蓋廣泛。",
+        "近期與中華創智、朕宏國際等合作推動 Edge AI、AI Agent 與 AI 創作應用，展現技術延伸與新市場開拓。",
+        "持續推出高階電競鍵盤（如 STRIKE 700 WIRELESS 8K HE）與 AI PC、浸沒式冷卻伺服器等新產品線。"
       ],
       "msi_strengths_en": [
-        "Revenue rebounded from 2023 to 2025, reaching NT$230.19 billion in 2025, indicating recovery in market demand.",
-        "Accounts receivable turnover improved from 7.91 to 9.19 times, showing better collection efficiency.",
-        "Total asset turnover gradually rose after 2023 to 2.12 times, suggesting a rebound in asset utilization efficiency."
+        "2021 gross margin of 18.95% and operating margin of 9.9% represent the highest historical profitability, indicating strong core product economics.",
+        "Return on assets (ROA) of 18.82% and return on equity (ROE) of 40.96% in 2021 demonstrate superior capital efficiency.",
+        "Inventory turnover of 5.0 in 2021 and 4.84 in 2025 show robust supply‑chain management.",
+        "Total asset turnover of 2.24 in 2021 and 2.12 in 2025 indicates high utilization of operating assets.",
+        "Global channel presence in more than 120 countries provides extensive market reach.",
+        "Recent partnerships with 中華創智 and 朕宏國際 to advance Edge AI, AI Agents, and AI‑driven creative applications illustrate technology expansion and new market opportunities.",
+        "Continuous product launches such as the STRIKE 700 WIRELESS 8K HE gaming keyboard, AI PCs, and immersion‑cooled servers broaden the portfolio."
       ],
       "msi_weaknesses_zh": [
-        "毛利率從2021年的18.95%下降至2025年的10.95%，毛利率壓縮嚴重。",
-        "營業利益率與淨利率分別跌至2.78%與2.50%，獲利能力持續衰退。",
-        "ROA從18.82%降至5.28%，ROE從40.96%降至10.70%，資本回報大幅下降。",
-        "存貨週轉率從5.00次微降至4.84次，顯示庫存管理效率略有減弱。"
+        "毛利率從 2021 年的 18.95% 下降至 2025 年的 10.95%，顯示成本壓力或價格競爭加劇。",
+        "營業利益率與淨利率同樣呈下降趨勢，2025 年分別僅為 2.78% 與 2.5%。",
+        "ROA 從 2021 年的 18.82% 降至 2025 年的 5.28%，資產回報顯著減弱。",
+        "2025 年營收僅為 2,302.0億元，較 2021 年的 2,018.1億元增幅有限，且 2026 年 11 月月營收較去年同期下降 6.76%。",
+        "受美國對高階晶片的出口管制及台灣戰略高科技商品出口許可制度影響，可能面臨出口審核與市場限制。",
+        "匯率波動（新台幣對美元升貶）對成本與海外收入的影響尚未量化，增加財務不確定性。"
       ],
       "msi_weaknesses_en": [
-        "Gross margin fell from 18.95% in 2021 to 10.95% in 2025, indicating severe margin compression.",
-        "Operating margin and net margin dropped to 2.78% and 2.50% respectively, reflecting continued profit decline.",
-        "ROA declined from 18.82% to 5.28% and ROE from 40.96% to 10.70%, showing a sharp drop in capital returns.",
-        "Inventory turnover slipped from 5.00 to 4.84 times, indicating slightly weaker inventory management efficiency."
+        "Gross margin fell from 18.95% in 2021 to 10.95% in 2025, indicating rising cost pressure or pricing competition.",
+        "Operating margin and net margin also declined, reaching only 2.78% and 2.5% respectively in 2025.",
+        "ROA dropped from 18.82% in 2021 to 5.28% in 2025, showing a sharp reduction in asset efficiency.",
+        "Revenue growth is modest (2,302.0億元 in 2025 vs 2,018.1億元 in 2021) and November 2026 monthly revenue was down 6.76% YoY.",
+        "Exposure to U.S. export controls on advanced chips and Taiwan’s strategic high‑tech export permits may trigger export reviews and market restrictions.",
+        "Currency fluctuations (TWD/USD) affect component costs and overseas revenue translation, but the net impact cannot be quantified with the available data."
       ],
       "risks_zh": [
-        "毛利率與營業利益率持續下滑，若成本無法有效控制，未來獲利可能進一步侵蝕。",
-        "ROA、ROE大幅下降，若資本回報無法回升，可能削弱投資者信心與股價表現。",
-        "存貨週轉率下降可能導致資金佔用增加，市場需求波動時存貨跌價風險上升。"
+        "政治風險：台灣高科技商品出口許可制度與美國對中國的先進晶片出口管制可能增加合規成本與市場准入障礙。",
+        "經濟風險：新台幣匯率波動影響美元計價的零組件成本與海外收入折算，對毛利率產生不確定影響。",
+        "技術風險：AI、資料中心與高效能運算市場競爭激烈，若新產品（AI PC、浸沒式冷卻伺服器）未能快速獲得市場接受，可能拖累營收。",
+        "環境與法規風險：歐盟 RoHS、WEEE、REACH 以及台灣碳費門檻的合規需求增加測試與回收成本，且目前缺乏連續的排放下降數據。",
+        "市場需求風險：全球遊戲硬體支出波動與消費者偏好變化可能影響筆記型電腦與顯示器的銷售。"
       ],
       "risks_en": [
-        "Continued decline in gross margin and operating margin could further erode profitability if costs are not effectively controlled.",
-        "Sharp drops in ROA and ROE may weaken investor confidence and stock performance if capital returns do not recover.",
-        "Falling inventory turnover could increase capital tied up in stock and raise the risk of inventory write‑downs during demand fluctuations."
+        "Political risk: Taiwan’s strategic high‑tech export permit regime and U.S. export controls on advanced chips could raise compliance costs and restrict market access.",
+        "Economic risk: Fluctuations in the TWD/USD exchange rate affect USD‑priced component costs and overseas revenue translation, creating uncertainty for margins.",
+        "Technological risk: Intense competition in AI, data‑center and high‑performance computing markets means that new offerings (AI PCs, immersion‑cooled servers) may face slow adoption and revenue drag.",
+        "Environmental & legal risk: Compliance with EU RoHS, WEEE, REACH and Taiwan’s carbon‑fee thresholds adds testing, reporting and take‑back costs, and continuous emissions‑reduction data are not available.",
+        "Demand risk: Global gaming‑hardware spending cycles and shifting consumer preferences could impact laptop and monitor sales."
       ],
       "watchlist_zh": [
-        "毛利率與營業利益率的變化趨勢",
-        "ROA與ROE的恢復情形",
-        "存貨週轉率與庫存天數",
-        "應收帳款週轉率持續改善程度",
-        "資本支出與現金流量（若取得相關資料）"
+        "AI PC 與 AI 伺服器產品的市場接受度與營收貢獻。",
+        "浸沒式冷卻伺服器與車用/充電樁解決方案的商業化進度。",
+        "與中華創智、朕宏國際等合作的 Edge AI 與 AI Agent 應用落地情形。",
+        "競爭對手 ASUS、GIGABYTE 在高階顯示卡與筆記型電腦領域的策略變化。",
+        "新產品如 STRIKE 700 WIRELESS 8K HE 鍵盤的銷售表現與品牌效應。"
       ],
       "watchlist_en": [
-        "Trend of gross margin and operating margin changes",
-        "Recovery of ROA and ROE",
-        "Inventory turnover and days inventory outstanding",
-        "Continued improvement of accounts receivable turnover",
-        "Capital expenditures and cash flow (if data becomes available)"
+        "Market adoption and revenue contribution of AI PCs and AI server offerings.",
+        "Commercial rollout progress of immersion‑cooled servers and automotive/EV charging solutions.",
+        "Execution of Edge AI and AI Agent collaborations with 中華創智 and 朕宏國際.",
+        "Strategic moves by competitors ASUS and GIGABYTE in high‑end graphics cards and laptops.",
+        "Sales performance and brand impact of new products such as the STRIKE 700 WIRELESS 8K HE gaming keyboard."
       ],
       "limitations_zh": [
-        "同業比較採用公司整體合併數字；華碩與技嘉的產品組合與微星不同，不能直接視為同一業務的比較。",
-        "分析未包含現金流量、資本支出、負債結構或流動性指標，可能忽略財務穩健性的重要面向。",
-        "缺乏產業、宏觀經濟與市場細分資料，無法判斷外部因素對各公司績效的影響。"
+        "缺乏各產品線（如主機板、顯示卡、筆電）之細部營收與毛利分解，無法量化單一事業部的貢獻。",
+        "未提供現金流、資本支出或負債結構的年度數據，限制對財務健康度的完整評估。",
+        "環境與 ESG 數據僅有部分年份的排放與再生能源比例，無法驗證持續下降趨勢。",
+        "僅有 2026 年 11 月單月營收與成長率，缺乏完整的季度或全年更新數據。"
       ],
       "limitations_en": [
-        "Peer figures are whole-company consolidated results; ASUS and GIGABYTE have different product mixes, so this is not a like-for-like segment comparison.",
-        "Analysis does not include cash flow, capital expenditures, debt structure or liquidity metrics, potentially overlooking aspects of financial soundness.",
-        "Absence of industry, macro‑economic and market segment data limits assessment of external factors on company performance."
+        "No granular revenue or margin breakdown by product line (e.g., motherboards, graphics cards, laptops), preventing assessment of individual segment contributions.",
+        "Annual cash‑flow, capital‑expenditure, and debt structure figures are not provided, limiting a full financial health analysis.",
+        "Environmental and ESG data are limited to occasional emission and renewable electricity percentages, insufficient to confirm a consistent downward trend.",
+        "Only a single month (November 2026) of revenue and growth data is available, lacking comprehensive quarterly or full‑year updates."
       ]
     }
   },
-  "live_synced_at": "2026-12-14T15:46:02.390549+00:00"
+  "live_synced_at": "2026-12-16T02:44:10.748677+00:00"
 }
