@@ -8,6 +8,7 @@ import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.j
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
 import { TeamPage, TEAM, INSTRUCTOR } from "./pages/TeamPage.jsx";
+import { GlossaryPage, GLOSSARY, CATEGORIES as GLOSSARY_CATEGORIES } from "./pages/GlossaryPage.jsx";
 import RevenueChart from "./RevenueChart.jsx";
 
 const navigation = [
@@ -19,6 +20,7 @@ const navigation = [
   { id: "insights", label: "商業洞察", icon: "✧" },
   { id: "jobs", label: "職缺分析", icon: "♙" },
   { id: "sources", label: "資料來源", icon: "▧" },
+  { id: "glossary", label: "名詞解釋", en: "Glossary", icon: "§" },
   { id: "team", label: "團隊成員", en: "Team Member", icon: "☺" },
 ];
 
@@ -572,6 +574,13 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
       `The team page lists the instructor, ${INSTRUCTOR.en}, and the five group members. ` +
         TEAM.map((m) => `${m.en}${m.roleEn ? ": " + m.roleEn : ""}`).join(". ") +
         "."
+    );
+
+  /* ----- Glossary ----- */
+  narrate.glossary = () =>
+    T(
+      `名詞解釋頁收錄 ${GLOSSARY.length} 個平台常用的用語，分成${GLOSSARY_CATEGORIES.map((c) => c.zh).join("、")}共 ${GLOSSARY_CATEGORIES.length} 類。可以用搜尋框輸入中文、英文或縮寫，也可以用分類按鈕快速篩選。每個財務比率都附上本站實際使用的算法，並標示該用語出現在哪些頁面。`,
+      `The glossary page explains ${GLOSSARY.length} terms used across the platform, in ${GLOSSARY_CATEGORIES.length} groups: ${GLOSSARY_CATEGORIES.map((c) => c.en).join(", ")}. Use the search box with Chinese, English or an abbreviation, or the category buttons to filter. Each financial ratio shows the formula this site actually uses, and every term links to the pages where it appears.`
     );
 
   const cleaned = {};
@@ -1832,6 +1841,14 @@ function App() {
             <InsightsPage annual={annualData} lang={lang} />
           ) : activePage === "jobs" ? (
             <JobsPage />
+          ) : activePage === "glossary" ? (
+            <GlossaryPage
+              onGo={(id) => {
+                setActivePage(id);
+                window.history.replaceState(null, "", `#${id}`);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
           ) : activePage === "team" ? (
             <TeamPage />
           ) : (
