@@ -96,6 +96,19 @@ function PestelItem({ item, lang }) {
           <p><ReadMore text={uncertainty} maxChars={260} /></p>
         </>
       )}
+      {item.evidence_refs?.length > 0 && (
+        <>
+          <h6>{tr("資料來源", "Sources")}</h6>
+          <ul className="pg-sources">
+            {item.evidence_refs.map((r) => (
+              <li key={r.evidence_id}>
+                <SourceLink name={r.source_name} url={/^https?:/.test(r.source_url) ? r.source_url : ""} />
+                {r.source_date && r.source_date !== "None" && <span> · {r.source_date}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </article>
   );
 }
@@ -202,6 +215,8 @@ function CompetitorComparison({ annual }) {
 
 export function IndustryPage({ annual, lang }) {
   const state = useJson("industry_analysis.json");
+  // Weekly AI text; until the first successful run the team text above is shown.
+  const ai = useJson("competitor_analysis.json").data;
   return (
     <LoadGate state={state}>
       {(d) => {
@@ -266,16 +281,31 @@ export function IndustryPage({ annual, lang }) {
             <Block title={tr("競爭者", "Competitors")}
                    sub={tr("競爭者為團隊指定；理由與比較限制如下。", "Competitors are chosen by the team. The reason for each and the limits of the comparison are shown below.")}>
               <div className="pg-two">
-                {COMPETITORS.map((c) => (
-                  <div className="pg-card" key={c.code}>
-                    <h5>{tr(c.zh, c.en)} <span className="pg-code">{c.code}</span></h5>
-                    <p>{tr(c.why_zh, c.why_en)}</p>
-                    {c.limit_zh && <p className="pg-caveat"><span className="pg-label">{tr("比較限制", "Limit")}</span> {tr(c.limit_zh, c.limit_en)}</p>}
-                  </div>
-                ))}
+                {COMPETITORS.map((c) => {
+                  const t = { ...c, ...ai?.competitors?.[c.code] };
+                  return (
+                    <div className="pg-card" key={c.code}>
+                      <h5>{tr(c.zh, c.en)} <span className="pg-code">{c.code}</span></h5>
+                      <p>{tr(t.why_zh, t.why_en)}</p>
+                      {t.comparison_zh && <p>{tr(t.comparison_zh, t.comparison_en)}</p>}
+                      <p className="pg-caveat"><span className="pg-label">{tr("比較限制", "Limit")}</span> {tr(t.limit_zh, t.limit_en)}</p>
+                    </div>
+                  );
+                })}
               </div>
               <p className="pg-note">
-                <SourceType value="Manually entered" /> {tr("依產品需求文件第 14 節；股票代號與業務重疊待對照證交所與年報再確認。", "From PRD section 14. Stock codes and business overlap are still to be double-checked against TWSE and the annual reports.")}
+                {ai ? (
+                  <>
+                    <Statement type="interpretation" />{" "}
+                    {tr("AI 撰寫，每週更新。最後改寫：", "Written by AI, updated weekly. Last rewritten: ")}
+                    {formatDate(ai.generated_at)} · {ai.model}
+                  </>
+                ) : (
+                  <>
+                    <SourceType value="Manually entered" />{" "}
+                    {tr("依產品需求文件第 14 節。", "From PRD section 14.")}
+                  </>
+                )}
               </p>
             </Block>
             <Block title={tr("產品競爭比較", "Competitive Product Comparison")}>
