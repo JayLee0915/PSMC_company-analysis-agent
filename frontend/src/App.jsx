@@ -435,7 +435,7 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
       ["history_and_overview", "公司沿革與概況", "History and overview"],
       ["products_and_services", "產品與服務", "Products and services"],
       ["segment_and_geographic_breakdown", "業務與地區分布", "Segment and geographic breakdown"],
-      ["major_customers", "主要客戶", "Major customers"],
+      ["major_customers", "客戶與銷售通路", "Customers and sales channels"],
       ["assets_rd_and_resources", "資產、研發與資源", "Assets, R and D, and resources"],
       ["recent_developments_and_strategy", "近期發展與策略", "Recent developments and strategy"],
     ].forEach(([key, zh, en]) => {
