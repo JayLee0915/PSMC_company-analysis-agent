@@ -158,6 +158,14 @@
           "Latest export control announcements by the U.S. Bureau of Industry and Security (BIS) regarding advanced computing chips and related products.",
           "Changes in chip origin and compliance documentation from MSI's key suppliers.",
           "Export license review turnaround times and approval rates in key customer markets."
+        ],
+        "opportunities_en": [],
+        "threats_en": [
+          "Taiwanese and U.S. export-control policies may raise MSI's compliance costs and risk shipment delays.",
+          "Failure to respond in time could cost MSI sales opportunities in certain high-value markets."
+        ],
+        "neutral_or_unclear_en": [
+          "It is not yet confirmed which specific MSI products fall under control lists, so the extent of the impact remains uncertain."
         ]
       },
       "data_gaps": [
@@ -294,6 +302,15 @@
           "MSI's foreign currency exposure ratio and hedging ratio",
           "Changes in procurement costs for key components",
           "Share of overseas revenue and exchange rate translation impact"
+        ],
+        "opportunities_en": [
+          "A stronger NT dollar may lower the NT-dollar cost of some USD-priced imported components; the actual benefit depends on purchasing currencies and hedging arrangements."
+        ],
+        "threats_en": [
+          "A stronger NT dollar may reduce overseas revenue when translated into NT dollars; the actual impact depends on revenue currencies and hedging arrangements."
+        ],
+        "neutral_or_unclear_en": [
+          "The net effect of 2025 exchange-rate movements on MSI cannot be determined from the annual average rate alone."
         ]
       },
       "data_gaps": [
@@ -496,7 +513,12 @@
         ],
         "key_monitoring_indicators_en": [
           "Annual changes in gaming hardware spending, MSI product sales trends, employee training hours and satisfaction, parental leave take-up and post-return retention rates, and occupational safety incident rates and ISO 45001 certification status."
-        ]
+        ],
+        "opportunities_en": [
+          "Growth in gaming-hardware spending supports market demand; employee training strengthens R&D and innovation; family-friendly policies and occupational-safety measures improve talent retention and operational stability."
+        ],
+        "threats_en": [],
+        "neutral_or_unclear_en": []
       },
       "data_gaps": [
         "缺乏微星自有的電競硬體銷售或市占率資料以驗證需求轉化；未有培訓成效與研發成果的直接關聯數據；缺少長期員工留任與離職率的統計；未提供職安事故發生率的具體數字。"
@@ -875,6 +897,17 @@
           "MSI's annual Scope 1+2 emissions",
           "Renewable electricity share and changes in total electricity consumption",
           "Waste generation volume and sorting/recycling ratio"
+        ],
+        "opportunities_en": [
+          "In 2025, renewable electricity use reached 68,044.2 MWh, or 81.52% of total electricity use, showing that the company already relies on a substantial share of renewable energy.",
+          "The company's disclosed Scope 1+2 emissions are lower than the 2022 baseline; organizational boundaries must be consistent when comparing across years."
+        ],
+        "threats_en": [
+          "The carbon fee system took effect in 2025 and will raise operating costs if emissions reach the threshold.",
+          "Total waste rose in 2025, which may create environmental-compliance and cost pressure."
+        ],
+        "neutral_or_unclear_en": [
+          "The 2025 renewable share of 81.52% is lower than 83.2% in 2024; it should be read together with total electricity use and absolute renewable consumption."
         ]
       },
       "data_gaps": [
@@ -1129,6 +1162,15 @@
         ],
         "key_monitoring_indicators_en": [
           "Whether MSI products are classified as strategic high-tech commodities; facility-level CO2 emissions; latest EU RoHS and WEEE revisions and member-state rules; and REACH SVHC list updates."
+        ],
+        "opportunities_en": [
+          "Successfully meeting EU environmental rules such as RoHS and WEEE can strengthen brand image and preserve access to the European market."
+        ],
+        "threats_en": [
+          "Export-licensing procedures may delay deliveries; costs will rise if the carbon-fee threshold is triggered; RoHS and WEEE compliance requires spending on testing, documentation and recycling."
+        ],
+        "neutral_or_unclear_en": [
+          "It is still unclear whether the carbon fee actually applies; further emissions data is needed."
         ]
       },
       "data_gaps": [
