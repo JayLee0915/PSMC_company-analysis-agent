@@ -1,7 +1,7 @@
 import { useJson, LoadGate } from "./pages/Shared.jsx";
 import { tr } from "./i18n.jsx";
 
-const SERIES = [["2377", "MSI", "#d64545"], ["2357", "ASUS", "#3b7dd8"], ["2376", "GIGABYTE", "#e0952b"]];
+const SERIES = [["2377", "MSI", "var(--c-2377)"], ["2357", "ASUS", "var(--c-2357)"], ["2376", "GIGABYTE", "var(--c-2376)"]];
 
 export default function RevenueChart() {
   const state = useJson("monthly_revenue_history.json");

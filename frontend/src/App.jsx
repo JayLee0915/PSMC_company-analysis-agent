@@ -4,6 +4,9 @@ import "./pages.css";
 import { tr, locale, usePrefs } from "./i18n.jsx";
 import { ReadMore } from "./pages/Shared.jsx";
 import "./theme-dark.css";
+import "./redesign.css";
+import NavIcon from "./NavIcon.jsx";
+import HeroArt from "./HeroArt.jsx";
 import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
@@ -33,9 +36,9 @@ const companies = [
 ];
 
 const companyColors = {
-  "2377": "#5479ad",
-  "2357": "#d49a54",
-  "2376": "#4c9b83",
+  "2377": "var(--c-2377)",
+  "2357": "var(--c-2357)",
+  "2376": "var(--c-2376)",
 };
 
 const lineDash = { "2377": undefined, "2357": "7 4", "2376": "2 4" };
@@ -885,6 +888,7 @@ function ProjectIntro() {
 
   return (
     <section className="project-intro" aria-labelledby="project-intro-title">
+      <HeroArt />
       <div className="project-intro-main">
         <CompanyLogo code="2377" size="lg" />
         <div className="project-intro-text">
@@ -1570,7 +1574,7 @@ function App() {
               }}
               aria-current={activePage === item.id ? "page" : undefined}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-icon"><NavIcon id={item.id} /></span>
               {navLabel(item)}
             </button>
           ))}
