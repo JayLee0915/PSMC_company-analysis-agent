@@ -8,6 +8,7 @@ import { PageIntro, Block } from "./Shared.jsx";
 //   areas        -> short contribution tags [{ zh, en }]
 //   roleZh/roleEn -> detailed contribution (also read by the audio guide)
 //   dept / year   -> { zh, en } shown in the profile header
+//   video         -> { id, short, url } YouTube video (id = video ID; short = true for vertical Shorts)
 //   ai / journey  -> AI Usage & Verification and Learning Journey sections (shapes below)
 export const INSTRUCTOR = { zh: "駱世民", en: "Prof. Shihmin Lo" };
 
@@ -21,6 +22,7 @@ export const TEAM = [
   {
     zh: "李則言",
     en: "Jay",
+    video: { id: "gGKkKChRJKs", short: true, url: "https://www.youtube.com/shorts/gGKkKChRJKs" },
     fullEn: "",
     areas: [
       { zh: "PRD", en: "PRD" },
@@ -78,6 +80,7 @@ export const TEAM = [
   {
     zh: "顏宥菁",
     en: "Gina",
+    video: { id: "vd8qYl4Z0U0", short: false, url: "https://youtu.be/vd8qYl4Z0U0" },
     fullEn: "",
     areas: [
       { zh: "PRD", en: "PRD" },
@@ -124,6 +127,7 @@ export const TEAM = [
   {
     zh: "李承和",
     en: "Aldrich",
+    video: { id: "I7xSgtOzXfg", short: false, url: "https://www.youtube.com/watch?v=I7xSgtOzXfg" },
     fullEn: "",
     areas: [
       { zh: "PRD", en: "PRD" },
@@ -172,6 +176,7 @@ export const TEAM = [
   {
     zh: "徐美珠",
     en: "Devina Valenti",
+    video: { id: "O44JCa40OrA", short: false, url: "https://youtu.be/O44JCa40OrA" },
     fullEn: "Devina Valenti",
     areas: [
       { zh: "PRD", en: "PRD" },
@@ -219,6 +224,7 @@ export const TEAM = [
   {
     zh: "柯喬安",
     en: "Jo-Anne",
+    video: { id: "JwqTXrGrSPo", short: true, url: "https://www.youtube.com/shorts/JwqTXrGrSPo" },
     fullEn: "",
     areas: [
       { zh: "PRD", en: "PRD" },
@@ -260,6 +266,18 @@ export const TEAM = [
     ],
   },
 ];
+
+// Team-level learning journey summary (shown after the Instructor block).
+export const TEAM_JOURNEY = {
+  zh: [
+    "在一個學期中，我們五人小組從零開始打造了一個公司分析網站。我們先撰寫產品需求文件（PRD）來定義網站規格，再逐步完成各個部分：以 Python 建立並交叉驗證年度財務比率的流程、競爭者與產業分析、PESTEL 與營運分析，以及具備雙語、語音導覽與主題切換的 React 前端。我們也使用 GitHub Actions 自動更新資料，並將網站部署到 GitHub Pages。",
+    "過程中，我們學會把 AI 工具（ChatGPT、Claude、Gemini 與 Groq API）當作助手，而不是最終答案；每一份 AI 產出都會對照原始財務資料或官方來源驗證。最大的挑戰是資料正確性、尋找可靠資訊，以及在不同程度的成員之間協調分工。我們透過交叉驗證、除錯、明確分工與及早溝通來解決。最大的收穫是：AI 能讓商業分析更有效率，但讓結果可靠的是人工驗證、批判性思考與團隊合作。",
+  ],
+  en: [
+    "Over one term, our five-person team built a full company analysis web application from scratch. We started by writing the Product Requirements Document (PRD) to define what the site should do, then built each piece: a Python financial pipeline that calculates and cross-validates annual ratios, competitor and industry analyses, PESTEL and operational analyses, and a React frontend with bilingual support, an audio guide, and theme switching. We used GitHub Actions to keep data updated automatically and deployed the site on GitHub Pages.",
+    "Along the way, we learned to use AI tools (ChatGPT, Claude, Gemini, and the Groq API) as assistants, not as final answers. Every AI output was verified against original financial data or official sources before it was used. Our biggest challenges were data accuracy, finding reliable information, and coordinating work across different skill levels. We solved them through cross-checking, debugging, clear role division, and early communication. Our key takeaway: AI makes business analysis faster, but human verification, critical thinking, and teamwork are what make the results reliable.",
+  ],
+};
 
 // One accent colour per member (cycled). Tokens are defined in pages.css for light + dark.
 const ACCENTS = ["var(--c-2377)", "var(--c-2357)", "var(--c-2376)", "var(--tm-4)", "var(--tm-5)"];
@@ -325,7 +343,35 @@ function MemberProfile({ m, index }) {
           <JourneyPanel m={m} />
         </Part>
       )}
+
+      {m.video && (
+        <Part num={4} title={tr("影片", "Video")}>
+          <VideoPanel m={m} />
+        </Part>
+      )}
     </section>
+  );
+}
+
+function VideoPanel({ m }) {
+  const v = m.video;
+  if (!v) return null;
+  return (
+    <div className={"tm-video" + (v.short ? " tm-video-short" : "")}>
+      <div className="tm-video-frame">
+        <iframe
+          src={`https://www.youtube.com/embed/${v.id}`}
+          title={tr(`${m.zh} 的影片`, `${m.fullEn || m.en}'s video`)}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+      <a className="tm-video-link" href={v.url} target="_blank" rel="noopener noreferrer">
+        ▶ {tr("在 YouTube 觀看", "Watch on YouTube")}
+      </a>
+    </div>
   );
 }
 
@@ -417,6 +463,14 @@ export function TeamPage() {
             <span className="pg-code">{tr(INSTRUCTOR.en, INSTRUCTOR.zh)}</span>
           </h5>
           <p>{tr("1151 PMCS-EMI · 第 1 組指導教授", "1151 PMCS-EMI · Group 1 Instructor")}</p>
+        </div>
+      </Block>
+
+      <Block title={tr("團隊學習歷程", "Our Team Learning Journey")}>
+        <div className="tm-team-journey">
+          {TEAM_JOURNEY.zh.map((_, i) => (
+            <p key={i}>{tr(TEAM_JOURNEY.zh[i], TEAM_JOURNEY.en[i])}</p>
+          ))}
         </div>
       </Block>
 
