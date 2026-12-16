@@ -10,7 +10,7 @@ import HeroArt from "./HeroArt.jsx";
 import { PestelPage, IndustryPage, OperationPage } from "./pages/AnalysisPages.jsx";
 import { InsightsPage, JobsPage } from "./pages/InsightsJobs.jsx";
 import { SourcesPage } from "./pages/SourcesPage.jsx";
-import { TeamPage, TEAM, INSTRUCTOR } from "./pages/TeamPage.jsx";
+import { TeamPage, TEAM, INSTRUCTOR, TEAM_JOURNEY } from "./pages/TeamPage.jsx";
 import { GlossaryPage, GLOSSARY, CATEGORIES as GLOSSARY_CATEGORIES } from "./pages/GlossaryPage.jsx";
 import RevenueChart from "./RevenueChart.jsx";
 
@@ -571,10 +571,10 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
   /* ----- Team ----- */
   narrate.team = () =>
     T(
-      `團隊成員頁列出指導老師${INSTRUCTOR.zh}教授，以及五位小組成員。` +
+      `團隊成員頁列出指導老師${INSTRUCTOR.zh}教授。團隊學習歷程：${TEAM_JOURNEY.zh.join("")}以下是五位小組成員。` +
         TEAM.map((m) => `${m.zh}，${m.en}${m.roleZh ? "，負責" + m.roleZh : ""}`).join("。") +
         "。",
-      `The team page lists the instructor, ${INSTRUCTOR.en}, and the five group members. ` +
+      `The team page lists the instructor, ${INSTRUCTOR.en}. Our team learning journey: ${TEAM_JOURNEY.en.join(" ")} Here are the five group members. ` +
         TEAM.map((m) => `${m.en}${m.roleEn ? ": " + m.roleEn : ""}`).join(". ") +
         "."
     );
