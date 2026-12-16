@@ -10,7 +10,9 @@ const val = (rec, section, key) => {
 };
 const latestYear = (records) => Math.max(...records.map((r) => r.year));
 const lead = /^\s*(Fact|Interpretation)\s*[:：]\s*|^\s*(事實|推論)\s*[（(][^）)]*[）)]\s*[:：]\s*/;
-const stripLead = (t) => (t ? t.replace(lead, "") : t);
+// Also drop a raw leading "Unavailable ..." label: the badge and note already say it.
+const unavailLead = /^\s*Unavailable(?:\s+in public seed summary)?\s*[.:：]?\s*(?:[（(][^）)]*[）)])?\s*[。.]?\s*/;
+const stripLead = (t) => (t ? t.replace(lead, "").replace(unavailLead, "") : t);
 const statementOf = (t) => (/^\s*(Interpretation|推論)/.test(t || "") ? "interpretation" : "fact");
 
 /* ───────────── PESTEL ───────────── */
@@ -379,7 +381,7 @@ const OP_SECTIONS = [
   ["history_and_overview", "公司沿革與概況", "History and overview"],
   ["products_and_services", "主要產品與服務", "Products and services"],
   ["segment_and_geographic_breakdown", "各業務與地區營收", "Revenue by segment and region"],
-  ["major_customers", "主要客戶", "Major customers"],
+  ["major_customers", "客戶與銷售通路", "Customers and sales channels"],
   ["assets_rd_and_resources", "資產、研發與資源", "Assets, R&D and resources"],
   ["recent_developments_and_strategy", "近期發展與策略", "Recent developments and strategy"],
 ];
@@ -412,7 +414,10 @@ export function OperationPage() {
                   <p><ReadMore text={stripLead(text)} maxChars={260} /></p>
                   {missing && (
                     <p className="pg-caveat">
-                      {tr("公開資料中查無此項，因此不提供數字。", "Not found in the public sources checked, so no figure is shown.")}
+                      {tr(
+                        "此項屬非公開或公開摘要未揭露的資訊，為避免臆測，本站不提供數字。",
+                        "This is not disclosed in the public filings we checked. To avoid guessing, no figure is shown."
+                      )}
                     </p>
                   )}
                   <ul className="pg-sources">
