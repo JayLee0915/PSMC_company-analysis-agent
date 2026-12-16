@@ -14,6 +14,7 @@ on:
           - both
           - industry
           - operational
+          - competitors
         default: insights-only
 
 permissions:
@@ -56,6 +57,12 @@ jobs:
       - name: Operational analysis (AI)
         if: ${{ env.TARGET == 'both' || env.TARGET == 'operational' }}
         run: python backend/analyzers/operational_analyzer.py
+
+      - name: Competitor text (AI)
+        if: ${{ env.TARGET == 'both' || env.TARGET == 'competitors' }}
+        run: |
+          sleep 70
+          python backend/analyzers/competitor_analyzer.py
 
       - name: Wait before updating bilingual Insights
         if: ${{ env.TARGET != 'insights-only' }}
