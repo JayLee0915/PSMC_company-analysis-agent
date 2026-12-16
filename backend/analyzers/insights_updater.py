@@ -1,5 +1,6 @@
 import os
 import json
+import re
 from pathlib import Path
 from datetime import datetime, timezone
 from dotenv import load_dotenv
@@ -89,19 +90,91 @@ def build_live_context() -> dict:
     }
 
 
-def build_prompt(existing_data: dict, live_ctx: dict) -> str:
-    current_syn = ((existing_data.get("analysis") or {}).get("synthesis") or {})
+NAMES = {"2377": ("微星", "MSI"), "2357": ("華碩", "ASUS"), "2376": ("技嘉", "GIGABYTE")}
+
+
+def yi(v):
+    """NT$ thousands -> 億元."""
+    return f"{v / 100000:,.1f}億元"
+
+
+def bn(v):
+    """NT$ thousands -> NT$ billion."""
+    return f"NT${v / 1000000:,.1f} billion"
+
+
+def load_annual() -> dict:
+    records = load_json_safe(DATA_DIR / "annual_financial_data.json", {}).get("records") or []
+    out = {}
+    for r in records:
+        values = {k: v.get("value") for part in ("performance", "ratios") for k, v in r.get(part, {}).items()}
+        out[str(r["company_code"]), int(r["year"])] = values
+    if not out:
+        raise FileNotFoundError("annual_financial_data.json has no records.")
+    return out
+
+
+def annual_context(annual: dict) -> list:
+    """Figures with their units already attached, so the model never converts units."""
+    rows = []
+    for (code, year), v in sorted(annual.items()):
+        row = {"company": NAMES[code][1], "year": year}
+        for key in ("revenue", "operating_income", "net_income"):
+            row[key] = {"zh": yi(v[key]), "en": bn(v[key])}
+        for key in ("gross_margin_percent", "operating_margin_percent", "net_margin_percent",
+                    "roa_percent", "roe_percent", "inventory_turnover",
+                    "receivables_turnover", "total_asset_turnover"):
+            row[key] = round(v[key], 2)
+        rows.append(row)
+    return rows
+
+
+def peer_comparison(annual: dict) -> dict:
+    """Written by code, not by the AI (PRD section 11: numbers come from code)."""
+    year = max(y for _, y in annual)
+    m, a, g = (annual[c, year] for c in ("2377", "2357", "2376"))
+    zh, en = [], []
+
+    def line(key, label_zh, label_en, unit_zh="%", unit_en="%"):
+        zh.append(f"{year}年{label_zh}：微星 {m[key]:.2f}{unit_zh}、華碩 {a[key]:.2f}{unit_zh}、技嘉 {g[key]:.2f}{unit_zh}。")
+        en.append(f"{label_en} in {year}: MSI {m[key]:.2f}{unit_en}, ASUS {a[key]:.2f}{unit_en}, GIGABYTE {g[key]:.2f}{unit_en}.")
+
+    zh.append(f"{year}年營收：微星 {yi(m['revenue'])}、華碩 {yi(a['revenue'])}、技嘉 {yi(g['revenue'])}；"
+              f"華碩約為微星的 {a['revenue'] / m['revenue']:.1f} 倍，技嘉約為 {g['revenue'] / m['revenue']:.1f} 倍。")
+    en.append(f"Revenue in {year}: MSI {bn(m['revenue'])}, ASUS {bn(a['revenue'])}, GIGABYTE {bn(g['revenue'])}. "
+              f"ASUS is about {a['revenue'] / m['revenue']:.1f} times MSI's size and GIGABYTE about {g['revenue'] / m['revenue']:.1f} times.")
+    line("gross_margin_percent", "毛利率", "Gross margin")
+    line("operating_margin_percent", "營業利益率", "Operating margin")
+    line("roe_percent", "ROE", "ROE")
+    line("total_asset_turnover", "總資產週轉率", "Total asset turnover", "次", " times")
+    return {"peer_comparison_zh": zh, "peer_comparison_en": en}
+
+
+def wrong_amounts(synthesis: dict, annual: dict, revenue: list) -> list:
+    """Return money amounts in the AI text that match no figure in the data (e.g. 10x unit slips)."""
+    known = [v[k] for v in annual.values() for k in ("revenue", "operating_income", "net_income")]
+    known += [r[k] for r in revenue for k in ("monthly_revenue", "previous_month_revenue",
+              "same_month_last_year_revenue", "year_to_date_revenue", "last_year_year_to_date_revenue")]
+    text = json.dumps(synthesis, ensure_ascii=False).replace("\u202f", " ")
+    found = [(m.group(0), float(m.group(1).replace(",", "")) * 100000)
+             for m in re.finditer(r"([\d,]+(?:\.\d+)?)\s*億", text)]
+    found += [(m.group(0), float(m.group(1).replace(",", "")) * 1000000)
+              for m in re.finditer(r"([\d,]+(?:\.\d+)?)[\s\u202f]*billion", text)]
+    return [s for s, v in found if not any(abs(v - k) <= max(k * 0.005, 6000) for k in known)]
+
+
+def build_prompt(annual: dict, live_ctx: dict) -> str:
     return f"""
 You are updating the bilingual ('en' and 'zh-TW') synthesis for MSI (微星科技, TWSE: 2377) on the Insights tab.
-Use ONLY the provided existing financial synthesis and live context below. Do NOT invent numbers, URLs, or facts.
-If peer data (like GIGABYTE) or granular breakdown is missing in the context, state that limitation clearly instead of guessing.
+Use ONLY the annual figures and live context below. Do NOT invent numbers, URLs, or facts.
+Financial data is provided for all three companies: MSI, ASUS and GIGABYTE.
+Copy money amounts exactly as written (億元 for Chinese, NT$ billion for English). Never convert units.
+If a granular breakdown is missing, state that limitation clearly instead of guessing.
 
 Return ONLY valid JSON matching this exact structure:
 {{
   "executive_summary_zh": "...",
   "executive_summary_en": "...",
-  "peer_comparison_zh": ["..."],
-  "peer_comparison_en": ["..."],
   "msi_strengths_zh": ["..."],
   "msi_strengths_en": ["..."],
   "msi_weaknesses_zh": ["..."],
@@ -114,15 +187,12 @@ Return ONLY valid JSON matching this exact structure:
   "limitations_en": ["..."]
 }}
 
-EXISTING FINANCIAL SYNTHESIS:
-{json.dumps(current_syn, ensure_ascii=False, indent=2)}
+ANNUAL FIGURES (calculated by code):
+{json.dumps(annual_context(annual), ensure_ascii=False)}
 
 LIVE & CROSS-SECTION CONTEXT:
 {json.dumps(live_ctx, ensure_ascii=False, indent=2)}
 """
-
-
-import re
 
 
 def _extract_json_object(text: str) -> dict:
@@ -144,19 +214,8 @@ def _extract_json_object(text: str) -> dict:
 
 def call_llm(prompt: str) -> tuple[dict, str]:
     if GROQ_API_KEY and Groq is not None:
-        client = Groq(api_key=GROQ_API_KEY)
         try:
-            resp = client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,
-                max_completion_tokens=8192,
-                response_format={"type": "json_object"},
-            )
-            content = resp.choices[0].message.content or ""
-            return _extract_json_object(content), f"groq:{GROQ_MODEL}"
-        except Exception:
-            resp = client.chat.completions.create(
+            resp = Groq(api_key=GROQ_API_KEY).chat.completions.create(
                 model=GROQ_MODEL,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.2,
@@ -164,6 +223,8 @@ def call_llm(prompt: str) -> tuple[dict, str]:
             )
             content = resp.choices[0].message.content or ""
             return _extract_json_object(content), f"groq:{GROQ_MODEL}"
+        except Exception as error:
+            print(f"::warning::Groq failed, trying Gemini: {error}")
 
     if GEMINI_API_KEY and genai is not None:
         client = genai.Client(api_key=GEMINI_API_KEY)
@@ -174,9 +235,7 @@ def call_llm(prompt: str) -> tuple[dict, str]:
         )
         return _extract_json_object(resp.text or ""), f"gemini:{GEMINI_MODEL}"
 
-    raise RuntimeError("Missing GROQ_API_KEY or GEMINI_API_KEY in environment.")
-
-    raise RuntimeError("Missing GROQ_API_KEY or GEMINI_API_KEY in environment.")
+    raise RuntimeError("No AI service produced an answer.")
 
 
 def main():
@@ -185,8 +244,26 @@ def main():
         raise FileNotFoundError("financial_insights.json not found.")
 
     live_ctx = build_live_context()
-    prompt = build_prompt(existing, live_ctx)
-    bilingual_syn, used_model = call_llm(prompt)
+    annual = load_annual()
+    revenue = load_json_safe(DATA_DIR / "monthly_revenue.json", [])
+    live_ctx["msi_recent_monthly_revenue"] = [
+        {"period": r["period"], "zh": yi(r["monthly_revenue"]), "en": bn(r["monthly_revenue"]),
+         "month_growth_percent": round(r["month_growth_percent"], 2),
+         "year_growth_percent": round(r["year_growth_percent"], 2),
+         "year_to_date_growth_percent": round(r["year_to_date_growth_percent"], 2)}
+        for r in revenue if str(r.get("company_code")) == "2377"
+    ]
+    prompt = build_prompt(annual, live_ctx)
+    for _ in range(2):
+        bilingual_syn, used_model = call_llm(prompt)
+        bad = wrong_amounts(bilingual_syn, annual, revenue)
+        if not bad:
+            break
+        print(f"::warning::AI text has amounts that are not in the data: {bad}")
+    else:
+        print("::warning::Insights not updated; the previous text is kept.")
+        return
+    bilingual_syn.update(peer_comparison(annual))
 
     now_iso = datetime.now(timezone.utc).isoformat()
     existing.setdefault("analysis", {})
