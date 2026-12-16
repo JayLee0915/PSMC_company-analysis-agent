@@ -487,27 +487,18 @@ function buildNarrations({ L, docs, annual, revenue, period }) {
         "Business insights combine the financial data, the PESTEL analysis, and company news into strengths, weaknesses, opportunities, threats, and risks for MSI."
       ),
     ];
-    if (L) {
-      lines.push(
-        "The written AI synthesis on this tab is available in Chinese only, so here is the summary from the calculated data.",
-        financialFacts()
-      );
+    if (s) {
+      const list = (key) => joinList(s[L ? `${key}_en` : `${key}_zh`] || s[key]);
+      lines.push(brief(pk(s, "executive_summary") || s.executive_summary, 600));
+      lines.push(T("優勢。", "Strengths. ") + list("msi_strengths"));
+      lines.push(T("劣勢。", "Weaknesses. ") + list("msi_weaknesses"));
       if (opp || thr)
-        lines.push(
-          `From the PESTEL tab, ${opp} opportunities and ${thr} threats are carried into this page.`
-        );
-    } else if (s) {
-      lines.push(
-        "提醒：以下 AI 文字是依較早的資料產生，部分數字與單位，例如華碩營收，可能與財務分析頁的計算值不一致，請以財務分析頁為準。"
-      );
-      lines.push(brief(s.executive_summary, 600));
-      lines.push("優勢。" + joinList(s.msi_strengths));
-      lines.push("劣勢。" + joinList(s.msi_weaknesses));
-      if (opp || thr) lines.push(`機會與威脅取自總體環境分析頁，共有 ${opp} 項機會與 ${thr} 項威脅。`);
-      lines.push("主要風險。" + joinList(s.risks));
-      lines.push("與同業比較。" + joinList(s.peer_comparison));
-      lines.push("後續需要持續觀察的項目。" + joinList(s.watchlist));
-      lines.push("這份分析的限制。" + joinList(s.limitations));
+        lines.push(T(`機會與威脅取自總體環境分析頁，共有 ${opp} 項機會與 ${thr} 項威脅。`,
+          `${opp} opportunities and ${thr} threats are taken from the PESTEL tab.`));
+      lines.push(T("主要風險。", "Key risks. ") + list("risks"));
+      lines.push(T("與同業比較。", "Compared with competitors. ") + list("peer_comparison"));
+      lines.push(T("後續需要持續觀察的項目。", "What to watch. ") + list("watchlist"));
+      lines.push(T("這份分析的限制。", "Limitations of this analysis. ") + list("limitations"));
     }
     if (news.length) {
       const msiNews = news.filter((n) => n.company_code === "2377");
