@@ -23,7 +23,7 @@ function write(key, value) {
 function initialLang() {
   const saved = read(LS_LANG);
   if (saved === "en" || saved === "zh") return saved;
-  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  return "en";
 }
 function initialTheme() {
   const saved = read(LS_THEME);
