@@ -4,9 +4,9 @@
     "section": "F2.3 Company Analysis — Operational",
     "target_company": "MSI / 微星科技 (2377)",
     "period": "2021–2025 (with 2026 strategic & operational outlook)",
-    "last_checked": "2026-12-14T13:48:10.439015+00:00",
-    "last_rewritten": "2026-12-14T13:48:10.439015+00:00",
-    "model": "gemini:gemini-3.8-flash",
+    "last_checked": "2026-12-21T02:46:44.639727+00:00",
+    "last_rewritten": "2026-12-21T02:46:44.639727+00:00",
+    "model": "groq:openai/gpt-oss-120b",
     "input_evidence_count": 6,
     "languages": [
       "en",
@@ -25,15 +25,15 @@
       "dimension_zh": "歷史沿革與公司概況",
       "topic_en": "Company Foundation, TWSE Listing & Global Footprint",
       "topic_zh": "創立背景、證交所掛牌與全球布局",
-      "fact_en": "Founded as a designer and manufacturer of mainboards and add-on cards, Micro-Star International Co., Ltd. (MSI, TWSE: 2377) has operated in the ICT hardware sector for over three decades and distributes products across more than 120 countries.",
-      "fact_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）硬體領域逾 30 年，業務與通路覆蓋全球超過 120 個國家。",
+      "fact_en": "Founded as a designer and manufacturer of mainboards and add-on cards, Micro-Star International Co., Ltd. (MSI, TWSE: 2377) has operated in the ICT industry for over three decades, markets products in over 120 countries worldwide, and reached annual revenue above NT$230 billion in 2025.",
+      "fact_zh": "微星科技（MSI，股票代號 2377）自早期主機板與介面卡設計製造起家，深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，並於 2025 年使年度營收突破 2,300 億新台幣。",
       "published_or_updated": "2026-04-13",
       "source_name": "MSI 2025 Annual Report & Official Filings",
       "source_url": "https://storage-asset.msi.com/file/pdf/investor/book/2025_2377_5.pdf",
       "source_type": "Company disclosure",
       "data_quality": "Verified",
-      "relevance_to_msi_en": "Establishes MSI's long-standing hardware engineering heritage and global operational reach.",
-      "relevance_to_msi_zh": "呈現微星長期累積的硬體工程經驗與全球營運覆蓋範圍。",
+      "relevance_to_msi_en": "Establishes MSI's long-standing hardware engineering heritage and global distribution reach.",
+      "relevance_to_msi_zh": "確立微星深厚的硬體工程底蘊與全球通路覆蓋能力。",
       "limitations_en": "High-level corporate overview; detailed organizational headcount and plant-by-plant capacity require cross-checking full annual/ESG tables.",
       "limitations_zh": "屬公司整體概況說明，各廠區產能與完整人力結構仍需參照年報與永續報告書細表。"
     },
@@ -129,51 +129,51 @@
     }
   ],
   "analysis": {
-    "executive_summary_en": "Micro-Star International Co., Ltd. (MSI, TWSE: 2377) brings over three decades of ICT hardware engineering experience across more than 120 countries. Its day-to-day operations center on gaming motherboards, graphics cards, laptops (Stealth, Raider, Titan), and monitors, alongside expanding execution in AI PCs, servers with immersion cooling, Claw handheld gaming devices, and automotive/EV charging solutions. On the organizational side, MSI supports R&D and regionalized manufacturing while hiring across Taiwan via its official career portal and job boards for Product Managers, Project Managers, Engineers, Specialists, and staff.",
-    "executive_summary_zh": "微星科技（MSI，股票代號 2377）深耕資通信硬體領域逾 30 年，營運據點與通路遍及全球超過 120 個國家。 日常營運以主機板、顯示卡、筆記型電腦（含 Stealth、Raider、Titan 系列）及顯示器為核心，並持續推進 AI PC、浸沒式冷卻伺服器、Claw 掌機與車用／充電樁方案。 在組織與資源運作上，微星兼顧研發與區域化製造布局，並透過官方招募網與人力管道延攬產品經理（PM）、專案管理師（PjM）、工程師、專業專員與一般職員。",
+    "executive_summary_en": "MSI (Micro-Star International, TWSE:2377) recorded annual revenue of NT$230.2 billion in 2025 and a November 2026 monthly revenue of NT$18.76 billion, reflecting a month‑over‑month decline of 3.6% and a year‑over‑year decline of 6.8%. The company continues to sell across Asia, the Americas and Europe, with a modest domestic share. Operational hiring is minimal, with only one entry‑level specialist posting as of 21 Dec 2026, suggesting a cautious workforce expansion. Recent news highlights MSI’s award‑winning Hyper 80 Dual fast‑charging station, the launch of the STRIKE 700 WIRELESS 8K HE gaming keyboard, and a partnership with 中華創智 to promote Edge AI and AI Agent solutions, underscoring its push into AI‑enabled hardware and services.",
+    "executive_summary_zh": "微星科技（MSI，TWSE:2377）2025 年營收達新台幣 2302 億元，2026 年 11 月月營收為新台幣 187.6 億元，較上月下降 3.6%，較去年同期下降 6.8%。公司營運仍以亞洲、美洲與歐洲為主要市場，國內銷售佔比有限。人力招聘保持低調，2026 年 12 月 21 日僅有 1 個入門級專員職缺，顯示人力擴張持謹慎態度。近期新聞包括微星 Hyper 80 Dual 直流快速充電樁榮獲「台灣精品」銀質獎、推出 STRIKE 700 WIRELESS 8K HE 電競鍵盤，以及與中華創智合作推動企業 Edge AI 與 AI Agent 應用，顯示其在 AI 硬體與服務領域的布局。",
     "history_and_overview": {
-      "summary_en": "Founded as a designer and manufacturer of motherboards and add-on cards, MSI has operated in the ICT sector for over three decades and is listed on the Taiwan Stock Exchange (TWSE: 2377), distributing branded hardware across more than 120 countries.",
-      "summary_zh": "微星科技由主機板與介面卡設計製造起家，深耕資通信產業超過 30 年並於台灣證券交易所掛牌上市（TWSE: 2377），自有品牌硬體行銷全球逾 120 個國家。",
+      "summary_en": "Founded over 30 years ago as a designer and manufacturer of motherboards and add‑on cards, MSI now markets its products in more than 120 countries and achieved annual revenue exceeding NT$230 billion in 2025.",
+      "summary_zh": "微星科技自早期主機板與介面卡設計製造起家，深耕資通信（ICT）產業逾 30 年，產品行銷全球逾 120 個國家，並於 2025 年使年度營收突破 2,300 億新台幣。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-01"
       ]
     },
     "products_and_services": {
-      "summary_en": "MSI's hardware and solutions portfolio spans gaming, creator, and business laptops (notably the Stealth, Raider, and Titan series), graphics cards, motherboards, desktop PCs, gaming and OLED monitors, gaming peripherals, and the Claw gaming handheld series. The company also supplies commercial and enterprise hardware including servers, industrial PCs, automotive electronics, and electric vehicle charging station hardware and software systems.",
-      "summary_zh": "微星產品與服務組合涵蓋電競、創作者及商務筆記型電腦（如 Stealth、Raider、Titan 系列）、顯示卡、主機板、桌上型電腦、電競與 OLED 顯示器、周邊配件以及 Claw 掌上型遊戲機；同時跨足伺服器、工業電腦、車用電子與電動車充電樁軟硬體整合系統等商用與企業端解決方案。",
+      "summary_en": "The portfolio spans gaming laptops (Stealth, Raider, Titan), graphics cards, motherboards, desktops, OLED gaming monitors, peripherals, the Claw handheld series, servers, industrial PCs, automotive electronics, and charging‑station hardware/software solutions.",
+      "summary_zh": "微星產品線涵蓋筆記型電腦（含電競、創作者與商務系列，如 Stealth、Raider、Titan 等）、顯示卡、主機板、桌上型電腦、顯示器（含 OLED 電競顯示器）、電競周邊、掌上型遊戲裝置（Claw 系列）、伺服器、工業電腦、車用電子及充電樁軟硬體解決方案。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-02"
       ]
     },
     "segment_and_geographic_breakdown": {
-      "summary_en": "MSI reports a single segment, 'Computer and peripherals' (100% of 2025 revenue of NT$230.2 billion), so there is no product-line split. By region in 2025: Asia 40.77%, America 27.44%, Europe 26.18%, Others 2.80% and a small remaining 2.81% that is most likely domestic Taiwan sales. Regional shares barely moved from 2024.",
-      "summary_zh": "微星僅揭露單一部門「電腦及週邊設備」（占 2025 年營收 2,302 億元之 100%），因此沒有產品線別拆分。2025 年地區別：亞洲 40.77%、美洲 27.44%、歐洲 26.18%、其他 2.80%，其餘 2.81% 推測為台灣內銷；各地區占比與 2024 年相比變動不大。",
+      "summary_en": "MSI reports a single segment, \"Computer and peripherals,\" accounting for 100% of 2025 revenue (NT$230,196,431 thousand). Geographically, 2025 sales were 40.77% Asia, 27.44% America, 26.18% Europe and 2.80% Others, with the remaining 2.81% likely domestic (Taiwan).",
+      "summary_zh": "微星僅揭露單一部門「電腦及週邊設備」，2025 年占營收 100%（新台幣 230,196,431 千元），因此沒有產品線別拆分。依地區別，2025 年營收為亞洲 40.77%、美洲 27.44%、歐洲 26.18%、其他 2.80%（合計 97.19%，新台幣 223,722,018 千元）；其餘 2.81%（新台幣 6,474,413 千元）另列一欄，推測為內銷（台灣）。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-03"
       ]
     },
     "major_customers": {
-      "summary_en": "The 2025 annual report lists no customer with 10% or more of revenue, so no individual customer is named. It mentions an OEM business with international manufacturers and other clients and after-sales service centers, but gives no breakdown by sales channel (retail, e-commerce, distributors, B2B). Supply is more concentrated than sales: the largest supplier was 36.33% of 2025 net purchases, up from 27.18% in 2024.",
-      "summary_zh": "2025 年報未列出任何占營收 10% 以上的客戶，因此沒有個別客戶名稱。年報提及對國際製造商與其他客戶的 OEM 業務及售後服務中心，但未按銷售通路（零售、電商、經銷商、B2B）拆分。供應端比銷售端更集中：最大供應商占 2025 年進貨淨額 36.33%，高於 2024 年的 27.18%。",
+      "summary_en": "No single customer contributed 10% or more of revenue in 2025; the company serves OEM partners and various international manufacturers, while its largest supplier accounted for 36.33% of net purchases.",
+      "summary_zh": "2025 年報未列出任何占營收 10% 以上的客戶，因此沒有個別客戶名稱可供揭露。年報提到對國際製造商及其他客戶的 OEM 業務；最大供應商「B」占 2025 年進貨淨額 36.33%。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-04"
       ]
     },
     "assets_rd_and_resources": {
-      "summary_en": "MSI targets R&D investments toward gaming hardware, AI hardware-software integration, cloud computing, servers, automotive electronics, AIoT, and eco-friendly design, supported by diversified and regionalized manufacturing footprints across Taiwan, mainland China, and overseas sites. MSI maintains SBTi validation and EPEAT Climate+ Champion sustainability status. Operational hiring actively sources entry-level and experienced talent across Taiwan for PM, PjM, Engineer, Specialist, and Staff roles via https://hrrecruit.msi.com/. Detailed plant-by-plant headcount, equipment book values, and cumulative patent counts remain marked Unavailable pending extraction from annual ESG and financial tables.",
-      "summary_zh": "微星研發重心聚焦於電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色永續設計，並於台灣、中國大陸及海外廠區落實多元與區域化製造布局；永續管理上已通過 SBTi 驗證並獲 EPEAT Climate+ Champion 肯定。人才資源方面，微星透過官方招募網（https://hrrecruit.msi.com/）與各大人力平台持續招募產品經理（PM）、專案管理師（PjM）、軟硬體工程師、專業專員及行政職員。至於各廠區詳細員工人數、機器設備帳面價值與專利總件數，則暫列為 Unavailable，待查核年報與永續報告書細表。",
+      "summary_en": "MSI’s R&D focuses on gaming hardware, AI hardware‑software integration, cloud computing, servers, automotive electronics, AIoT and eco‑design. Production is diversified across Taiwan, mainland China and overseas sites. The company holds SBTi validation and EPEAT Climate+ Champion status. Specific patent counts, equipment book values and plant‑by‑plant headcount are currently Unavailable.",
+      "summary_zh": "微星研發聚焦電競硬體、AI 軟硬體整合、雲端運算、伺服器、車用電子、AIoT 與綠色設計，營運上推動台灣、中國大陸及海外據點之多元化與區域化製造布局，並取得 SBTi 驗證及 EPEAT Climate+ Champion 榮譽。至於最新專利總數、機器設備帳面價值及各廠區精確員工人數，因尚未自年報／永續報告書量化附表逐項摘錄，暫標示為 Unavailable。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-05"
       ]
     },
     "recent_developments_and_strategy": {
-      "summary_en": "MSI's operational and strategic roadmap focuses on rolling out AI PCs, expanding AI servers with immersion cooling technology, scaling edge AIoT and automotive/EV charging hardware-software solutions, and building out the Claw handheld gaming ecosystem as these newer lines move from launch into broader commercial execution.",
-      "summary_zh": "微星近期營運與策略重心在於推進 AI PC 普及、擴展具備浸沒式冷卻技術之 AI 伺服器、深化邊緣 AIoT 與車用／充電樁軟硬體整合方案，並拓展 Claw 電競掌機產品線，推動新興業務由導入邁向更廣泛的商業化落地。",
+      "summary_en": "Strategic initiatives include expanding AI PCs and AI servers with immersion cooling, scaling AIoT, automotive and charging solutions, and extending gaming hardware such as the Claw handheld series. Recent public announcements feature the Hyper 80 Dual fast‑charging station winning a Taiwan Excellence Silver Award, the launch of the STRIKE 700 WIRELESS 8K HE gaming keyboard, and a collaboration with 中華創智 on Edge AI and AI Agent applications.",
+      "summary_zh": "微星近期策略布局包括擴展 AI PC 與 AI 伺服器（含浸沒式冷卻技術）、深化 AIoT 與車用／充電方案，以及拓展 Claw 掌上型遊戲裝置等電競產品。近期公開新聞包括微星 Hyper 80 Dual 直流快速充電樁榮獲「台灣精品」銀質獎、推出 STRIKE 700 WIRELESS 8K HE 電競鍵盤，以及與中華創智合作推動企業 Edge AI 與 AI Agent 應用合作。",
       "data_quality": "Verified",
       "evidence_ids": [
         "OP-06"
