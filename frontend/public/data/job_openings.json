@@ -16,10 +16,11 @@
       "Engineer",
       "Staff"
     ],
-    "last_checked": "2026-12-22T01:53:26.770952+00:00",
-    "snapshot_date": "2026-12-22",
+    "last_checked": "2026-12-23T01:52:53.933825+00:00",
+    "snapshot_date": "2026-12-23",
     "retention_days": 30,
     "available_snapshots": [
+      "2026-12-23",
       "2026-12-22",
       "2026-12-21",
       "2026-12-20",
@@ -1191,8 +1192,8 @@
     }
   ],
   "comparison_with_previous": {
-    "previous_snapshot_date": "2026-12-21",
-    "current_snapshot_date": "2026-12-22",
+    "previous_snapshot_date": "2026-12-22",
+    "current_snapshot_date": "2026-12-23",
     "new_count": 0,
     "still_open_count": 45,
     "closed_count": 0,
@@ -1210,7 +1211,7 @@
         "location_zh": "台灣新北市新店區",
         "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-GIGABYTE-02",
@@ -1224,7 +1225,7 @@
         "location_zh": "台灣桃園市平鎮區",
         "source_url": "https://ehrweb.104.com.tw/job.do?uno=22044755",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-GIGABYTE-03",
@@ -1238,7 +1239,7 @@
         "location_zh": "台灣桃園市平鎮區",
         "source_url": "https://www.1111.com.tw/corp/2003577/",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-MSI-01",
@@ -1252,7 +1253,7 @@
         "location_zh": "台灣新北市中和區／全台",
         "source_url": "https://hrrecruit.msi.com/",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-01",
@@ -1266,7 +1267,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-02",
@@ -1280,7 +1281,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-03",
@@ -1294,7 +1295,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-04",
@@ -1308,7 +1309,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-05",
@@ -1322,7 +1323,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-06",
@@ -1336,7 +1337,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-07",
@@ -1350,7 +1351,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-08",
@@ -1364,7 +1365,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-09",
@@ -1378,7 +1379,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-10",
@@ -1392,7 +1393,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-11",
@@ -1406,7 +1407,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-12",
@@ -1420,7 +1421,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-13",
@@ -1434,7 +1435,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-14",
@@ -1448,7 +1449,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-15",
@@ -1462,7 +1463,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-16",
@@ -1476,7 +1477,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-17",
@@ -1490,7 +1491,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-18",
@@ -1504,7 +1505,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-19",
@@ -1518,7 +1519,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-20",
@@ -1532,7 +1533,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-21",
@@ -1546,7 +1547,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-22",
@@ -1560,7 +1561,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-23",
@@ -1574,7 +1575,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-24",
@@ -1588,7 +1589,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-25",
@@ -1602,7 +1603,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-26",
@@ -1616,7 +1617,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-27",
@@ -1630,7 +1631,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-28",
@@ -1644,7 +1645,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-29",
@@ -1658,7 +1659,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-30",
@@ -1672,7 +1673,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-31",
@@ -1686,7 +1687,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-32",
@@ -1700,7 +1701,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-33",
@@ -1714,7 +1715,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-34",
@@ -1728,7 +1729,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-35",
@@ -1742,7 +1743,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-36",
@@ -1756,7 +1757,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-37",
@@ -1770,7 +1771,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-38",
@@ -1784,7 +1785,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-39",
@@ -1798,7 +1799,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-40",
@@ -1812,7 +1813,7 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       },
       {
         "id": "JOB-ASUS-LIVE-41",
@@ -1826,11 +1827,11 @@
         "location_zh": "台灣",
         "source_url": "https://ehr.asus.com/campus_recruit/jobs.aspx",
         "change_status": "still_open",
-        "snapshot_date": "2026-12-22"
+        "snapshot_date": "2026-12-23"
       }
     ],
     "closed_items": [],
-    "note_en": "Compared against snapshot from 2026-12-21.",
-    "note_zh": "已與 2026-12-21 快照完成比對。"
+    "note_en": "Compared against snapshot from 2026-12-22.",
+    "note_zh": "已與 2026-12-22 快照完成比對。"
   }
 }
