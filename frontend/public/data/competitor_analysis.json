@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-21T02:47:58.051082+00:00",
+  "generated_at": "2026-12-28T02:54:46.676864+00:00",
   "model": "groq:openai/gpt-oss-120b",
   "competitors": {
     "2357": {
-      "why_zh": "在主機板、顯示卡與電競筆電等領域與微星構成主要競爭關係。",
-      "why_en": "It is a major rival to MSI in motherboards, graphics cards and gaming laptops.",
-      "limit_zh": "華碩規模較大且產品線更為多元，故只能比較雙方在相關細分市場的表現。",
-      "limit_en": "ASUS is larger and more diversified, so only the relevant segments can be compared with MSI.",
-      "comparison_zh": "華碩的整體規模超過微星，涵蓋更廣的消費與企業產品。相較之下，微星較專注於電競筆電與相關硬體。兩者在核心產品上競爭激烈，但華碩的多元化使其在市場布局上更廣泛。",
-      "comparison_en": "ASUS’s overall scale exceeds MSI’s, covering a broader range of consumer and enterprise products. In contrast, MSI is more focused on gaming laptops and related hardware. While they fiercely compete in core product categories, ASUS’s diversification gives it a wider market footprint."
+      "why_zh": "華碩在主機板、顯示卡與電競筆電領域與微星構成主要競爭關係。",
+      "why_en": "ASUS is a major rival to MSI in motherboards, graphics cards and gaming laptops.",
+      "limit_zh": "華碩規模較大且產品線更為多元，故只能在相關細分市場與微星比較。",
+      "limit_en": "ASUS is larger and more diversified, so comparison with MSI is limited to the relevant segments.",
+      "comparison_zh": "相較於微星，華碩的業務版圖更廣，涵蓋更多消費與企業產品。其品牌影響力與市場覆蓋面亦較為廣泛，使其在同類產品上具備更高的市場能見度。因而在同樣的產品線上，華碩往往以更全面的產品組合與更大的規模取勝。",
+      "comparison_en": "Compared to MSI, ASUS has a broader business scope covering more consumer and enterprise products. Its brand influence and market reach are also wider, giving it higher visibility in the same product categories. Consequently, ASUS often leverages a more comprehensive portfolio and larger scale to outperform MSI in those segments."
     },
     "2376": {
-      "why_zh": "在主機板、顯示卡與電競筆電方面與微星最為相似，形成直接競爭。",
-      "why_en": "It closely matches MSI in motherboards, graphics cards and gaming laptops, forming a direct competition.",
-      "limit_zh": "技嘉的伺服器業務規模較大，故僅能比較雙方在上述細分市場的表現。",
-      "limit_en": "Gigabyte has a larger server business, so only the relevant segments can be compared with MSI.",
-      "comparison_zh": "技嘉除了在電競硬體與筆電與微星競爭外，亦在伺服器領域有顯著布局，使其業務範圍更廣。微星則較專注於電競市場的產品。因而在核心競爭領域兩者相當，但技嘉的伺服器業務為其提供額外的收入來源。",
-      "comparison_en": "Beyond competing with MSI in gaming hardware and laptops, Gigabyte also has a significant presence in the server market, broadening its business scope. MSI remains more focused on the gaming segment. Thus, while they are comparable in core product areas, Gigabyte’s server operations give it an additional revenue stream."
+      "why_zh": "技嘉在主機板、顯示卡與電競筆電方面與微星最為相近，是直接的競爭對手。",
+      "why_en": "GIGABYTE is the closest match to MSI in motherboards, graphics cards and gaming laptops.",
+      "limit_zh": "技嘉的伺服器業務規模較大，故比較時僅聚焦於與微星相同的產品領域。",
+      "limit_en": "GIGABYTE has a larger server business, so the comparison with MSI is limited to the overlapping product segments.",
+      "comparison_zh": "相較於微星，技嘉在伺服器與 AI 運算領域投入更多資源，形成了不同的市場定位。微星則較專注於電競與高效能個人電腦市場。這使得兩家公司在相同產品線上競爭時，技嘉往往帶有更強的企業級技術背景，而微星則以電競品牌形象為主。",
+      "comparison_en": "Compared to MSI, GIGABYTE invests more in servers and AI computing, giving it a distinct market positioning. MSI focuses more on gaming and high‑performance personal computers. Thus, while they compete in the same product lines, GIGABYTE brings a stronger enterprise‑grade technology background, whereas MSI leans on its gaming brand identity."
     }
   }
 }
